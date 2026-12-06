@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بدّلها — منصة التبادل الذكي للمستلزمات | التخزين السحابي النشط</title>
+  <title>بدّلها — منصة التبادل الذكي للمستلزمات | ريادة الأعمال</title>
   <style>
     :root {
       --primary: #0f3057;
       --secondary: #0e7490;
       --accent: #15803d;
       --amber: #b45309;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg: #eef2f6;
+      --card: rgba(255, 255, 255, 0.96);
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -24,11 +24,54 @@
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* شريط الإعلان العلوي */
+    /* خلفية الكارسول المتحركة للبوابة */
+    .bg-carousel {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: #0b192c;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.2s ease, transform 6s ease;
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(180deg, rgba(11, 25, 44, 0.62) 0%, rgba(15, 48, 87, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* طبقة المطر التفاعلية */
+    #rainCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      display: none;
+    }
+    #rainCanvas.raining { display: block; }
+
     .announcement-bar {
-      background: #0b223d;
+      background: #07172a;
       color: #e0f2fe;
       text-align: center;
       font-size: 0.84rem;
@@ -39,15 +82,15 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff;
-      padding: 16px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 4px 16px rgba(15, 48, 87, 0.2);
+      box-shadow: 0 4px 16px rgba(15, 48, 87, 0.25);
     }
 
     .header-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: auto;
       display: flex;
       flex-wrap: wrap;
@@ -56,8 +99,8 @@
       gap: 12px;
     }
 
-    .brand h1 { font-size: 1.4rem; font-weight: 800; }
-    .brand p { font-size: 0.85rem; opacity: 0.92; }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; }
+    .brand p { font-size: 0.84rem; opacity: 0.94; }
 
     .header-actions {
       display: flex;
@@ -100,7 +143,7 @@
       gap: 6px;
     }
 
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
     .btn-primary { background: var(--secondary); color: #fff; }
     .btn-navy { background: var(--primary); color: #fff; }
     .btn-emerald { background: var(--accent); color: #fff; }
@@ -109,37 +152,125 @@
     .btn-danger { background: #dc2626; color: #fff; padding: 6px 12px; font-size: 0.82rem; }
     .btn-sm { padding: 7px 12px; font-size: 0.83rem; }
 
-    .container { max-width: 1160px; margin: 22px auto; padding: 0 14px 60px; }
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 14px 60px; }
 
-    /* الصفحات المنفصلة (Views) */
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    /* بوابة الدخول الرئيسية */
-    .gate-hero {
+    /* بطاقة البوابة الشاملة */
+    .gate-shell {
       background: var(--card);
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
-      border: 1px solid var(--border);
-      margin-top: 10px;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
-    .gate-title { text-align: center; margin-bottom: 22px; }
-    .gate-title h2 { color: var(--primary); font-size: 1.45rem; margin-bottom: 6px; }
-    .gate-title p { color: var(--muted); font-size: 0.93rem; }
+    .logos-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 14px;
+      flex: 1 1 250px;
+    }
+
+    .logo-box img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .logo-box .title { font-weight: 800; color: var(--primary); font-size: 0.98rem; }
+    .logo-box .sub { font-size: 0.8rem; color: var(--muted); }
+
+    .supervision-banner {
+      background: linear-gradient(90deg, rgba(15, 48, 87, 0.08), rgba(14, 116, 144, 0.12));
+      border-right: 4px solid var(--secondary);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .supervision-banner strong { color: var(--primary); font-size: 1rem; }
+
+    /* شريط الوقت والطقس والتحية وحكمة اليوم */
+    .info-widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .widget-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .greeting-txt { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .clock-txt { font-size: 1.5rem; font-weight: 900; color: var(--secondary); margin: 4px 0; direction: ltr; text-align: right; }
+    .date-txt { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
+    .weather-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+    .weather-temp { font-size: 1.45rem; font-weight: 900; color: var(--primary); }
+    .weather-desc { font-size: 0.9rem; font-weight: 700; color: var(--secondary); }
+
+    .wisdom-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wisdom-content { flex: 1 1 320px; }
+    .wisdom-label { font-size: 0.8rem; font-weight: 800; color: var(--amber); margin-bottom: 4px; }
+    .wisdom-text { font-size: 1rem; font-weight: 700; color: #1e293b; }
+
+    .gate-title { text-align: center; margin-bottom: 18px; }
+    .gate-title h2 { color: var(--primary); font-size: 1.35rem; margin-bottom: 4px; }
+    .gate-title p { color: var(--muted); font-size: 0.9rem; }
 
     .gate-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 15px;
     }
 
     .gate-card {
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      background: #f8fafc;
+      padding: 18px;
+      background: #ffffff;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -147,10 +278,10 @@
       gap: 14px;
     }
 
-    .gate-card h3 { color: var(--primary); font-size: 1.08rem; }
-    .gate-card p { color: var(--muted); font-size: 0.85rem; }
+    .gate-card h3 { color: var(--primary); font-size: 1.05rem; }
+    .gate-card p { color: var(--muted); font-size: 0.84rem; }
 
-    /* التبويبات الداخلية */
+    /* التبويبات والأقسام الداخلية */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -183,7 +314,7 @@
       border-radius: 16px;
       padding: 20px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
       margin-bottom: 18px;
     }
 
@@ -198,10 +329,9 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .card-header h3 { color: var(--primary); font-size: 1.15rem; }
+    .card-header h3 { color: var(--primary); font-size: 1.12rem; }
 
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-
     .chip {
       padding: 6px 14px;
       border-radius: 999px;
@@ -211,12 +341,11 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .chip.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
 
     .items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -232,7 +361,7 @@
 
     .item-img-wrap {
       width: 100%;
-      height: 180px;
+      height: 175px;
       background: #e2e8f0;
       display: flex;
       align-items: center;
@@ -240,29 +369,10 @@
       overflow: hidden;
     }
 
-    .item-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .item-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .item-img-placeholder { color: var(--muted); font-size: 0.86rem; font-weight: 700; padding: 12px; text-align: center; }
 
-    .item-img-placeholder {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 12px;
-    }
-
-    .item-body {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 10px;
-    }
-
+    .item-body { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 10px; }
     .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .tag {
@@ -273,16 +383,10 @@
       background: #e0f2fe;
       color: var(--primary);
     }
-
     .status-ok { background: #dcfce7; color: var(--accent); }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .price { font-size: 1.12rem; font-weight: 800; color: var(--accent); }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
     input[type="text"], input[type="number"], input[type="password"], input[type="file"], select, textarea {
       width: 100%;
@@ -292,61 +396,20 @@
       font-size: 0.92rem;
       background: #fff;
     }
+    input[type="color"] { width: 100%; height: 42px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 3px; cursor: pointer; }
+    textarea { min-height: 80px; resize: vertical; }
 
-    input[type="color"] {
-      width: 100%;
-      height: 42px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 3px;
-      cursor: pointer;
-    }
+    .hint-text { font-size: 0.84rem; color: var(--secondary); margin-top: 6px; font-weight: 700; }
 
-    textarea { min-height: 85px; resize: vertical; }
-
-    .hint-text {
-      font-size: 0.84rem;
-      color: var(--secondary);
-      margin-top: 6px;
-      font-weight: 700;
-    }
-
-    /* مصفوفة الصلاحيات */
-    .perm-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .perm-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+    .perm-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .perm-box h4 { color: var(--primary); margin-bottom: 10px; font-size: 1rem; }
 
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
 
     .chat-box {
-      max-height: 360px;
+      max-height: 350px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -358,13 +421,7 @@
       margin-bottom: 12px;
     }
 
-    .msg {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-    }
-
+    .msg { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
     .msg-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     .msg-author { font-weight: 700; color: var(--primary); }
 
@@ -372,21 +429,8 @@
     th, td { padding: 10px; border: 1px solid var(--border); text-align: right; }
     th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
-
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
     .stat strong { display: block; font-size: 1.35rem; color: var(--primary); }
     .stat span { font-size: 0.84rem; color: var(--muted); }
 
@@ -394,24 +438,15 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.6);
       z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
     .modal-backdrop.open { display: flex; }
 
-    .modal {
-      background: #fff;
-      border-radius: 16px;
-      padding: 22px;
-      width: 100%;
-      max-width: 430px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
+    .modal { background: #fff; border-radius: 16px; padding: 22px; width: 100%; max-width: 430px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
     .modal h3 { color: var(--primary); margin-bottom: 8px; }
     .modal p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
@@ -429,11 +464,15 @@
       display: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
-
     .toast.show { display: block; }
   </style>
 </head>
 <body>
+
+  <!-- خلفية الكارسول المتحركة -->
+  <div class="bg-carousel" id="bgCarousel"></div>
+  <div class="bg-overlay"></div>
+  <canvas id="rainCanvas"></canvas>
 
   <div class="announcement-bar" id="topAnnouncementBar">
     مرحباً بكم في منصة «بدّلها» — جميع القطع مفروزة ومغسولة ومكوية بعناية لخدمة أسرنا بكرامة
@@ -443,9 +482,10 @@
     <div class="header-inner">
       <div class="brand">
         <h1 id="siteTitleDisplay">بدّلها — منصة التبادل الذكي للمستلزمات</h1>
-        <p id="siteTaglineDisplay">شعارنا: «لا مستحيل بالأمل — من لا شيء إلى كل شيء» | الكلية الجامعية للعلوم التطبيقية</p>
+        <p id="siteTaglineDisplay">ريادة الأعمال — إشراف الدكتور الفاضل سامي أبو شمالة | الكلية الجامعية للعلوم التطبيقية</p>
       </div>
       <div class="header-actions">
+        <button class="btn btn-outline btn-sm" onclick="speakSalawat(true)">🔊 صلِّ على النبي ﷺ</button>
         <span class="cloud-pill">
           <span class="dot" id="cloudDot"></span>
           <span id="cloudStatusText">متصل بالسحابة النشطة</span>
@@ -459,20 +499,82 @@
   <div class="container">
 
     <!-- =========================================================
-         الصفحة 1: بوابة الدخول الرئيسية (تفصل الزبائن عن صفحة البيانات)
+         الصفحة 1: البوابة الرئيسية (شعارات، إشراف، طقس، مطر، حكم، كارسول، بوابات)
     ========================================================== -->
     <div id="gatePage" class="page-view active">
-      <div class="gate-hero">
+      <div class="gate-shell">
+
+        <!-- شعار المنصة وشعار الكلية -->
+        <div class="logos-banner">
+          <div class="logo-box">
+            <img id="platformLogoImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><rect rx='18' width='80' height='80' fill='%230e7490'/><text x='40' y='48' font-size='22' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>بدّلها</text></svg>" alt="شعار منصة بدّلها" />
+            <div>
+              <div class="title">منصة بدّلها</div>
+              <div class="sub">التبادل الذكي للمستلزمات • من لا شيء إلى كل شيء</div>
+            </div>
+          </div>
+
+          <div class="logo-box">
+            <img id="collegeLogoImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><rect rx='18' width='80' height='80' fill='%230f3057'/><text x='40' y='36' font-size='14' font-weight='bold' fill='%234ade80' text-anchor='middle' font-family='Arial'>UCAS</text><text x='40' y='56' font-size='11' fill='white' text-anchor='middle' font-family='Arial'>الكلية الجامعية</text></svg>" alt="شعار الكلية الجامعية للعلوم التطبيقية" />
+            <div>
+              <div class="title">الكلية الجامعية للعلوم التطبيقية</div>
+              <div class="sub">نحو جامعة العلوم التطبيقية</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- مساق ريادة الأعمال وإشراف الدكتور -->
+        <div class="supervision-banner">
+          <div>
+            <strong>ريادة الأعمال — إشراف الدكتور الفاضل سامي أبو شمالة</strong>
+            <div style="font-size:0.84rem; color:var(--muted);">مشروع طلابي ريادي مجتمعي قائم على الاستدامة وتدوير المستلزمات بكرامة</div>
+          </div>
+          <span class="tag status-ok">بوابة الدخول الموحدة</span>
+        </div>
+
+        <!-- التحية، الساعة، التاريخ، اليوم، وحالة الطقس -->
+        <div class="info-widgets-grid">
+          <div class="widget-card">
+            <div class="greeting-txt" id="greetingText">مساء الخير</div>
+            <div class="clock-txt" id="liveClock">--:--:--</div>
+            <div class="date-txt" id="liveDateText">الأحد، ٦ ديسمبر ٢٠٢٦</div>
+          </div>
+
+          <div class="widget-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:var(--primary); font-size:0.95rem;">حالة الطقس — غزة / الوسطى</strong>
+              <button class="btn btn-outline btn-sm" onclick="toggleRainSimulation()" id="rainToggleBtn">🌧️ محاكاة المطر</button>
+            </div>
+            <div class="weather-row">
+              <div>
+                <div class="weather-temp" id="weatherTemp">--°C</div>
+                <div class="weather-desc" id="weatherDesc">جاري تحديث الطقس...</div>
+              </div>
+              <div id="weatherIcon" style="font-size:2rem;">⛅</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- حكمة اليوم (حكم عامة كثيرة) -->
+        <div class="wisdom-box">
+          <div class="wisdom-content">
+            <div class="wisdom-label">💡 حكمة اليوم</div>
+            <div class="wisdom-text" id="dailyWisdomText"></div>
+          </div>
+          <button class="btn btn-amber btn-sm" onclick="nextWisdom()">🔄 حكمة أخرى</button>
+        </div>
+
+        <!-- بوابات الدخول الأربع -->
         <div class="gate-title">
-          <h2>اختر بوابة الدخول المناسبة</h2>
-          <p>تم فصل واجهة تصفح الزبائن عن صفحة إدارة البيانات والسجلات السحابية لخصوصية وتنظيم أعلى</p>
+          <h2>اختر بوابة الدخول</h2>
+          <p>بوابة الزبائن منفصلة عن صفحة إدارة البيانات والسجلات السحابية</p>
         </div>
 
         <div class="gate-grid">
           <div class="gate-card">
             <div>
               <h3>🛍️ بوابة الزبائن والأسر</h3>
-              <p>الدخول إلى صفحة عرض القطع بالصور، الشراء الرمزي، الاستبدال، أو إرسال مستلزمات فائضة.</p>
+              <p>الدخول إلى صفحة عرض القطع بالصور، الشراء الرمزي، الاستبدال، أو إرسال فائض المستلزمات.</p>
             </div>
             <button class="btn btn-primary" onclick="openAuthModal('customer')">دخول الزبائن</button>
           </div>
@@ -480,7 +582,7 @@
           <div class="gate-card">
             <div>
               <h3>👥 بوابة أعضاء الفريق</h3>
-              <p>الانتقال إلى صفحة البيانات والتشغيل باختيار الاسم من القائمة وإدخال الرقم الجامعي.</p>
+              <p>الانتقال إلى صفحة البيانات باختيار الاسم من القائمة وإدخال الرقم الجامعي.</p>
             </div>
             <button class="btn btn-navy" onclick="openAuthModal('member')">دخول أعضاء الفريق</button>
           </div>
@@ -488,7 +590,7 @@
           <div class="gate-card">
             <div>
               <h3>👑 بوابة المدير العام</h3>
-              <p>محمد رائد وصفي حمد — الدخول لصفحة البيانات، إدارة الأعضاء، الصلاحيات، ومظهر الموقع.</p>
+              <p>محمد رائد وصفي حمد — إدارة البيانات، الصلاحيات، المظهر، الخلفيات، والشعارات.</p>
             </div>
             <button class="btn btn-emerald" onclick="openAuthModal('manager')">دخول المدير</button>
           </div>
@@ -496,16 +598,17 @@
           <div class="gate-card">
             <div>
               <h3>🛡️ بوابة نائب المدير</h3>
-              <p>محمد طلعت صالح الدغمه — الدخول لصفحة البيانات ومتابعة العمل حسب الصلاحيات الممنوحة.</p>
+              <p>محمد طلعت صالح الدغمه — متابعة البيانات حسب الصلاحيات الممنوحة من المدير.</p>
             </div>
             <button class="btn btn-amber" onclick="openAuthModal('deputy')">دخول النائب</button>
           </div>
         </div>
+
       </div>
     </div>
 
     <!-- =========================================================
-         الصفحة 2: منصة الزبائن والأسر (واجهة نظيفة ومستقلة تماماً)
+         الصفحة 2: منصة الزبائن والأسر
     ========================================================== -->
     <div id="customerPage" class="page-view">
       <nav class="tabs">
@@ -514,7 +617,6 @@
         <button class="tab-btn" onclick="showCustomerSub('custChat', this)">💬 مجتمع بدّلها والتواصل</button>
       </nav>
 
-      <!-- قسم السوق -->
       <div id="custMarket" class="sub-section active">
         <div class="card">
           <div class="card-header">
@@ -570,7 +672,6 @@
         </div>
       </div>
 
-      <!-- قسم التبرع / الفائض -->
       <div id="custDonate" class="sub-section">
         <div class="card">
           <div class="card-header">
@@ -611,7 +712,6 @@
         </div>
       </div>
 
-      <!-- قسم التواصل -->
       <div id="custChat" class="sub-section">
         <div class="card">
           <div class="card-header">
@@ -650,7 +750,6 @@
     ========================================================== -->
     <div id="adminDataPage" class="page-view">
 
-      <!-- الإحصائيات السحابية -->
       <div class="stats-row">
         <div class="stat"><strong id="statItems">0</strong><span>القطع المعروضة</span></div>
         <div class="stat"><strong id="statOrders">0</strong><span>طلبات الزبائن</span></div>
@@ -662,11 +761,11 @@
         <button class="tab-btn active" onclick="showAdminSub('admItemsTab', this)">📦 إدارة القطع والصور</button>
         <button class="tab-btn" onclick="showAdminSub('admRequestsTab', this)">📋 الطلبات والرسائل</button>
         <button class="tab-btn" id="tabBtnLogins" onclick="showAdminSub('admLoginsTab', this)">🧾 سجل دخول الزبائن</button>
-        <button class="tab-btn" id="tabBtnAppearance" onclick="showAdminSub('admAppearanceTab', this)">🎨 تخصيص مظهر الموقع</button>
+        <button class="tab-btn" id="tabBtnAppearance" onclick="showAdminSub('admAppearanceTab', this)">🎨 المظهر والخلفيات والشعارات</button>
         <button class="tab-btn" id="tabBtnManagerPerms" onclick="showAdminSub('admManagerPermsTab', this)">⚙️ صلاحيات الفريق والأعضاء</button>
       </nav>
 
-      <!-- تبويب 1: إدارة القطع ونشر الصور -->
+      <!-- تبويب 1: إدارة القطع -->
       <div id="admItemsTab" class="sub-section active">
         <div class="card" id="addItemCard">
           <div class="card-header">
@@ -697,7 +796,7 @@
                 <input type="number" id="newItemPrice" min="1" value="6" required />
               </div>
               <div>
-                <label>رفع صورة القطعة (من الجوال أو اللابتوب)</label>
+                <label>رفع صورة القطعة</label>
                 <input type="file" id="newItemImageFile" accept="image/*" />
               </div>
             </div>
@@ -790,11 +889,11 @@
         </div>
       </div>
 
-      <!-- تبويب 4: تخصيص مظهر الموقع وهويته -->
+      <!-- تبويب 4: المظهر والخلفيات والشعارات -->
       <div id="admAppearanceTab" class="sub-section">
         <div class="card">
           <div class="card-header">
-            <h3>التحكم بمظهر الموقع والألوان والنصوص الترحيبية</h3>
+            <h3>التحكم بمظهر الموقع والألوان والنصوص</h3>
             <span class="tag">ينعكس سحابياً على جميع الزوار</span>
           </div>
           <form onsubmit="saveThemeSettings(event)">
@@ -804,7 +903,7 @@
                 <input type="text" id="cfgSiteTitle" required />
               </div>
               <div>
-                <label>الشعار الفرعي أسفل الاسم</label>
+                <label>الشعار الفرعي / الإشراف</label>
                 <input type="text" id="cfgSiteTagline" required />
               </div>
               <div>
@@ -812,11 +911,11 @@
                 <input type="text" id="cfgAnnouncement" required />
               </div>
               <div>
-                <label>اللون الأساسي (الهيدر والأزرار)</label>
+                <label>اللون الأساسي</label>
                 <input type="color" id="cfgPrimaryColor" />
               </div>
               <div>
-                <label>اللون الثانوي (التدرج والفلاتر)</label>
+                <label>اللون الثانوي</label>
                 <input type="color" id="cfgSecondaryColor" />
               </div>
               <div>
@@ -826,13 +925,39 @@
             </div>
             <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-emerald">حفظ وتطبيق المظهر سحابياً</button>
-              <button type="button" class="btn btn-outline" onclick="resetDefaultTheme()">استعادة الألوان الافتراضية</button>
+              <button type="button" class="btn btn-outline" onclick="resetDefaultTheme()">استعادة الافتراضي</button>
             </div>
           </form>
         </div>
+
+        <!-- رفع خلفيات الكارسول والشعارات (للمدير) -->
+        <div class="card" id="mediaUploadCard">
+          <div class="card-header">
+            <h3>رفع خلفيات الكارسول للبوابة + شعار المنصة وشعار الكلية</h3>
+            <span class="tag status-ok">تحكم المدير</span>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>إضافة صورة خلفية جديدة للبوابة (كارسول)</label>
+              <input type="file" id="uploadBgSlideInput" accept="image/*" onchange="handleBgSlideUpload(this)" />
+            </div>
+            <div>
+              <label>رفع شعار منصة «بدّلها»</label>
+              <input type="file" id="uploadPlatformLogoInput" accept="image/*" onchange="handleLogoUpload(this, 'platform')" />
+            </div>
+            <div>
+              <label>رفع شعار الكلية الجامعية</label>
+              <input type="file" id="uploadCollegeLogoInput" accept="image/*" onchange="handleLogoUpload(this, 'college')" />
+            </div>
+          </div>
+          <div style="margin-top: 12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetCarouselSlides()">استعادة خلفيات الكارسول الافتراضية</button>
+            <span id="slidesCountHint" style="font-size:0.84rem; color:var(--muted);"></span>
+          </div>
+        </div>
       </div>
 
-      <!-- تبويب 5: صلاحيات الفريق والأعضاء (بيد المدير) -->
+      <!-- تبويب 5: صلاحيات الفريق والأعضاء -->
       <div id="admManagerPermsTab" class="sub-section">
         <div class="card" id="managerControlCard">
           <div class="card-header">
@@ -841,55 +966,26 @@
           </div>
 
           <div class="perm-grid">
-            <!-- صلاحيات النائب -->
             <div class="perm-box">
               <h4>🛡️ صلاحيات النائب (محمد طلعت صالح الدغمه)</h4>
-              <label class="check-row">
-                <input type="checkbox" id="perm_deputy_items" onchange="updatePermissionsFromUI()" />
-                نشر وحذف القطع ورفع الصور
-              </label>
-              <label class="check-row">
-                <input type="checkbox" id="perm_deputy_orders" onchange="updatePermissionsFromUI()" />
-                اعتماد الطلبات وإدارتها
-              </label>
-              <label class="check-row">
-                <input type="checkbox" id="perm_deputy_logins" onchange="updatePermissionsFromUI()" />
-                الاطلاع على سجل دخول الزبائن
-              </label>
-              <label class="check-row">
-                <input type="checkbox" id="perm_deputy_appearance" onchange="updatePermissionsFromUI()" />
-                تعديل مظهر الموقع والألوان والنصوص
-              </label>
+              <label class="check-row"><input type="checkbox" id="perm_deputy_items" onchange="updatePermissionsFromUI()" /> نشر وحذف القطع ورفع الصور</label>
+              <label class="check-row"><input type="checkbox" id="perm_deputy_orders" onchange="updatePermissionsFromUI()" /> اعتماد الطلبات وإدارتها</label>
+              <label class="check-row"><input type="checkbox" id="perm_deputy_logins" onchange="updatePermissionsFromUI()" /> الاطلاع على سجل دخول الزبائن</label>
+              <label class="check-row"><input type="checkbox" id="perm_deputy_appearance" onchange="updatePermissionsFromUI()" /> تعديل المظهر والخلفيات والشعارات</label>
             </div>
 
-            <!-- صلاحيات أعضاء الفريق -->
             <div class="perm-box">
               <h4>👥 صلاحيات أعضاء الفريق المعتمدين</h4>
-              <label class="check-row">
-                <input type="checkbox" id="perm_member_items" onchange="updatePermissionsFromUI()" />
-                نشر وحذف القطع ورفع الصور
-              </label>
-              <label class="check-row">
-                <input type="checkbox" id="perm_member_orders" onchange="updatePermissionsFromUI()" />
-                اعتماد الطلبات وإدارتها
-              </label>
-              <label class="check-row">
-                <input type="checkbox" id="perm_member_logins" onchange="updatePermissionsFromUI()" />
-                الاطلاع على سجل دخول الزبائن
-              </label>
-              <label class="check-row">
-                <input type="checkbox" id="perm_member_appearance" onchange="updatePermissionsFromUI()" />
-                تعديل مظهر الموقع والألوان والنصوص
-              </label>
+              <label class="check-row"><input type="checkbox" id="perm_member_items" onchange="updatePermissionsFromUI()" /> نشر وحذف القطع ورفع الصور</label>
+              <label class="check-row"><input type="checkbox" id="perm_member_orders" onchange="updatePermissionsFromUI()" /> اعتماد الطلبات وإدارتها</label>
+              <label class="check-row"><input type="checkbox" id="perm_member_logins" onchange="updatePermissionsFromUI()" /> الاطلاع على سجل دخول الزبائن</label>
+              <label class="check-row"><input type="checkbox" id="perm_member_appearance" onchange="updatePermissionsFromUI()" /> تعديل المظهر والخلفيات والشعارات</label>
             </div>
           </div>
         </div>
 
-        <!-- إضافة وحذف الأعضاء -->
         <div class="card" id="addMemberCard">
-          <div class="card-header">
-            <h3>إضافة عضو جديد إلى الفريق</h3>
-          </div>
+          <div class="card-header"><h3>إضافة عضو جديد إلى الفريق</h3></div>
           <form onsubmit="addTeamMember(event)">
             <div class="form-grid">
               <div>
@@ -908,9 +1004,7 @@
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <h3>قائمة أعضاء الفريق المعتمدين</h3>
-          </div>
+          <div class="card-header"><h3>قائمة أعضاء الفريق المعتمدين</h3></div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
@@ -962,10 +1056,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- ربط Firebase Realtime Database النشط -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCvsinDZnWJhIzT-ZK7sF32Iy",
@@ -1009,28 +1102,68 @@
 
     const DEFAULT_THEME = {
       siteTitle: "بدّلها — منصة التبادل الذكي للمستلزمات",
-      siteTagline: "شعارنا: «لا مستحيل بالأمل — من لا شيء إلى كل شيء» | الكلية الجامعية للعلوم التطبيقية",
+      siteTagline: "ريادة الأعمال — إشراف الدكتور الفاضل سامي أبو شمالة | الكلية الجامعية للعلوم التطبيقية",
       announcement: "مرحباً بكم في منصة «بدّلها» — جميع القطع مفروزة ومغسولة ومكوية بعناية لخدمة أسرنا بكرامة",
       primary: "#0f3057",
       secondary: "#0e7490",
       accent: "#15803d"
     };
 
+    const DEFAULT_SLIDES = [
+      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=70",
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=70",
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=70"
+    ];
+
+    const WISDOMS = [
+      "لا مستحيل بالأمل؛ فالفكرة الصغيرة الصادقة تصنع أثراً كبيراً في حياة الناس.",
+      "ريادة الأعمال الحقيقية تبدأ من ملاحظة حاجة مجتمعية وتحويلها إلى حل يحفظ الكرامة.",
+      "ما يُعاد إحياؤه بالمحبة والعناية يفتح أبواب خير لم تكن في الحسبان.",
+      "العمل الجماعي المنظم يختصر المسافات ويجعل الصعب ممكناً.",
+      "أفضل الاستثمار ما بقي أثره في نفوس الناس قبل أن يُعدّ في الأرقام.",
+      "الصبر في البدايات، والإتقان في التفاصيل، والصدق في النية مفاتيح كل نجاح.",
+      "قد لا تملك كل شيء دفعة واحدة، لكنك تستطيع أن تبدأ بما تملك وتطوّره.",
+      "الكرامة في العطاء أن يشعر المستفيد بأنه شريك لا متلقٍ فقط.",
+      "الاستدامة تبدأ حين نجعل الحل عملياً ومقبولاً وقابلاً للنمو يوماً بعد يوم.",
+      "كل تجربة مهما بدت بسيطة تحمل درساً يبني خبرتك القيادية والريادية.",
+      "النظام والوضوح هما أساس الثقة بين الفريق والجمهور.",
+      "المبادرة في وقت الحاجة أبلغ من ألف شعار.",
+      "اجعل هدفك نفع الناس، فالتوفيق يسير في طريق المصلحين.",
+      "التجدد المستمر يحمي المشاريع والأفكار من الجمود.",
+      "من لا شيء إلى كل شيء رحلة تصنعها الإرادة والعمل المتواصل.",
+      "الإتقان في الفرز والغسل والكي والتقديم رسالة احترام لكل زبون وأسرة.",
+      "القيادة الحقيقية تمكين للأعضاء وتوزيع للأدوار بروح الفريق الواحد.",
+      "الفرص تختبئ أحياناً خلف التحديات التي يتجاوزها الآخرون.",
+      "الشفافية وحفظ السجلات هما عمود الإدارة الناجحة.",
+      "خطوة واحدة مدروسة اليوم خير من تردد طويل لا يثمر.",
+      "الرحمة والتكافل يجمعان القلوب ويبنيان مجتمعاً أكثر تماسكاً.",
+      "كل فكرة ريادية ناجحة بدأت بسؤال: كيف نُحسّن هذا الواقع؟",
+      "الالتزام بالكلمة والوقت يبني سمعة لا تُقدّر بثمن.",
+      "التعلّم المستمر يجعل الطالب رائد أعمال قادراً على ابتكار الحلول.",
+      "بالأمل نبدأ، وبالعمل نُنجز، وبالكرامة نستمر."
+    ];
+
     let state = {
-      role: "gate", // gate | customer | member | manager | deputy
+      role: "gate",
       memberName: "",
       category: "الكل",
       pendingRole: null,
+      wisdomIndex: null,
+      manualRain: null, // null = تلقائي حسب الطقس، true = ممطر، false = غير ممطر
+      isRainyWeather: false,
       members: [...DEFAULT_MEMBERS],
       items: [...DEFAULT_ITEMS],
       orders: [],
       donations: [],
       messages: [
-        { author: "محمد رائد وصفي حمد (المدير)", type: "ترحيب", text: "أهلاً بكم في منصة بدّلها — لا مستحيل بالأمل.", time: "اليوم" }
+        { author: "محمد رائد وصفي حمد (المدير)", type: "ترحيب", text: "أهلاً بكم في منصة بدّلها — ريادة الأعمال بإشراف الدكتور الفاضل سامي أبو شمالة.", time: "اليوم" }
       ],
       customerLogins: [],
       permissions: JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS)),
-      theme: { ...DEFAULT_THEME }
+      theme: { ...DEFAULT_THEME },
+      slides: [...DEFAULT_SLIDES],
+      platformLogo: "",
+      collegeLogo: ""
     };
 
     function showToast(msg) {
@@ -1052,21 +1185,201 @@
       }
     }
 
-    // مزامنة حية مع Firebase Realtime Database
+    // صوت تلقائي "صلِّ على النبي ﷺ"
+    window.speakSalawat = function (forceToast = false) {
+      const phrase = "اللهم صلِّ وسلم وبارك على نبينا محمد";
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(phrase);
+          utter.lang = "ar-SA";
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+      if (forceToast) showToast("ﷺ اللهم صلِّ وسلم وبارك على نبينا محمد");
+    };
+
+    // محاولة تشغيل الصوت تلقائياً عند التحميل أو أول نقرة على الصفحة
+    window.addEventListener("load", () => {
+      speakSalawat(false);
+    });
+    document.addEventListener("click", function onFirstInteract() {
+      speakSalawat(false);
+      document.removeEventListener("click", onFirstInteract);
+    }, { once: true });
+
+    // الساعة والتاريخ واليوم والتحية (صباح الخير / مساء الخير)
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const isMorning = hour >= 4 && hour < 12;
+      document.getElementById("greetingText").textContent = isMorning ? "☀️ صباح الخير" : "🌙 مساء الخير";
+
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("ar-EG", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      document.getElementById("liveDateText").textContent = now.toLocaleDateString("ar-EG", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+    setInterval(updateClockAndGreeting, 1000);
+    updateClockAndGreeting();
+
+    // حالة الطقس والمطر
+    function applyRainState() {
+      const shouldRain = state.manualRain !== null ? state.manualRain : state.isRainyWeather;
+      const canvas = document.getElementById("rainCanvas");
+      if (shouldRain) {
+        canvas.classList.add("raining");
+        startRainAnimation();
+      } else {
+        canvas.classList.remove("raining");
+      }
+    }
+
+    window.toggleRainSimulation = function () {
+      const current = document.getElementById("rainCanvas").classList.contains("raining");
+      state.manualRain = !current;
+      applyRainState();
+      showToast(state.manualRain ? "تم تفعيل هطول المطر على الصفحة" : "تم إيقاف المطر");
+    };
+
+    async function fetchWeather() {
+      try {
+        // إحداثيات دير البلح / الوسطى - غزة
+        const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=31.417&longitude=34.350&current=temperature_2m,weather_code");
+        const data = await res.json();
+        const temp = Math.round(data.current.temperature_2m);
+        const code = data.current.weather_code;
+        const rainCodes = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
+        const isRain = rainCodes.includes(code);
+        state.isRainyWeather = isRain;
+
+        let desc = "غائم جزئياً / معتدل";
+        let icon = "⛅";
+        if (code === 0) { desc = "صحو ومشمس"; icon = "☀️"; }
+        else if (isRain) { desc = "ماطر"; icon = "🌧️"; }
+        else if (code >= 1 && code <= 3) { desc = "غائم جزئياً"; icon = "⛅"; }
+        else if (code >= 45 && code <= 48) { desc = "ضباب / عوالق"; icon = "🌫️"; }
+
+        document.getElementById("weatherTemp").textContent = `${temp}°C`;
+        document.getElementById("weatherDesc").textContent = desc;
+        document.getElementById("weatherIcon").textContent = icon;
+        applyRainState();
+      } catch (e) {
+        document.getElementById("weatherTemp").textContent = "16°C";
+        document.getElementById("weatherDesc").textContent = "معتدل / غائم";
+        document.getElementById("weatherIcon").textContent = "⛅";
+        applyRainState();
+      }
+    }
+    fetchWeather();
+
+    // رسم حبات المطر على Canvas
+    let rainAnimStarted = false;
+    function startRainAnimation() {
+      const canvas = document.getElementById("rainCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const drops = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        len: 10 + Math.random() * 14,
+        speed: 5 + Math.random() * 6
+      }));
+
+      if (rainAnimStarted) return;
+      rainAnimStarted = true;
+
+      function draw() {
+        if (canvas.classList.contains("raining")) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.72)";
+          ctx.lineWidth = 1.4;
+          for (const d of drops) {
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x - 2, d.y + d.len);
+            ctx.stroke();
+            d.y += d.speed;
+            d.x -= 0.6;
+            if (d.y > canvas.height) {
+              d.y = -20;
+              d.x = Math.random() * canvas.width;
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+    window.addEventListener("resize", () => {
+      const c = document.getElementById("rainCanvas");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    });
+
+    // حكمة اليوم
+    function initWisdom() {
+      const dayNum = Math.floor(Date.now() / 86400000);
+      state.wisdomIndex = dayNum % WISDOMS.length;
+      document.getElementById("dailyWisdomText").textContent = WISDOMS[state.wisdomIndex];
+    }
+    window.nextWisdom = function () {
+      state.wisdomIndex = ((state.wisdomIndex ?? 0) + 1) % WISDOMS.length;
+      document.getElementById("dailyWisdomText").textContent = WISDOMS[state.wisdomIndex];
+    };
+    initWisdom();
+
+    // خلفية الكارسول المتحركة
+    let slideTimer = null;
+    let currentSlideIdx = 0;
+    function renderCarouselSlides() {
+      const container = document.getElementById("bgCarousel");
+      const slides = state.slides && state.slides.length ? state.slides : DEFAULT_SLIDES;
+      container.innerHTML = slides.map((src, idx) =>
+        `<div class="bg-slide ${idx === 0 ? "active" : ""}" style="background-image:url('${src}')"></div>`
+      ).join("");
+
+      const hint = document.getElementById("slidesCountHint");
+      if (hint) hint.textContent = `عدد صور الكارسول الحالية: ${slides.length}`;
+
+      if (slideTimer) clearInterval(slideTimer);
+      currentSlideIdx = 0;
+      slideTimer = setInterval(() => {
+        const els = container.querySelectorAll(".bg-slide");
+        if (!els.length) return;
+        els[currentSlideIdx].classList.remove("active");
+        currentSlideIdx = (currentSlideIdx + 1) % els.length;
+        els[currentSlideIdx].classList.add("active");
+      }, 5000);
+    }
+
+    // مزامنة Firebase
     function initCloudSync() {
       const rootRef = ref(db, "baddelha_v2");
       onValue(rootRef, (snapshot) => {
         setCloudStatus(true);
         const data = snapshot.val();
         if (!data) {
-          // تهيئة أولى للسحابة
           set(rootRef, {
             members: state.members,
             items: state.items,
             permissions: state.permissions,
             theme: state.theme,
+            slides: state.slides,
             messages: state.messages
           }).catch(() => {});
+          renderCarouselSlides();
           return;
         }
 
@@ -1081,18 +1394,22 @@
         else state.customerLogins = [];
         if (data.permissions) state.permissions = { ...DEFAULT_PERMISSIONS, ...data.permissions };
         if (data.theme) state.theme = { ...DEFAULT_THEME, ...data.theme };
+        if (data.slides) state.slides = Array.isArray(data.slides) ? data.slides : Object.values(data.slides);
+        if (data.platformLogo) state.platformLogo = data.platformLogo;
+        if (data.collegeLogo) state.collegeLogo = data.collegeLogo;
 
-        applyThemeToDOM();
+        applyThemeAndLogos();
+        renderCarouselSlides();
         renderAll();
-      }, (err) => {
-        console.warn("Firebase sync fallback:", err);
+      }, () => {
         setCloudStatus(false);
-        applyThemeToDOM();
+        applyThemeAndLogos();
+        renderCarouselSlides();
         renderAll();
       });
     }
 
-    function applyThemeToDOM() {
+    function applyThemeAndLogos() {
       const t = state.theme;
       document.documentElement.style.setProperty("--primary", t.primary);
       document.documentElement.style.setProperty("--secondary", t.secondary);
@@ -1100,6 +1417,9 @@
       document.getElementById("siteTitleDisplay").textContent = t.siteTitle;
       document.getElementById("siteTaglineDisplay").textContent = t.siteTagline;
       document.getElementById("topAnnouncementBar").textContent = t.announcement;
+
+      if (state.platformLogo) document.getElementById("platformLogoImg").src = state.platformLogo;
+      if (state.collegeLogo) document.getElementById("collegeLogoImg").src = state.collegeLogo;
 
       const cfgTitle = document.getElementById("cfgSiteTitle");
       if (cfgTitle) {
@@ -1119,7 +1439,6 @@
       return false;
     }
 
-    // التنقل بين الصفحات المنفصلة
     function switchPage(pageId) {
       document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
       document.getElementById(pageId).classList.add("active");
@@ -1147,7 +1466,6 @@
       if (btn) btn.classList.add("active");
     };
 
-    // نافذة تسجيل الدخول
     window.openAuthModal = function (role) {
       state.pendingRole = role;
       const title = document.getElementById("authModalTitle");
@@ -1200,33 +1518,25 @@
       if (!role) return;
 
       if (role === "customer") {
-        if (code !== PASSCODES.customer) {
-          showToast("كلمة مرور الزبائن غير صحيحة");
-          return;
-        }
+        if (code !== PASSCODES.customer) { showToast("كلمة مرور الزبائن غير صحيحة"); return; }
         const custName = document.getElementById("customerLoginNameInput").value.trim() || "زبون";
         push(ref(db, "baddelha_v2/customerLogins"), {
           name: custName,
           passcodeUsed: code,
           time: new Date().toLocaleString("ar-EG")
         }).catch(() => {});
-
         state.role = "customer";
         document.getElementById("currentRolePill").textContent = `بوابة الزبائن — ${custName}`;
         closeAuthModal();
         switchPage("customerPage");
         renderAll();
-        showToast("أهلاً بك في منصة بدّلها");
         return;
       }
 
       if (role === "member") {
         const selName = document.getElementById("memberNameSelect").value;
         const found = state.members.find(m => m.name === selName && String(m.id).trim() === code);
-        if (!found) {
-          showToast("الرقم الجامعي غير صحيح");
-          return;
-        }
+        if (!found) { showToast("الرقم الجامعي غير صحيح"); return; }
         state.role = "member";
         state.memberName = found.name;
         document.getElementById("currentRolePill").textContent = `عضو فريق: ${found.name}`;
@@ -1238,10 +1548,7 @@
       }
 
       if (role === "manager") {
-        if (code !== PASSCODES.manager) {
-          showToast("كلمة مرور المدير غير صحيحة");
-          return;
-        }
+        if (code !== PASSCODES.manager) { showToast("كلمة مرور المدير غير صحيحة"); return; }
         state.role = "manager";
         state.memberName = "محمد رائد وصفي حمد";
         document.getElementById("currentRolePill").textContent = "المدير: محمد رائد وصفي حمد";
@@ -1253,10 +1560,7 @@
       }
 
       if (role === "deputy") {
-        if (code !== PASSCODES.deputy) {
-          showToast("كلمة مرور النائب غير صحيحة");
-          return;
-        }
+        if (code !== PASSCODES.deputy) { showToast("كلمة مرور النائب غير صحيحة"); return; }
         state.role = "deputy";
         state.memberName = "محمد طلعت صالح الدغمه";
         document.getElementById("currentRolePill").textContent = "النائب: محمد طلعت صالح الدغمه";
@@ -1267,8 +1571,7 @@
       }
     };
 
-    // ضغط الصورة وتحويلها لرفعها سحابياً بسهولة
-    function compressImageToDataURL(file) {
+    function compressImageToDataURL(file, maxW = 650, quality = 0.72) {
       return new Promise((resolve) => {
         if (!file) { resolve(""); return; }
         const reader = new FileReader();
@@ -1276,13 +1579,12 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement("canvas");
-            const maxW = 650;
             const scale = Math.min(1, maxW / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.src = e.target.result;
         };
@@ -1290,19 +1592,52 @@
       });
     }
 
+    window.handleBgSlideUpload = async function (input) {
+      if (!hasPerm("appearance")) { showToast("ليس لديك صلاحية تعديل الخلفيات"); return; }
+      const file = input.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageToDataURL(file, 1100, 0.72);
+      const updated = [...state.slides, dataUrl];
+      await set(ref(db, "baddelha_v2/slides"), updated).catch(() => {});
+      state.slides = updated;
+      renderCarouselSlides();
+      input.value = "";
+      showToast("تمت إضافة الخلفية إلى الكارسول سحابياً");
+    };
+
+    window.resetCarouselSlides = async function () {
+      if (!hasPerm("appearance")) return;
+      state.slides = [...DEFAULT_SLIDES];
+      await set(ref(db, "baddelha_v2/slides"), state.slides).catch(() => {});
+      renderCarouselSlides();
+      showToast("تمت استعادة خلفيات الكارسول الافتراضية");
+    };
+
+    window.handleLogoUpload = async function (input, target) {
+      if (!hasPerm("appearance")) { showToast("ليس لديك صلاحية تعديل الشعارات"); return; }
+      const file = input.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageToDataURL(file, 260, 0.8);
+      if (target === "platform") {
+        state.platformLogo = dataUrl;
+        await set(ref(db, "baddelha_v2/platformLogo"), dataUrl).catch(() => {});
+        showToast("تم تحديث شعار المنصة");
+      } else {
+        state.collegeLogo = dataUrl;
+        await set(ref(db, "baddelha_v2/collegeLogo"), dataUrl).catch(() => {});
+        showToast("تم تحديث شعار الكلية");
+      }
+      applyThemeAndLogos();
+      input.value = "";
+    };
+
     window.addNewItem = async function (e) {
       e.preventDefault();
-      if (!hasPerm("items")) {
-        showToast("ليس لديك صلاحية نشر القطع حالياً");
-        return;
-      }
+      if (!hasPerm("items")) { showToast("ليس لديك صلاحية نشر القطع"); return; }
       const btn = document.getElementById("publishItemBtn");
       btn.disabled = true;
-      btn.textContent = "جاري رفع الصورة وحفظ القطعة...";
-
-      const fileInput = document.getElementById("newItemImageFile");
-      const imageData = await compressImageToDataURL(fileInput.files[0]);
-
+      btn.textContent = "جاري الرفع...";
+      const imageData = await compressImageToDataURL(document.getElementById("newItemImageFile").files[0]);
       const newItem = {
         id: "item_" + Date.now(),
         title: document.getElementById("newItemTitle").value.trim(),
@@ -1312,7 +1647,6 @@
         status: "متاح",
         image: imageData
       };
-
       const updated = [newItem, ...state.items];
       await set(ref(db, "baddelha_v2/items"), updated).catch(() => {});
       state.items = updated;
@@ -1320,14 +1654,11 @@
       btn.disabled = false;
       btn.textContent = "نشر القطعة والصورة سحابياً";
       renderAll();
-      showToast("تم نشر القطعة والصورة في السحابة بنجاح");
+      showToast("تم نشر القطعة سحابياً");
     };
 
     window.deleteItem = async function (id) {
-      if (!hasPerm("items")) {
-        showToast("ليس لديك صلاحية حذف القطع");
-        return;
-      }
+      if (!hasPerm("items")) { showToast("ليس لديك صلاحية الحذف"); return; }
       const updated = state.items.filter(i => i.id !== id);
       await set(ref(db, "baddelha_v2/items"), updated).catch(() => {});
       state.items = updated;
@@ -1345,12 +1676,11 @@
     window.selectItemForOrder = function (title) {
       document.getElementById("orderItemTitle").value = title;
       document.getElementById("orderCard").scrollIntoView({ behavior: "smooth" });
-      showToast("تم اختيار القطعة في نموذج الطلب");
     };
 
     window.submitOrder = async function (e) {
       e.preventDefault();
-      const payload = {
+      await push(ref(db, "baddelha_v2/orders"), {
         type: document.getElementById("orderType").value,
         itemTitle: document.getElementById("orderItemTitle").value.trim(),
         customerName: document.getElementById("orderCustomerName").value.trim(),
@@ -1358,15 +1688,14 @@
         area: document.getElementById("orderArea").value.trim(),
         status: "قيد المراجعة",
         time: new Date().toLocaleString("ar-EG")
-      };
-      await push(ref(db, "baddelha_v2/orders"), payload).catch(() => {});
+      }).catch(() => {});
       e.target.reset();
-      showToast("تم إرسال طلبك سحابياً بنجاح");
+      showToast("تم إرسال طلبك سحابياً");
     };
 
     window.submitDonation = async function (e) {
       e.preventDefault();
-      const payload = {
+      await push(ref(db, "baddelha_v2/donations"), {
         name: document.getElementById("donName").value.trim(),
         phone: document.getElementById("donPhone").value.trim(),
         category: document.getElementById("donCat").value,
@@ -1374,24 +1703,16 @@
         notes: document.getElementById("donNotes").value.trim(),
         status: "بانتظار الاستلام",
         time: new Date().toLocaleString("ar-EG")
-      };
-      await push(ref(db, "baddelha_v2/donations"), payload).catch(() => {});
+      }).catch(() => {});
       e.target.reset();
-      showToast("تم تسجيل طلب استلام المستلزمات");
+      showToast("تم تسجيل طلب الاستلام");
     };
 
     window.submitMessage = async function (e, source) {
       e.preventDefault();
-      const author = source === "admin"
-        ? document.getElementById("admMsgAuthor").value.trim()
-        : document.getElementById("custMsgAuthor").value.trim();
-      const type = source === "admin"
-        ? document.getElementById("admMsgType").value
-        : document.getElementById("custMsgType").value;
-      const text = source === "admin"
-        ? document.getElementById("admMsgText").value.trim()
-        : document.getElementById("custMsgText").value.trim();
-
+      const author = source === "admin" ? document.getElementById("admMsgAuthor").value.trim() : document.getElementById("custMsgAuthor").value.trim();
+      const type = source === "admin" ? document.getElementById("admMsgType").value : document.getElementById("custMsgType").value;
+      const text = source === "admin" ? document.getElementById("admMsgText").value.trim() : document.getElementById("custMsgText").value.trim();
       const updated = [{ author, type, text, time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) }, ...state.messages];
       await set(ref(db, "baddelha_v2/messages"), updated).catch(() => {});
       state.messages = updated;
@@ -1402,17 +1723,12 @@
     };
 
     window.approveRequest = async function (kind, key) {
-      if (!hasPerm("orders")) {
-        showToast("ليس لديك صلاحية اعتماد الطلبات");
-        return;
-      }
+      if (!hasPerm("orders")) { showToast("ليس لديك صلاحية الاعتماد"); return; }
       const path = kind === "order" ? `baddelha_v2/orders/${key}` : `baddelha_v2/donations/${key}`;
-      const newStatus = kind === "order" ? "معتمد للتسليم" : "معتمد للاستلام";
-      await update(ref(db, path), { status: newStatus }).catch(() => {});
-      showToast("تم اعتماد الطلب سحابياً");
+      await update(ref(db, path), { status: kind === "order" ? "معتمد للتسليم" : "معتمد للاستلام" }).catch(() => {});
+      showToast("تم اعتماد الطلب");
     };
 
-    // تحديث الصلاحيات بيد المدير
     window.updatePermissionsFromUI = async function () {
       if (state.role !== "manager") return;
       const newPerms = {
@@ -1439,16 +1755,13 @@
       if (state.role !== "manager") return;
       const name = document.getElementById("newMemberName").value.trim();
       const id = document.getElementById("newMemberId").value.trim();
-      if (state.members.some(m => String(m.id).trim() === id)) {
-        showToast("الرقم الجامعي مسجل مسبقاً");
-        return;
-      }
+      if (state.members.some(m => String(m.id).trim() === id)) { showToast("الرقم الجامعي موجود مسبقاً"); return; }
       const updated = [...state.members, { id, name, role: "عضو فريق", isLeader: false }];
       await set(ref(db, "baddelha_v2/members"), updated).catch(() => {});
       state.members = updated;
       e.target.reset();
       renderAll();
-      showToast("تمت إضافة العضو سحابياً");
+      showToast("تمت إضافة العضو");
     };
 
     window.deleteTeamMember = async function (id) {
@@ -1462,11 +1775,8 @@
 
     window.saveThemeSettings = async function (e) {
       e.preventDefault();
-      if (!hasPerm("appearance")) {
-        showToast("ليس لديك صلاحية تعديل مظهر الموقع");
-        return;
-      }
-      const newTheme = {
+      if (!hasPerm("appearance")) { showToast("ليس لديك صلاحية تعديل المظهر"); return; }
+      state.theme = {
         siteTitle: document.getElementById("cfgSiteTitle").value.trim(),
         siteTagline: document.getElementById("cfgSiteTagline").value.trim(),
         announcement: document.getElementById("cfgAnnouncement").value.trim(),
@@ -1474,28 +1784,23 @@
         secondary: document.getElementById("cfgSecondaryColor").value,
         accent: document.getElementById("cfgAccentColor").value
       };
-      state.theme = newTheme;
-      await set(ref(db, "baddelha_v2/theme"), newTheme).catch(() => {});
-      applyThemeToDOM();
-      showToast("تم حفظ وتطبيق مظهر الموقع سحابياً");
+      await set(ref(db, "baddelha_v2/theme"), state.theme).catch(() => {});
+      applyThemeAndLogos();
+      showToast("تم حفظ المظهر سحابياً");
     };
 
     window.resetDefaultTheme = async function () {
       if (!hasPerm("appearance")) return;
       state.theme = { ...DEFAULT_THEME };
       await set(ref(db, "baddelha_v2/theme"), state.theme).catch(() => {});
-      applyThemeToDOM();
+      applyThemeAndLogos();
       showToast("تمت استعادة المظهر الافتراضي");
     };
 
     window.exportDataCSV = function () {
       let csv = "\uFEFFالنوع,الاسم,الجوال,التفاصيل,الحالة\n";
-      state.orders.forEach(o => {
-        csv += `"طلب شراء/استبدال","${o.customerName}","${o.phone}","${o.itemTitle} - ${o.area}","${o.status}"\n`;
-      });
-      state.donations.forEach(d => {
-        csv += `"استلام فائض","${d.name}","${d.phone}","${d.category} (${d.qty})","${d.status}"\n`;
-      });
+      state.orders.forEach(o => { csv += `"طلب شراء/استبدال","${o.customerName}","${o.phone}","${o.itemTitle} - ${o.area}","${o.status}"\n`; });
+      state.donations.forEach(d => { csv += `"استلام فائض","${d.name}","${d.phone}","${d.category} (${d.qty})","${d.status}"\n`; });
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1507,7 +1812,6 @@
     function renderItems() {
       const filtered = state.category === "الكل" ? state.items : state.items.filter(i => i.category === state.category);
       document.getElementById("itemsCountLabel").textContent = `القطع المتاحة: ${filtered.length}`;
-
       const cardHTML = (item, isAdmin) => `
         <div class="item-card">
           <div class="item-img-wrap">
@@ -1532,14 +1836,8 @@
           </div>
         </div>
       `;
-
-      document.getElementById("customerItemsGrid").innerHTML = filtered.length
-        ? filtered.map(i => cardHTML(i, false)).join("")
-        : `<p style="color:var(--muted);">لا توجد قطع في هذا التصنيف حالياً.</p>`;
-
-      document.getElementById("adminItemsGrid").innerHTML = state.items.length
-        ? state.items.map(i => cardHTML(i, true)).join("")
-        : `<p style="color:var(--muted);">لم يتم نشر أي قطع بعد.</p>`;
+      document.getElementById("customerItemsGrid").innerHTML = filtered.length ? filtered.map(i => cardHTML(i, false)).join("") : `<p style="color:var(--muted);">لا توجد قطع في هذا التصنيف حالياً.</p>`;
+      document.getElementById("adminItemsGrid").innerHTML = state.items.length ? state.items.map(i => cardHTML(i, true)).join("") : `<p style="color:var(--muted);">لم يتم نشر أي قطع بعد.</p>`;
     }
 
     function renderMessages() {
@@ -1558,22 +1856,20 @@
 
     function renderAdminDashboard() {
       if (state.role !== "manager" && state.role !== "deputy" && state.role !== "member") return;
-
       document.getElementById("statItems").textContent = state.items.length;
       document.getElementById("statOrders").textContent = state.orders.length;
       document.getElementById("statDonations").textContent = state.donations.length;
       document.getElementById("statCustomerLogins").textContent = state.customerLogins.length;
 
-      // إظهار وإخفاء التبويبات والنماذج حسب الصلاحيات
       const isManager = state.role === "manager";
       document.getElementById("addItemCard").style.display = hasPerm("items") ? "block" : "none";
       document.getElementById("tabBtnLogins").style.display = hasPerm("logins") ? "inline-block" : "none";
       document.getElementById("tabBtnAppearance").style.display = hasPerm("appearance") ? "inline-block" : "none";
+      document.getElementById("mediaUploadCard").style.display = isManager ? "block" : "none";
       document.getElementById("managerControlCard").style.display = isManager ? "block" : "none";
       document.getElementById("addMemberCard").style.display = isManager ? "block" : "none";
       document.getElementById("memberActionHeader").style.display = isManager ? "table-cell" : "none";
 
-      // تعبئة مربعات الصلاحيات للمدير
       if (isManager) {
         document.getElementById("perm_deputy_items").checked = Boolean(state.permissions.deputy?.items);
         document.getElementById("perm_deputy_orders").checked = Boolean(state.permissions.deputy?.orders);
@@ -1586,7 +1882,6 @@
         document.getElementById("perm_member_appearance").checked = Boolean(state.permissions.member?.appearance);
       }
 
-      // جدول الطلبات
       const combined = [
         ...state.orders.map(o => ({ kind: "order", key: o._key, typeLabel: `طلب: ${o.type}`, person: `${o.customerName} (${o.phone})`, details: `${o.itemTitle} — ${o.area}`, status: o.status })),
         ...state.donations.map(d => ({ kind: "donation", key: d._key, typeLabel: `استلام فائض (${d.qty})`, person: `${d.name} (${d.phone})`, details: `${d.category} — ${d.notes}`, status: d.status }))
@@ -1604,19 +1899,10 @@
           `).join("")
         : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد طلبات مسجلة حالياً.</td></tr>`;
 
-      // سجل دخول الزبائن
       document.getElementById("customerLoginsTableBody").innerHTML = state.customerLogins.length
-        ? state.customerLogins.map((l, idx) => `
-            <tr>
-              <td>${idx + 1}</td>
-              <td>${l.name}</td>
-              <td>${l.passcodeUsed}</td>
-              <td>${l.time}</td>
-            </tr>
-          `).join("")
+        ? state.customerLogins.map((l, idx) => `<tr><td>${idx + 1}</td><td>${l.name}</td><td>${l.passcodeUsed}</td><td>${l.time}</td></tr>`).join("")
         : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد تسجيلات دخول للزبائن حتى الآن.</td></tr>`;
 
-      // جدول أعضاء الفريق
       document.getElementById("teamMembersTableBody").innerHTML = state.members.map((m, i) => `
         <tr>
           <td>${i + 1}</td>
@@ -1634,6 +1920,7 @@
       renderAdminDashboard();
     }
 
+    renderCarouselSlides();
     initCloudSync();
   </script>
 </body>
