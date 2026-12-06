@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بدّلها — منصة التبادل الذكي للمستلزمات | لا مستحيل بالأمل</title>
+  <title>بدّلها — منصة التبادل الذكي للمستلزمات | التخزين السحابي النشط</title>
   <style>
     :root {
-      --navy: #0f3057;
-      --teal: #0e7490;
-      --emerald: #15803d;
+      --primary: #0f3057;
+      --secondary: #0e7490;
+      --accent: #15803d;
       --amber: #b45309;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -26,18 +26,28 @@
       min-height: 100vh;
     }
 
+    /* شريط الإعلان العلوي */
+    .announcement-bar {
+      background: #0b223d;
+      color: #e0f2fe;
+      text-align: center;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      font-weight: 600;
+    }
+
     header {
-      background: linear-gradient(135deg, var(--navy), var(--teal));
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 4px 14px rgba(15, 48, 87, 0.18);
+      box-shadow: 0 4px 16px rgba(15, 48, 87, 0.2);
     }
 
     .header-inner {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: auto;
       display: flex;
       flex-wrap: wrap;
@@ -46,26 +56,41 @@
       gap: 12px;
     }
 
-    .brand h1 { font-size: 1.45rem; font-weight: 800; }
-    .brand p { font-size: 0.88rem; opacity: 0.92; }
+    .brand h1 { font-size: 1.4rem; font-weight: 800; }
+    .brand p { font-size: 0.85rem; opacity: 0.92; }
 
-    .role-badge {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
+    .cloud-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+    .dot.offline { background: #fbbf24; }
+
     .btn {
       border: none;
       border-radius: 10px;
       padding: 10px 16px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s ease;
@@ -75,51 +100,57 @@
       gap: 6px;
     }
 
-    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-primary { background: var(--teal); color: #fff; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: var(--secondary); color: #fff; }
+    .btn-navy { background: var(--primary); color: #fff; }
+    .btn-emerald { background: var(--accent); color: #fff; }
     .btn-amber { background: var(--amber); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
     .btn-danger { background: #dc2626; color: #fff; padding: 6px 12px; font-size: 0.82rem; }
-    .btn-sm { padding: 7px 12px; font-size: 0.84rem; }
+    .btn-sm { padding: 7px 12px; font-size: 0.83rem; }
 
-    .container { max-width: 1140px; margin: 22px auto; padding: 0 14px 50px; }
+    .container { max-width: 1160px; margin: 22px auto; padding: 0 14px 60px; }
 
-    .gate-box {
+    /* الصفحات المنفصلة (Views) */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* بوابة الدخول الرئيسية */
+    .gate-hero {
       background: var(--card);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-top: 10px;
     }
 
-    .gate-title { text-align: center; margin-bottom: 18px; }
-    .gate-title h2 { color: var(--navy); font-size: 1.35rem; margin-bottom: 4px; }
-    .gate-title p { color: var(--muted); font-size: 0.92rem; }
+    .gate-title { text-align: center; margin-bottom: 22px; }
+    .gate-title h2 { color: var(--primary); font-size: 1.45rem; margin-bottom: 6px; }
+    .gate-title p { color: var(--muted); font-size: 0.93rem; }
 
     .gate-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
     }
 
     .gate-card {
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px;
       background: #f8fafc;
       text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .gate-card h3 { color: var(--navy); font-size: 1.05rem; }
+    .gate-card h3 { color: var(--primary); font-size: 1.08rem; }
     .gate-card p { color: var(--muted); font-size: 0.85rem; }
 
+    /* التبويبات الداخلية */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -134,7 +165,7 @@
     .tab-btn {
       background: transparent;
       color: var(--text);
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.9rem;
@@ -142,10 +173,10 @@
       cursor: pointer;
     }
 
-    .tab-btn.active { background: var(--navy); color: #fff; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .section { display: none; }
-    .section.active { display: block; }
+    .sub-section { display: none; }
+    .sub-section.active { display: block; }
 
     .card {
       background: var(--card);
@@ -167,17 +198,12 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .card-header h3 { color: var(--navy); font-size: 1.15rem; }
+    .card-header h3 { color: var(--primary); font-size: 1.15rem; }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
     .chip {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
@@ -186,31 +212,58 @@
       cursor: pointer;
     }
 
-    .chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .chip.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
 
     .items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 16px;
     }
 
     .item-card {
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 15px;
+      overflow: hidden;
       background: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .item-img-wrap {
+      width: 100%;
+      height: 180px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .item-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-img-placeholder {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .item-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
       gap: 10px;
     }
 
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .tag {
       font-size: 0.78rem;
@@ -218,13 +271,11 @@
       padding: 3px 10px;
       border-radius: 999px;
       background: #e0f2fe;
-      color: var(--navy);
+      color: var(--primary);
     }
 
-    .status-ok { background: #dcfce7; color: var(--emerald); }
-    .status-reserved { background: #fef3c7; color: var(--amber); }
-
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--emerald); }
+    .status-ok { background: #dcfce7; color: var(--accent); }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
 
     .form-grid {
       display: grid;
@@ -232,8 +283,8 @@
       gap: 12px;
     }
 
-    label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-    input, select, textarea {
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], input[type="password"], input[type="file"], select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
@@ -242,13 +293,56 @@
       background: #fff;
     }
 
+    input[type="color"] {
+      width: 100%;
+      height: 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
     textarea { min-height: 85px; resize: vertical; }
 
     .hint-text {
-      font-size: 0.82rem;
-      color: var(--teal);
+      font-size: 0.84rem;
+      color: var(--secondary);
       margin-top: 6px;
+      font-weight: 700;
+    }
+
+    /* مصفوفة الصلاحيات */
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .perm-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .perm-box h4 { color: var(--primary); margin-bottom: 10px; font-size: 1rem; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .chat-box {
@@ -271,30 +365,12 @@
       padding: 10px 14px;
     }
 
-    .msg-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    .msg-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .msg-author { font-weight: 700; color: var(--primary); }
 
-    .msg-author { font-weight: 700; color: var(--navy); }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      background: #fff;
-    }
-
-    th, td {
-      padding: 10px;
-      border: 1px solid var(--border);
-      text-align: right;
-    }
-
-    th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+    th, td { padding: 10px; border: 1px solid var(--border); text-align: right; }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
 
     .stats-row {
       display: grid;
@@ -311,14 +387,14 @@
       text-align: center;
     }
 
-    .stat strong { display: block; font-size: 1.35rem; color: var(--navy); }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--primary); }
     .stat span { font-size: 0.84rem; color: var(--muted); }
 
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -336,7 +412,7 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
 
-    .modal h3 { color: var(--navy); margin-bottom: 8px; }
+    .modal h3 { color: var(--primary); margin-bottom: 8px; }
     .modal p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 
@@ -344,14 +420,14 @@
       position: fixed;
       bottom: 20px;
       left: 20px;
-      background: var(--navy);
+      background: var(--primary);
       color: #fff;
       padding: 11px 18px;
       border-radius: 10px;
       font-size: 0.9rem;
       z-index: 200;
       display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .toast.show { display: block; }
@@ -359,273 +435,249 @@
 </head>
 <body>
 
+  <div class="announcement-bar" id="topAnnouncementBar">
+    مرحباً بكم في منصة «بدّلها» — جميع القطع مفروزة ومغسولة ومكوية بعناية لخدمة أسرنا بكرامة
+  </div>
+
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>بدّلها — منصة التبادل الذكي للمستلزمات</h1>
-        <p>شعارنا: «لا مستحيل بالأمل — من لا شيء إلى كل شيء» | الكلية الجامعية للعلوم التطبيقية</p>
+        <h1 id="siteTitleDisplay">بدّلها — منصة التبادل الذكي للمستلزمات</h1>
+        <p id="siteTaglineDisplay">شعارنا: «لا مستحيل بالأمل — من لا شيء إلى كل شيء» | الكلية الجامعية للعلوم التطبيقية</p>
       </div>
-      <div class="role-badge">
-        <span id="currentRoleText">الوضع الحالي: زائر (بانتظار كلمة مرور الزبائن)</span>
-        <button class="btn btn-outline btn-sm" onclick="openAuthModal('customer')">دخول الزبائن</button>
+      <div class="header-actions">
+        <span class="cloud-pill">
+          <span class="dot" id="cloudDot"></span>
+          <span id="cloudStatusText">متصل بالسحابة النشطة</span>
+        </span>
+        <span class="cloud-pill" id="currentRolePill">البوابة الرئيسية</span>
+        <button class="btn btn-outline btn-sm" id="switchGateBtn" style="display:none;" onclick="logoutToGate()">تبديل البوابة / خروج</button>
       </div>
     </div>
   </header>
 
   <div class="container">
 
-    <!-- بوابة الدخول الأساسية -->
-    <section class="gate-box" id="entryGate">
-      <div class="gate-title">
-        <h2>بوابة الدخول إلى منصة «بدّلها»</h2>
-        <p>اختر مسار الدخول المناسب للدخول إلى المنصة أو لوحة الإدارة والتشغيل</p>
-      </div>
-
-      <div class="gate-grid">
-        <!-- 1. دخول الزبائن -->
-        <div class="gate-card">
-          <div>
-            <h3>🛍️ دخول الزبائن والأسر</h3>
-            <p>تصفح القطع المغسولة والمكوية، اطلب استبدال أو شراء، أو أرسل مستلزمات فائضة.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openAuthModal('customer')">دخول الزبائن</button>
+    <!-- =========================================================
+         الصفحة 1: بوابة الدخول الرئيسية (تفصل الزبائن عن صفحة البيانات)
+    ========================================================== -->
+    <div id="gatePage" class="page-view active">
+      <div class="gate-hero">
+        <div class="gate-title">
+          <h2>اختر بوابة الدخول المناسبة</h2>
+          <p>تم فصل واجهة تصفح الزبائن عن صفحة إدارة البيانات والسجلات السحابية لخصوصية وتنظيم أعلى</p>
         </div>
 
-        <!-- 2. دخول أعضاء الفريق -->
-        <div class="gate-card">
-          <div>
-            <h3>👥 دخول أعضاء الفريق</h3>
-            <p>اختيار الاسم من قائمة الأعضاء والدخول باستخدام الرقم الجامعي ككلمة مرور.</p>
+        <div class="gate-grid">
+          <div class="gate-card">
+            <div>
+              <h3>🛍️ بوابة الزبائن والأسر</h3>
+              <p>الدخول إلى صفحة عرض القطع بالصور، الشراء الرمزي، الاستبدال، أو إرسال مستلزمات فائضة.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openAuthModal('customer')">دخول الزبائن</button>
           </div>
-          <button class="btn btn-navy" onclick="openAuthModal('member')">دخول أعضاء الفريق</button>
-        </div>
 
-        <!-- 3. دخول المدير -->
-        <div class="gate-card">
-          <div>
-            <h3>👑 دخول المدير</h3>
-            <p>محمد رائد وصفي حمد — صلاحيات إدارة كاملة، إدارة الأعضاء، وصلاحيات النائب.</p>
+          <div class="gate-card">
+            <div>
+              <h3>👥 بوابة أعضاء الفريق</h3>
+              <p>الانتقال إلى صفحة البيانات والتشغيل باختيار الاسم من القائمة وإدخال الرقم الجامعي.</p>
+            </div>
+            <button class="btn btn-navy" onclick="openAuthModal('member')">دخول أعضاء الفريق</button>
           </div>
-          <button class="btn btn-emerald" onclick="openAuthModal('manager')">دخول المدير</button>
-        </div>
 
-        <!-- 4. دخول النائب -->
-        <div class="gate-card">
-          <div>
-            <h3>🛡️ دخول النائب</h3>
-            <p>محمد طلعت صالح الدغمه — متابعة التشغيل والطلبات (الصلاحيات يحددها المدير).</p>
+          <div class="gate-card">
+            <div>
+              <h3>👑 بوابة المدير العام</h3>
+              <p>محمد رائد وصفي حمد — الدخول لصفحة البيانات، إدارة الأعضاء، الصلاحيات، ومظهر الموقع.</p>
+            </div>
+            <button class="btn btn-emerald" onclick="openAuthModal('manager')">دخول المدير</button>
           </div>
-          <button class="btn btn-amber" onclick="openAuthModal('deputy')">دخول النائب</button>
-        </div>
-      </div>
-    </section>
 
-    <!-- شريط التنقل -->
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="marketTab" onclick="showTab('marketTab', this)">المستلزمات المعروضة</button>
-      <button class="tab-btn" data-tab="shareTab" onclick="showTab('shareTab', this)">إرسال مستلزمات فائضة</button>
-      <button class="tab-btn" data-tab="communityTab" onclick="showTab('communityTab', this)">تواصل ومجتمع بدّلها</button>
-      <button class="tab-btn" data-tab="teamTab" onclick="showTab('teamTab', this)">بوابة الفريق والقيادة</button>
-    </nav>
-
-    <!-- تبويب 1: المستلزمات المعروضة -->
-    <section id="marketTab" class="section active">
-      <div class="card">
-        <div class="card-header">
-          <h3>المستلزمات الجاهزة (مفروزة، مغسولة، مكوية، ومغلفة)</h3>
-          <span id="itemsCountLabel" class="tag"></span>
-        </div>
-
-        <div class="filters">
-          <button class="chip active" onclick="filterItems('الكل', this)">الكل</button>
-          <button class="chip" onclick="filterItems('ملابس أطفال', this)">ملابس أطفال</button>
-          <button class="chip" onclick="filterItems('ملابس كبار', this)">ملابس كبار</button>
-          <button class="chip" onclick="filterItems('مستلزمات مدرسية', this)">مستلزمات مدرسية</button>
-          <button class="chip" onclick="filterItems('مستلزمات منزلية', this)">مستلزمات منزلية</button>
-        </div>
-
-        <div class="items-grid" id="itemsGrid"></div>
-      </div>
-
-      <!-- نموذج طلب قطعة -->
-      <div class="card" id="orderCard">
-        <div class="card-header">
-          <h3>تأكيد طلب شراء رمزي أو استبدال</h3>
-        </div>
-        <form id="orderForm" onsubmit="submitOrder(event)">
-          <div class="form-grid">
+          <div class="gate-card">
             <div>
-              <label>القطعة المختارة</label>
-              <input type="text" id="orderItemTitle" required placeholder="اختر قطعة من الأعلى أو اكتب اسمها" />
+              <h3>🛡️ بوابة نائب المدير</h3>
+              <p>محمد طلعت صالح الدغمه — الدخول لصفحة البيانات ومتابعة العمل حسب الصلاحيات الممنوحة.</p>
             </div>
-            <div>
-              <label>اسم الزبون / الأسرة</label>
-              <input type="text" id="orderCustomerName" required placeholder="الاسم الكامل" />
-            </div>
-            <div>
-              <label>رقم الجوال / واتساب</label>
-              <input type="text" id="orderPhone" required placeholder="059xxxxxxx" />
-            </div>
-            <div>
-              <label>المنطقة / نقطة الاستلام</label>
-              <input type="text" id="orderArea" required placeholder="مثال: دير البلح / الوسطى / غزة" />
-            </div>
-            <div>
-              <label>نوع الطلب</label>
-              <select id="orderType">
-                <option value="شراء بسعر رمزي">شراء بسعر رمزي</option>
-                <option value="استبدال ذكي بقطعة أخرى">استبدال ذكي بقطعة أخرى</option>
-              </select>
-            </div>
+            <button class="btn btn-amber" onclick="openAuthModal('deputy')">دخول النائب</button>
           </div>
-          <div style="margin-top: 12px;">
-            <button type="submit" class="btn btn-emerald">إرسال الطلب الآن</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- تبويب 2: إرسال مستلزمات فائضة -->
-    <section id="shareTab" class="section">
-      <div class="card">
-        <div class="card-header">
-          <h3>شارك بمستلزماتك الزائدة (لتُغسل وتُكوى وتُستثمر بكرامة)</h3>
-        </div>
-        <form id="donateForm" onsubmit="submitDonation(event)">
-          <div class="form-grid">
-            <div>
-              <label>اسم صاحب المستلزمات</label>
-              <input type="text" id="donName" required placeholder="الاسم" />
-            </div>
-            <div>
-              <label>رقم التواصل</label>
-              <input type="text" id="donPhone" required placeholder="059xxxxxxx" />
-            </div>
-            <div>
-              <label>الفئة</label>
-              <select id="donCat">
-                <option value="ملابس أطفال">ملابس أطفال</option>
-                <option value="ملابس كبار">ملابس كبار</option>
-                <option value="مستلزمات مدرسية">مستلزمات مدرسية</option>
-                <option value="مستلزمات منزلية">مستلزمات منزلية</option>
-              </select>
-            </div>
-            <div>
-              <label>عدد القطع التقريبي</label>
-              <input type="number" id="donQty" min="1" value="3" required />
-            </div>
-          </div>
-          <div style="margin-top: 10px;">
-            <label>وصف مختصر للحالة والمقاسات والموقع</label>
-            <textarea id="donNotes" required placeholder="مثال: 5 قطع ملابس أطفال بحالة جيدة تحتاج غسل وكي، الموقع: الوسطى..."></textarea>
-          </div>
-          <div style="margin-top: 12px;">
-            <button type="submit" class="btn btn-primary">تسجيل طلب استلام المستلزمات</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- تبويب 3: التواصل بين الناس والمجتمع -->
-    <section id="communityTab" class="section">
-      <div class="card">
-        <div class="card-header">
-          <h3>مساحة التواصل والتنسيق المجتمعي</h3>
-          <span class="tag">مفتوح للجميع</span>
-        </div>
-        <div class="chat-box" id="messagesBox"></div>
-        <form id="msgForm" onsubmit="submitMessage(event)">
-          <div class="form-grid">
-            <div>
-              <label>الاسم</label>
-              <input type="text" id="msgAuthor" required placeholder="اسمك" />
-            </div>
-            <div>
-              <label>نوع المشاركة</label>
-              <select id="msgType">
-                <option value="استفسار / تواصل">استفسار / تواصل</option>
-                <option value="طلب استبدال">طلب استبدال</option>
-                <option value="مبادرة / مساهمة">مبادرة / مساهمة</option>
-              </select>
-            </div>
-          </div>
-          <div style="margin-top: 10px;">
-            <label>الرسالة أو الملاحظة</label>
-            <textarea id="msgText" required placeholder="اكتب رسالتك أو استفسارك هنا..."></textarea>
-          </div>
-          <div style="margin-top: 10px;">
-            <button type="submit" class="btn btn-navy">نشر الرسالة</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- تبويب 4: بوابة الفريق والمدير والنائب -->
-    <section id="teamTab" class="section">
-      <div class="card" id="teamLockedBanner">
-        <div class="card-header">
-          <h3>بوابة إدارة وتشغيل الفريق</h3>
-        </div>
-        <p style="margin-bottom: 12px; color: var(--muted);">
-          هذه البوابة مخصصة لأعضاء الفريق والقيادة. اختر نوع الدخول لفتح الصلاحيات:
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-navy btn-sm" onclick="openAuthModal('member')">دخول أعضاء الفريق</button>
-          <button class="btn btn-emerald btn-sm" onclick="openAuthModal('manager')">دخول المدير (محمد رائد وصفي حمد)</button>
-          <button class="btn btn-amber btn-sm" onclick="openAuthModal('deputy')">دخول النائب (محمد طلعت صالح الدغمه)</button>
         </div>
       </div>
+    </div>
 
-      <div id="teamWorkspace" style="display: none;">
-        <div class="stats-row">
-          <div class="stat"><strong id="statItems">0</strong><span>إجمالي القطع</span></div>
-          <div class="stat"><strong id="statOrders">0</strong><span>طلبات الزبائن</span></div>
-          <div class="stat"><strong id="statDonations">0</strong><span>طلبات الاستلام</span></div>
-          <div class="stat"><strong id="statCustomerLogins">0</strong><span>تسجيلات دخول الزبائن</span></div>
-        </div>
+    <!-- =========================================================
+         الصفحة 2: منصة الزبائن والأسر (واجهة نظيفة ومستقلة تماماً)
+    ========================================================== -->
+    <div id="customerPage" class="page-view">
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="showCustomerSub('custMarket', this)">🛍️ المستلزمات المعروضة</button>
+        <button class="tab-btn" onclick="showCustomerSub('custDonate', this)">📦 إرسال مستلزمات فائضة</button>
+        <button class="tab-btn" onclick="showCustomerSub('custChat', this)">💬 مجتمع بدّلها والتواصل</button>
+      </nav>
 
-        <!-- إعدادات صلاحيات النائب وإدارة الأعضاء (للمدير فقط) -->
-        <div class="card" id="managerSettingsCard" style="display: none;">
+      <!-- قسم السوق -->
+      <div id="custMarket" class="sub-section active">
+        <div class="card">
           <div class="card-header">
-            <h3>إعدادات المدير: صلاحيات النائب وإدارة أعضاء الفريق</h3>
-            <span class="tag status-ok">صلاحية المدير فقط</span>
+            <h3>المستلزمات الجاهزة (مفروزة، مغسولة، مكوية، ومصوّرة)</h3>
+            <span id="itemsCountLabel" class="tag"></span>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-            <div>
-              <strong style="color:var(--navy);">صلاحية النائب (محمد طلعت صالح الدغمه):</strong>
-              <p id="deputyPermStatusText" style="font-size:0.86rem; color:var(--muted); margin-top:2px;"></p>
-            </div>
-            <button type="button" id="toggleDeputyPermBtn" class="btn btn-amber btn-sm" onclick="toggleDeputyPermission()">تغيير صلاحية النائب</button>
+          <div class="filters">
+            <button class="chip active" onclick="filterItems('الكل', this)">الكل</button>
+            <button class="chip" onclick="filterItems('ملابس أطفال', this)">ملابس أطفال</button>
+            <button class="chip" onclick="filterItems('ملابس كبار', this)">ملابس كبار</button>
+            <button class="chip" onclick="filterItems('مستلزمات مدرسية', this)">مستلزمات مدرسية</button>
+            <button class="chip" onclick="filterItems('مستلزمات منزلية', this)">مستلزمات منزلية</button>
           </div>
 
-          <form id="addMemberForm" onsubmit="addTeamMember(event)">
+          <div class="items-grid" id="customerItemsGrid"></div>
+        </div>
+
+        <div class="card" id="orderCard">
+          <div class="card-header">
+            <h3>تأكيد طلب شراء رمزي أو استبدال</h3>
+          </div>
+          <form onsubmit="submitOrder(event)">
             <div class="form-grid">
               <div>
-                <label>اسم عضو الفريق</label>
-                <input type="text" id="newMemberName" required placeholder="الاسم الرباعي للعضو" />
+                <label>القطعة المختارة</label>
+                <input type="text" id="orderItemTitle" required placeholder="اختر قطعة من الأعلى أو اكتب اسمها" />
               </div>
               <div>
-                <label>الرقم الجامعي (كلمة المرور)</label>
-                <input type="text" id="newMemberId" required placeholder="مثال: 120259999" />
+                <label>اسم الزبون / الأسرة</label>
+                <input type="text" id="orderCustomerName" required placeholder="الاسم الكامل" />
+              </div>
+              <div>
+                <label>رقم الجوال / واتساب</label>
+                <input type="text" id="orderPhone" required placeholder="059xxxxxxx" />
+              </div>
+              <div>
+                <label>المنطقة / نقطة الاستلام</label>
+                <input type="text" id="orderArea" required placeholder="مثال: دير البلح / الوسطى / غزة" />
+              </div>
+              <div>
+                <label>نوع الطلب</label>
+                <select id="orderType">
+                  <option value="شراء بسعر رمزي">شراء بسعر رمزي</option>
+                  <option value="استبدال ذكي بقطعة أخرى">استبدال ذكي بقطعة أخرى</option>
+                </select>
               </div>
             </div>
-            <div style="margin-top: 10px;">
-              <button type="submit" class="btn btn-emerald btn-sm">إضافة عضو إلى الفريق</button>
+            <div style="margin-top: 12px;">
+              <button type="submit" class="btn btn-emerald">إرسال الطلب سحابياً</button>
             </div>
           </form>
         </div>
+      </div>
 
-        <!-- إضافة قطعة جديدة -->
+      <!-- قسم التبرع / الفائض -->
+      <div id="custDonate" class="sub-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>شارك بمستلزماتك الزائدة (لتُغسل وتُكوى وتُستثمر بكرامة)</h3>
+          </div>
+          <form onsubmit="submitDonation(event)">
+            <div class="form-grid">
+              <div>
+                <label>اسم صاحب المستلزمات</label>
+                <input type="text" id="donName" required placeholder="الاسم" />
+              </div>
+              <div>
+                <label>رقم التواصل</label>
+                <input type="text" id="donPhone" required placeholder="059xxxxxxx" />
+              </div>
+              <div>
+                <label>الفئة</label>
+                <select id="donCat">
+                  <option value="ملابس أطفال">ملابس أطفال</option>
+                  <option value="ملابس كبار">ملابس كبار</option>
+                  <option value="مستلزمات مدرسية">مستلزمات مدرسية</option>
+                  <option value="مستلزمات منزلية">مستلزمات منزلية</option>
+                </select>
+              </div>
+              <div>
+                <label>عدد القطع التقريبي</label>
+                <input type="number" id="donQty" min="1" value="3" required />
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <label>وصف مختصر للحالة والمقاسات والموقع</label>
+              <textarea id="donNotes" required placeholder="مثال: 5 قطع ملابس أطفال بحالة جيدة تحتاج غسل وكي، الموقع: الوسطى..."></textarea>
+            </div>
+            <div style="margin-top: 12px;">
+              <button type="submit" class="btn btn-primary">تسجيل طلب الاستلام</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- قسم التواصل -->
+      <div id="custChat" class="sub-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>مساحة التواصل والتنسيق المجتمعي</h3>
+          </div>
+          <div class="chat-box" id="customerMessagesBox"></div>
+          <form onsubmit="submitMessage(event, 'customer')">
+            <div class="form-grid">
+              <div>
+                <label>الاسم</label>
+                <input type="text" id="custMsgAuthor" required placeholder="اسمك" />
+              </div>
+              <div>
+                <label>نوع المشاركة</label>
+                <select id="custMsgType">
+                  <option value="استفسار / تواصل">استفسار / تواصل</option>
+                  <option value="طلب استبدال">طلب استبدال</option>
+                  <option value="مبادرة / مساهمة">مبادرة / مساهمة</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <label>الرسالة</label>
+              <textarea id="custMsgText" required placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+            <div style="margin-top: 10px;">
+              <button type="submit" class="btn btn-navy">نشر الرسالة</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         الصفحة 3: صفحة البيانات والإدارة والتخصيص السحابي المستقلة
+    ========================================================== -->
+    <div id="adminDataPage" class="page-view">
+
+      <!-- الإحصائيات السحابية -->
+      <div class="stats-row">
+        <div class="stat"><strong id="statItems">0</strong><span>القطع المعروضة</span></div>
+        <div class="stat"><strong id="statOrders">0</strong><span>طلبات الزبائن</span></div>
+        <div class="stat"><strong id="statDonations">0</strong><span>طلبات استلام الفائض</span></div>
+        <div class="stat"><strong id="statCustomerLogins">0</strong><span>سجل دخول الزبائن</span></div>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="showAdminSub('admItemsTab', this)">📦 إدارة القطع والصور</button>
+        <button class="tab-btn" onclick="showAdminSub('admRequestsTab', this)">📋 الطلبات والرسائل</button>
+        <button class="tab-btn" id="tabBtnLogins" onclick="showAdminSub('admLoginsTab', this)">🧾 سجل دخول الزبائن</button>
+        <button class="tab-btn" id="tabBtnAppearance" onclick="showAdminSub('admAppearanceTab', this)">🎨 تخصيص مظهر الموقع</button>
+        <button class="tab-btn" id="tabBtnManagerPerms" onclick="showAdminSub('admManagerPermsTab', this)">⚙️ صلاحيات الفريق والأعضاء</button>
+      </nav>
+
+      <!-- تبويب 1: إدارة القطع ونشر الصور -->
+      <div id="admItemsTab" class="sub-section active">
         <div class="card" id="addItemCard">
           <div class="card-header">
-            <h3>إضافة قطعة جديدة بعد الغسل والكي والتغليف</h3>
+            <h3>نشر قطعة جديدة مع رفع صورة</h3>
+            <span class="tag status-ok">حفظ سحابي فوري</span>
           </div>
-          <form id="addItemForm" onsubmit="addNewItem(event)">
+          <form onsubmit="addNewItem(event)">
             <div class="form-grid">
               <div>
                 <label>اسم القطعة</label>
-                <input type="text" id="newItemTitle" required placeholder="مثال: جاكيت أطفال شتوي مجدد" />
+                <input type="text" id="newItemTitle" required placeholder="مثال: طقم أطفال شتوي مجدد" />
               </div>
               <div>
                 <label>الفئة</label>
@@ -644,38 +696,31 @@
                 <label>السعر الرمزي (شيكل)</label>
                 <input type="number" id="newItemPrice" min="1" value="6" required />
               </div>
+              <div>
+                <label>رفع صورة القطعة (من الجوال أو اللابتوب)</label>
+                <input type="file" id="newItemImageFile" accept="image/*" />
+              </div>
             </div>
             <div style="margin-top: 12px;">
-              <button type="submit" class="btn btn-emerald">إضافة القطعة للمنصة</button>
+              <button type="submit" class="btn btn-emerald" id="publishItemBtn">نشر القطعة والصورة سحابياً</button>
             </div>
           </form>
         </div>
 
-        <!-- سجل دخول الزبائن (ظاهر للأعضاء والمدير والنائب) -->
         <div class="card">
           <div class="card-header">
-            <h3>سجل دخول الزبائن</h3>
-            <span class="tag">متاح للأعضاء والمدير والنائب</span>
+            <h3>القطع المنشورة حالياً على المنصة</h3>
           </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>اسم / معرف الزبون</th>
-                  <th>الرمز المستخدم</th>
-                  <th>وقت الدخول</th>
-                </tr>
-              </thead>
-              <tbody id="customerLoginsTableBody"></tbody>
-            </table>
-          </div>
+          <div class="items-grid" id="adminItemsGrid"></div>
         </div>
+      </div>
 
-        <!-- جدول الطلبات الواردة -->
+      <!-- تبويب 2: الطلبات والرسائل -->
+      <div id="admRequestsTab" class="sub-section">
         <div class="card">
           <div class="card-header">
             <h3>طلبات الزبائن وطلبات استلام المستلزمات</h3>
+            <button class="btn btn-outline btn-sm" onclick="exportDataCSV()">📥 تصدير التقرير (CSV)</button>
           </div>
           <div style="overflow-x:auto;">
             <table>
@@ -693,10 +738,178 @@
           </div>
         </div>
 
-        <!-- جدول أعضاء الفريق -->
         <div class="card">
           <div class="card-header">
-            <h3>هيكل فريق «بدّلها» والأعضاء المعتمدين</h3>
+            <h3>رسائل المجتمع والرد عليها</h3>
+          </div>
+          <div class="chat-box" id="adminMessagesBox"></div>
+          <form onsubmit="submitMessage(event, 'admin')">
+            <div class="form-grid">
+              <div>
+                <label>الصفة / الاسم</label>
+                <input type="text" id="admMsgAuthor" required />
+              </div>
+              <div>
+                <label>نوع الرد</label>
+                <select id="admMsgType">
+                  <option value="رد رسمي من الفريق">رد رسمي من الفريق</option>
+                  <option value="تنويه إداري">تنويه إداري</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <label>نص الرد</label>
+              <textarea id="admMsgText" required placeholder="اكتب رد الفريق هنا..."></textarea>
+            </div>
+            <div style="margin-top: 10px;">
+              <button type="submit" class="btn btn-navy">إرسال الرد</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- تبويب 3: سجل دخول الزبائن -->
+      <div id="admLoginsTab" class="sub-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>سجل دخول الزبائن (متزامن سحابياً)</h3>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم / معرف الزبون</th>
+                  <th>الرمز المستخدم</th>
+                  <th>وقت الدخول</th>
+                </tr>
+              </thead>
+              <tbody id="customerLoginsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويب 4: تخصيص مظهر الموقع وهويته -->
+      <div id="admAppearanceTab" class="sub-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>التحكم بمظهر الموقع والألوان والنصوص الترحيبية</h3>
+            <span class="tag">ينعكس سحابياً على جميع الزوار</span>
+          </div>
+          <form onsubmit="saveThemeSettings(event)">
+            <div class="form-grid">
+              <div>
+                <label>اسم المنصة الرئيسي</label>
+                <input type="text" id="cfgSiteTitle" required />
+              </div>
+              <div>
+                <label>الشعار الفرعي أسفل الاسم</label>
+                <input type="text" id="cfgSiteTagline" required />
+              </div>
+              <div>
+                <label>شريط التنبيه العلوي</label>
+                <input type="text" id="cfgAnnouncement" required />
+              </div>
+              <div>
+                <label>اللون الأساسي (الهيدر والأزرار)</label>
+                <input type="color" id="cfgPrimaryColor" />
+              </div>
+              <div>
+                <label>اللون الثانوي (التدرج والفلاتر)</label>
+                <input type="color" id="cfgSecondaryColor" />
+              </div>
+              <div>
+                <label>لون التمييز والأسعار</label>
+                <input type="color" id="cfgAccentColor" />
+              </div>
+            </div>
+            <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-emerald">حفظ وتطبيق المظهر سحابياً</button>
+              <button type="button" class="btn btn-outline" onclick="resetDefaultTheme()">استعادة الألوان الافتراضية</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- تبويب 5: صلاحيات الفريق والأعضاء (بيد المدير) -->
+      <div id="admManagerPermsTab" class="sub-section">
+        <div class="card" id="managerControlCard">
+          <div class="card-header">
+            <h3>لوحة صلاحيات المدير: تفعيل/رفع الصلاحيات للنائب والأعضاء</h3>
+            <span class="tag status-ok">صلاحية المدير فقط</span>
+          </div>
+
+          <div class="perm-grid">
+            <!-- صلاحيات النائب -->
+            <div class="perm-box">
+              <h4>🛡️ صلاحيات النائب (محمد طلعت صالح الدغمه)</h4>
+              <label class="check-row">
+                <input type="checkbox" id="perm_deputy_items" onchange="updatePermissionsFromUI()" />
+                نشر وحذف القطع ورفع الصور
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="perm_deputy_orders" onchange="updatePermissionsFromUI()" />
+                اعتماد الطلبات وإدارتها
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="perm_deputy_logins" onchange="updatePermissionsFromUI()" />
+                الاطلاع على سجل دخول الزبائن
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="perm_deputy_appearance" onchange="updatePermissionsFromUI()" />
+                تعديل مظهر الموقع والألوان والنصوص
+              </label>
+            </div>
+
+            <!-- صلاحيات أعضاء الفريق -->
+            <div class="perm-box">
+              <h4>👥 صلاحيات أعضاء الفريق المعتمدين</h4>
+              <label class="check-row">
+                <input type="checkbox" id="perm_member_items" onchange="updatePermissionsFromUI()" />
+                نشر وحذف القطع ورفع الصور
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="perm_member_orders" onchange="updatePermissionsFromUI()" />
+                اعتماد الطلبات وإدارتها
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="perm_member_logins" onchange="updatePermissionsFromUI()" />
+                الاطلاع على سجل دخول الزبائن
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="perm_member_appearance" onchange="updatePermissionsFromUI()" />
+                تعديل مظهر الموقع والألوان والنصوص
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- إضافة وحذف الأعضاء -->
+        <div class="card" id="addMemberCard">
+          <div class="card-header">
+            <h3>إضافة عضو جديد إلى الفريق</h3>
+          </div>
+          <form onsubmit="addTeamMember(event)">
+            <div class="form-grid">
+              <div>
+                <label>الاسم الرباعي للعضو</label>
+                <input type="text" id="newMemberName" required placeholder="اكتب اسم العضو" />
+              </div>
+              <div>
+                <label>الرقم الجامعي (كلمة المرور)</label>
+                <input type="text" id="newMemberId" required placeholder="مثال: 120259999" />
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <button type="submit" class="btn btn-emerald btn-sm">إضافة العضو سحابياً</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>قائمة أعضاء الفريق المعتمدين</h3>
           </div>
           <div style="overflow-x:auto;">
             <table>
@@ -706,7 +919,7 @@
                   <th>الاسم</th>
                   <th>الرقم الجامعي</th>
                   <th>الدور / الصفة</th>
-                  <th id="memberActionHeader" style="display:none;">إدارة</th>
+                  <th id="memberActionHeader">إدارة</th>
                 </tr>
               </thead>
               <tbody id="teamMembersTableBody"></tbody>
@@ -714,7 +927,8 @@
           </div>
         </div>
       </div>
-    </section>
+
+    </div>
   </div>
 
   <!-- نافذة تسجيل الدخول -->
@@ -724,38 +938,55 @@
       <p id="authModalDesc"></p>
 
       <div id="customerNameField" style="display:none; margin-bottom:10px;">
-        <label>اسم الزبون (اختياري للتسجيل في السجل)</label>
+        <label>اسم الزبون / الأسرة (اختياري)</label>
         <input type="text" id="customerLoginNameInput" placeholder="اكتب اسمك أو اتركه زبون" />
       </div>
 
       <div id="memberSelectField" style="display:none; margin-bottom:10px;">
-        <label>اختر اسمك من قائمة الأعضاء</label>
+        <label>اختر اسمك من القائمة</label>
         <select id="memberNameSelect"></select>
       </div>
 
       <label id="authPassLabel">كلمة المرور</label>
-      <input type="password" id="authPassInput" placeholder="أدخل كلمة المرور هنا" />
+      <input type="password" id="authPassInput" placeholder="أدخل كلمة المرور" />
       <div id="customerHintBox" class="hint-text" style="display:none;">
         تلميح كلمة مرور الزبائن: 2026
       </div>
 
       <div class="modal-actions">
         <button class="btn btn-outline btn-sm" onclick="closeAuthModal()">إلغاء</button>
-        <button class="btn btn-navy btn-sm" onclick="confirmAuth()">تأكيد الدخول</button>
+        <button class="btn btn-navy btn-sm" onclick="confirmAuth()">دخول</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
-  <script>
+  <!-- ربط Firebase Realtime Database النشط -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCvsinDZnWJhIzT-ZK7sF32Iy",
+      authDomain: "baddelha-platform.firebaseapp.com",
+      databaseURL: "https://baddelha-platform-default-rtdb.firebaseio.com",
+      projectId: "baddelha-platform",
+      storageBucket: "baddelha-platform.firebasestorage.app",
+      messagingSenderId: "239172877843",
+      appId: "1:239172877843:web:7b8780c603f9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
     const PASSCODES = {
       customer: "2026",
       manager: "admin2026",
       deputy: "deputy2026"
     };
 
-    const INITIAL_MEMBERS = [
+    const DEFAULT_MEMBERS = [
       { id: "120257424", name: "محمد رائد وصفي حمد", role: "قائد الفريق / المدير", isLeader: true },
       { id: "120234780", name: "محمد طلعت صالح الدغمه", role: "نائب قائد الفريق", isLeader: true },
       { id: "120265660", name: "محمد عادل محمود أبو جامع", role: "عضو فريق", isLeader: false },
@@ -766,42 +997,41 @@
     ];
 
     const DEFAULT_ITEMS = [
-      { id: 1, title: "طقم ملابس أطفال مغسول ومكوي", category: "ملابس أطفال", size: "عمر 4-6 سنوات • مغلف", price: 5, status: "متاح" },
-      { id: 2, title: "قميص وبنطال شبابي بحالة ممتازة", category: "ملابس كبار", size: "مقاس L • معقم ومكوي", price: 7, status: "متاح" },
-      { id: 3, title: "حقيبة ودفاتر وأقلام مدرسية مجددة", category: "مستلزمات مدرسية", size: "مرحلة أساسية • نظيفة", price: 6, status: "متاح" },
-      { id: 4, title: "شرشف وغلاف وسادة قطني نظيف", category: "مستلزمات منزلية", size: "مقاس مفرد • مغسول ومكوي", price: 6, status: "متاح" }
+      { id: "item_1", title: "طقم ملابس أطفال مغسول ومكوي", category: "ملابس أطفال", size: "عمر 4-6 سنوات • مغلف", price: 5, status: "متاح", image: "" },
+      { id: "item_2", title: "قميص وبنطال شبابي بحالة ممتازة", category: "ملابس كبار", size: "مقاس L • معقم ومكوي", price: 7, status: "متاح", image: "" },
+      { id: "item_3", title: "حقيبة ودفاتر وأقلام مدرسية مجددة", category: "مستلزمات مدرسية", size: "مرحلة أساسية • نظيفة", price: 6, status: "متاح", image: "" }
     ];
 
-    const DEFAULT_MESSAGES = [
-      { author: "محمد رائد وصفي حمد (المدير)", type: "مبادرة / مساهمة", text: "أهلاً بكم في منصة بدّلها — لا مستحيل بالأمل. نسعد باستقبال مستلزماتكم الفائضة وتلبية احتياجات الأسر بأسعار رمزية.", time: "اليوم" },
-      { author: "محمد طلعت صالح الدغمه (النائب)", type: "استفسار / تواصل", text: "متابعة تجهيز الدفعات وتنسيق نقاط التسليم مستمرة يومياً لخدمة الأسر بأسرع وقت.", time: "اليوم" }
-    ];
+    const DEFAULT_PERMISSIONS = {
+      deputy: { items: true, orders: true, logins: true, appearance: true },
+      member: { items: true, orders: true, logins: true, appearance: false }
+    };
 
-    function loadData(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
+    const DEFAULT_THEME = {
+      siteTitle: "بدّلها — منصة التبادل الذكي للمستلزمات",
+      siteTagline: "شعارنا: «لا مستحيل بالأمل — من لا شيء إلى كل شيء» | الكلية الجامعية للعلوم التطبيقية",
+      announcement: "مرحباً بكم في منصة «بدّلها» — جميع القطع مفروزة ومغسولة ومكوية بعناية لخدمة أسرنا بكرامة",
+      primary: "#0f3057",
+      secondary: "#0e7490",
+      accent: "#15803d"
+    };
 
-    function saveData(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
-
-    let currentRole = "guest"; // guest | customer | member | manager | deputy
-    let activeMemberName = "";
-    let activeCategory = "الكل";
-    let pendingAuthRole = null;
-
-    let members = loadData("baddelha_members_v1", INITIAL_MEMBERS);
-    let deputyHasPermission = loadData("baddelha_deputy_perm_v1", true);
-    let items = loadData("baddelha_items_v1", DEFAULT_ITEMS);
-    let orders = loadData("baddelha_orders_v1", []);
-    let donations = loadData("baddelha_donations_v1", []);
-    let messages = loadData("baddelha_messages_v1", DEFAULT_MESSAGES);
-    let customerLogins = loadData("baddelha_customer_logins_v1", []);
+    let state = {
+      role: "gate", // gate | customer | member | manager | deputy
+      memberName: "",
+      category: "الكل",
+      pendingRole: null,
+      members: [...DEFAULT_MEMBERS],
+      items: [...DEFAULT_ITEMS],
+      orders: [],
+      donations: [],
+      messages: [
+        { author: "محمد رائد وصفي حمد (المدير)", type: "ترحيب", text: "أهلاً بكم في منصة بدّلها — لا مستحيل بالأمل.", time: "اليوم" }
+      ],
+      customerLogins: [],
+      permissions: JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS)),
+      theme: { ...DEFAULT_THEME }
+    };
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -810,446 +1040,584 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function showTab(tabId, btnEl) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      if (btnEl) {
-        btnEl.classList.add("active");
+    function setCloudStatus(online) {
+      const dot = document.getElementById("cloudDot");
+      const txt = document.getElementById("cloudStatusText");
+      if (online) {
+        dot.classList.remove("offline");
+        txt.textContent = "متصل بالسحابة النشطة";
       } else {
-        const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-        if (targetBtn) targetBtn.classList.add("active");
+        dot.classList.add("offline");
+        txt.textContent = "وضع محلي احتياطي";
       }
-      if (tabId === "teamTab") renderTeamWorkspace();
     }
 
-    function populateMemberSelect() {
-      const sel = document.getElementById("memberNameSelect");
-      const selectableMembers = members.filter(m => !m.isLeader);
-      sel.innerHTML = selectableMembers.map(m => `<option value="${m.name}">${m.name}</option>`).join("");
+    // مزامنة حية مع Firebase Realtime Database
+    function initCloudSync() {
+      const rootRef = ref(db, "baddelha_v2");
+      onValue(rootRef, (snapshot) => {
+        setCloudStatus(true);
+        const data = snapshot.val();
+        if (!data) {
+          // تهيئة أولى للسحابة
+          set(rootRef, {
+            members: state.members,
+            items: state.items,
+            permissions: state.permissions,
+            theme: state.theme,
+            messages: state.messages
+          }).catch(() => {});
+          return;
+        }
+
+        if (data.members) state.members = Array.isArray(data.members) ? data.members : Object.values(data.members);
+        if (data.items) state.items = Array.isArray(data.items) ? data.items : Object.values(data.items);
+        if (data.orders) state.orders = Object.entries(data.orders).map(([k, v]) => ({ _key: k, ...v })).reverse();
+        else state.orders = [];
+        if (data.donations) state.donations = Object.entries(data.donations).map(([k, v]) => ({ _key: k, ...v })).reverse();
+        else state.donations = [];
+        if (data.messages) state.messages = Array.isArray(data.messages) ? data.messages : Object.values(data.messages).reverse();
+        if (data.customerLogins) state.customerLogins = Object.values(data.customerLogins).reverse();
+        else state.customerLogins = [];
+        if (data.permissions) state.permissions = { ...DEFAULT_PERMISSIONS, ...data.permissions };
+        if (data.theme) state.theme = { ...DEFAULT_THEME, ...data.theme };
+
+        applyThemeToDOM();
+        renderAll();
+      }, (err) => {
+        console.warn("Firebase sync fallback:", err);
+        setCloudStatus(false);
+        applyThemeToDOM();
+        renderAll();
+      });
     }
 
-    function openAuthModal(role) {
-      pendingAuthRole = role;
-      const titleEl = document.getElementById("authModalTitle");
-      const descEl = document.getElementById("authModalDesc");
-      const passLabelEl = document.getElementById("authPassLabel");
-      const passInputEl = document.getElementById("authPassInput");
-      const custNameBox = document.getElementById("customerNameField");
-      const memSelectBox = document.getElementById("memberSelectField");
+    function applyThemeToDOM() {
+      const t = state.theme;
+      document.documentElement.style.setProperty("--primary", t.primary);
+      document.documentElement.style.setProperty("--secondary", t.secondary);
+      document.documentElement.style.setProperty("--accent", t.accent);
+      document.getElementById("siteTitleDisplay").textContent = t.siteTitle;
+      document.getElementById("siteTaglineDisplay").textContent = t.siteTagline;
+      document.getElementById("topAnnouncementBar").textContent = t.announcement;
+
+      const cfgTitle = document.getElementById("cfgSiteTitle");
+      if (cfgTitle) {
+        cfgTitle.value = t.siteTitle;
+        document.getElementById("cfgSiteTagline").value = t.siteTagline;
+        document.getElementById("cfgAnnouncement").value = t.announcement;
+        document.getElementById("cfgPrimaryColor").value = t.primary;
+        document.getElementById("cfgSecondaryColor").value = t.secondary;
+        document.getElementById("cfgAccentColor").value = t.accent;
+      }
+    }
+
+    function hasPerm(permKey) {
+      if (state.role === "manager") return true;
+      if (state.role === "deputy") return Boolean(state.permissions?.deputy?.[permKey]);
+      if (state.role === "member") return Boolean(state.permissions?.member?.[permKey]);
+      return false;
+    }
+
+    // التنقل بين الصفحات المنفصلة
+    function switchPage(pageId) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.getElementById("switchGateBtn").style.display = (pageId === "gatePage") ? "none" : "inline-flex";
+    }
+
+    window.logoutToGate = function () {
+      state.role = "gate";
+      state.memberName = "";
+      document.getElementById("currentRolePill").textContent = "البوابة الرئيسية";
+      switchPage("gatePage");
+    };
+
+    window.showCustomerSub = function (id, btn) {
+      document.querySelectorAll("#customerPage .sub-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll("#customerPage .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+    };
+
+    window.showAdminSub = function (id, btn) {
+      document.querySelectorAll("#adminDataPage .sub-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll("#adminDataPage .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+    };
+
+    // نافذة تسجيل الدخول
+    window.openAuthModal = function (role) {
+      state.pendingRole = role;
+      const title = document.getElementById("authModalTitle");
+      const desc = document.getElementById("authModalDesc");
+      const passLabel = document.getElementById("authPassLabel");
+      const passInput = document.getElementById("authPassInput");
+      const custField = document.getElementById("customerNameField");
+      const memField = document.getElementById("memberSelectField");
       const hintBox = document.getElementById("customerHintBox");
 
-      custNameBox.style.display = "none";
-      memSelectBox.style.display = "none";
+      custField.style.display = "none";
+      memField.style.display = "none";
       hintBox.style.display = "none";
-      passInputEl.value = "";
-      passInputEl.type = "password";
+      passInput.value = "";
 
       if (role === "customer") {
-        titleEl.textContent = "دخول الزبائن والأسر";
-        descEl.textContent = "أدخل كلمة مرور الزبائن للمتابعة إلى المنصة.";
-        passLabelEl.textContent = "كلمة مرور الزبائن";
-        passInputEl.placeholder = "أدخل كلمة المرور";
-        custNameBox.style.display = "block";
+        title.textContent = "دخول بوابة الزبائن";
+        desc.textContent = "أدخل كلمة مرور الزبائن لفتح صفحة التصفح والطلبات.";
+        passLabel.textContent = "كلمة مرور الزبائن";
+        custField.style.display = "block";
         hintBox.style.display = "block";
       } else if (role === "member") {
-        populateMemberSelect();
-        titleEl.textContent = "دخول أعضاء الفريق";
-        descEl.textContent = "اختر اسمك وأدخل رقمك الجامعي ككلمة مرور.";
-        passLabelEl.textContent = "الرقم الجامعي (كلمة المرور)";
-        passInputEl.placeholder = "أدخل الرقم الجامعي";
-        memSelectBox.style.display = "block";
+        const sel = document.getElementById("memberNameSelect");
+        sel.innerHTML = state.members.filter(m => !m.isLeader).map(m => `<option value="${m.name}">${m.name}</option>`).join("");
+        title.textContent = "دخول أعضاء الفريق لصفحة البيانات";
+        desc.textContent = "اختر اسمك وأدخل رقمك الجامعي.";
+        passLabel.textContent = "الرقم الجامعي";
+        memField.style.display = "block";
       } else if (role === "manager") {
-        titleEl.textContent = "دخول المدير";
-        descEl.textContent = "محمد رائد وصفي حمد — أدخل كلمة المرور الخاصة بالمدير.";
-        passLabelEl.textContent = "كلمة مرور المدير";
-        passInputEl.placeholder = "أدخل كلمة المرور";
+        title.textContent = "دخول المدير العام";
+        desc.textContent = "محمد رائد وصفي حمد — الدخول إلى صفحة البيانات والصلاحيات.";
+        passLabel.textContent = "كلمة مرور المدير";
       } else if (role === "deputy") {
-        titleEl.textContent = "دخول النائب";
-        descEl.textContent = "محمد طلعت صالح الدغمه — أدخل كلمة المرور الخاصة بالنائب.";
-        passLabelEl.textContent = "كلمة مرور النائب";
-        passInputEl.placeholder = "أدخل كلمة المرور";
+        title.textContent = "دخول نائب المدير";
+        desc.textContent = "محمد طلعت صالح الدغمه — الدخول إلى صفحة البيانات.";
+        passLabel.textContent = "كلمة مرور النائب";
       }
 
       document.getElementById("authModal").classList.add("open");
-    }
+    };
 
-    function closeAuthModal() {
-      pendingAuthRole = null;
+    window.closeAuthModal = function () {
+      state.pendingRole = null;
       document.getElementById("authModal").classList.remove("open");
-    }
+    };
 
-    function confirmAuth() {
+    window.confirmAuth = function () {
       const code = document.getElementById("authPassInput").value.trim();
-      if (!pendingAuthRole) return;
+      const role = state.pendingRole;
+      if (!role) return;
 
-      if (pendingAuthRole === "customer") {
+      if (role === "customer") {
         if (code !== PASSCODES.customer) {
           showToast("كلمة مرور الزبائن غير صحيحة");
           return;
         }
-        const enteredName = document.getElementById("customerLoginNameInput").value.trim() || "زبون";
-        customerLogins.unshift({
-          id: Date.now(),
-          name: enteredName,
+        const custName = document.getElementById("customerLoginNameInput").value.trim() || "زبون";
+        push(ref(db, "baddelha_v2/customerLogins"), {
+          name: custName,
           passcodeUsed: code,
           time: new Date().toLocaleString("ar-EG")
-        });
-        saveData("baddelha_customer_logins_v1", customerLogins);
-        currentRole = "customer";
-        activeMemberName = "";
+        }).catch(() => {});
+
+        state.role = "customer";
+        document.getElementById("currentRolePill").textContent = `بوابة الزبائن — ${custName}`;
         closeAuthModal();
-        updateRoleUI();
-        showTab("marketTab");
-        showToast("تم دخول الزبائن وتسجيل الزيارة في السجل");
+        switchPage("customerPage");
+        renderAll();
+        showToast("أهلاً بك في منصة بدّلها");
         return;
       }
 
-      if (pendingAuthRole === "member") {
-        const selectedName = document.getElementById("memberNameSelect").value;
-        const found = members.find(m => m.name === selectedName && String(m.id).trim() === code);
+      if (role === "member") {
+        const selName = document.getElementById("memberNameSelect").value;
+        const found = state.members.find(m => m.name === selName && String(m.id).trim() === code);
         if (!found) {
-          showToast("الرقم الجامعي غير مطابق للعضو المختار");
+          showToast("الرقم الجامعي غير صحيح");
           return;
         }
-        currentRole = "member";
-        activeMemberName = found.name;
+        state.role = "member";
+        state.memberName = found.name;
+        document.getElementById("currentRolePill").textContent = `عضو فريق: ${found.name}`;
+        document.getElementById("admMsgAuthor").value = found.name;
         closeAuthModal();
-        updateRoleUI();
-        showTab("teamTab");
-        showToast(`أهلاً بك ${found.name}`);
+        switchPage("adminDataPage");
+        renderAll();
         return;
       }
 
-      if (pendingAuthRole === "manager") {
+      if (role === "manager") {
         if (code !== PASSCODES.manager) {
           showToast("كلمة مرور المدير غير صحيحة");
           return;
         }
-        currentRole = "manager";
-        activeMemberName = "محمد رائد وصفي حمد";
+        state.role = "manager";
+        state.memberName = "محمد رائد وصفي حمد";
+        document.getElementById("currentRolePill").textContent = "المدير: محمد رائد وصفي حمد";
+        document.getElementById("admMsgAuthor").value = "المدير — محمد رائد وصفي حمد";
         closeAuthModal();
-        updateRoleUI();
-        showTab("teamTab");
-        showToast("تم دخول المدير بنجاح");
+        switchPage("adminDataPage");
+        renderAll();
         return;
       }
 
-      if (pendingAuthRole === "deputy") {
+      if (role === "deputy") {
         if (code !== PASSCODES.deputy) {
           showToast("كلمة مرور النائب غير صحيحة");
           return;
         }
-        currentRole = "deputy";
-        activeMemberName = "محمد طلعت صالح الدغمه";
+        state.role = "deputy";
+        state.memberName = "محمد طلعت صالح الدغمه";
+        document.getElementById("currentRolePill").textContent = "النائب: محمد طلعت صالح الدغمه";
+        document.getElementById("admMsgAuthor").value = "النائب — محمد طلعت صالح الدغمه";
         closeAuthModal();
-        updateRoleUI();
-        showTab("teamTab");
-        showToast("تم دخول النائب بنجاح");
+        switchPage("adminDataPage");
+        renderAll();
       }
+    };
+
+    // ضغط الصورة وتحويلها لرفعها سحابياً بسهولة
+    function compressImageToDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file) { resolve(""); return; }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 650;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    function canOperateTeam() {
-      if (currentRole === "manager" || currentRole === "member") return true;
-      if (currentRole === "deputy") return Boolean(deputyHasPermission);
-      return false;
-    }
-
-    function updateRoleUI() {
-      const labelMap = {
-        guest: "الوضع الحالي: زائر",
-        customer: "الوضع الحالي: زبون / أسرة",
-        member: `الوضع الحالي: عضو فريق — ${activeMemberName}`,
-        manager: "الوضع الحالي: المدير — محمد رائد وصفي حمد",
-        deputy: `الوضع الحالي: النائب — محمد طلعت صالح الدغمه (${deputyHasPermission ? "صلاحيات مفعّلة" : "صلاحيات معلّقة"})`
-      };
-      document.getElementById("currentRoleText").textContent = labelMap[currentRole];
-      renderItems();
-      renderTeamWorkspace();
-    }
-
-    function filterItems(cat, chipEl) {
-      activeCategory = cat;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      if (chipEl) chipEl.classList.add("active");
-      renderItems();
-    }
-
-    function renderItems() {
-      const grid = document.getElementById("itemsGrid");
-      const filtered = activeCategory === "الكل" ? items : items.filter(i => i.category === activeCategory);
-      document.getElementById("itemsCountLabel").textContent = `عدد القطع: ${filtered.length}`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color:var(--muted);">لا توجد قطع معروضة في هذا القسم حالياً.</p>`;
+    window.addNewItem = async function (e) {
+      e.preventDefault();
+      if (!hasPerm("items")) {
+        showToast("ليس لديك صلاحية نشر القطع حالياً");
         return;
       }
+      const btn = document.getElementById("publishItemBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري رفع الصورة وحفظ القطعة...";
 
-      const showDelete = canOperateTeam();
+      const fileInput = document.getElementById("newItemImageFile");
+      const imageData = await compressImageToDataURL(fileInput.files[0]);
 
-      grid.innerHTML = filtered.map(item => `
-        <div class="item-card">
-          <div>
-            <div class="item-top">
-              <span class="tag">${item.category}</span>
-              <span class="tag ${item.status === "متاح" ? "status-ok" : "status-reserved"}">${item.status}</span>
-            </div>
-            <h4 style="margin:10px 0 4px; color:var(--navy);">${item.title}</h4>
-            <p style="font-size:0.85rem; color:var(--muted);">${item.size}</p>
-          </div>
-          <div>
-            <div class="price" style="margin-bottom:10px;">${item.price} شيكل</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="selectItemForOrder('${item.title.replace(/'/g, "\\'")}')">طلب / استبدال</button>
-              ${showDelete ? `<button class="btn btn-danger" onclick="deleteItem(${item.id})">حذف</button>` : ""}
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
+      const newItem = {
+        id: "item_" + Date.now(),
+        title: document.getElementById("newItemTitle").value.trim(),
+        category: document.getElementById("newItemCat").value,
+        size: document.getElementById("newItemSize").value.trim(),
+        price: Number(document.getElementById("newItemPrice").value),
+        status: "متاح",
+        image: imageData
+      };
 
-    function selectItemForOrder(title) {
+      const updated = [newItem, ...state.items];
+      await set(ref(db, "baddelha_v2/items"), updated).catch(() => {});
+      state.items = updated;
+      e.target.reset();
+      btn.disabled = false;
+      btn.textContent = "نشر القطعة والصورة سحابياً";
+      renderAll();
+      showToast("تم نشر القطعة والصورة في السحابة بنجاح");
+    };
+
+    window.deleteItem = async function (id) {
+      if (!hasPerm("items")) {
+        showToast("ليس لديك صلاحية حذف القطع");
+        return;
+      }
+      const updated = state.items.filter(i => i.id !== id);
+      await set(ref(db, "baddelha_v2/items"), updated).catch(() => {});
+      state.items = updated;
+      renderAll();
+      showToast("تم حذف القطعة");
+    };
+
+    window.filterItems = function (cat, chip) {
+      state.category = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (chip) chip.classList.add("active");
+      renderItems();
+    };
+
+    window.selectItemForOrder = function (title) {
       document.getElementById("orderItemTitle").value = title;
       document.getElementById("orderCard").scrollIntoView({ behavior: "smooth" });
       showToast("تم اختيار القطعة في نموذج الطلب");
-    }
+    };
 
-    function submitOrder(e) {
+    window.submitOrder = async function (e) {
       e.preventDefault();
-      const newOrder = {
-        id: Date.now(),
+      const payload = {
         type: document.getElementById("orderType").value,
         itemTitle: document.getElementById("orderItemTitle").value.trim(),
         customerName: document.getElementById("orderCustomerName").value.trim(),
         phone: document.getElementById("orderPhone").value.trim(),
         area: document.getElementById("orderArea").value.trim(),
-        status: "قيد المراجعة"
+        status: "قيد المراجعة",
+        time: new Date().toLocaleString("ar-EG")
       };
-      orders.unshift(newOrder);
-      saveData("baddelha_orders_v1", orders);
+      await push(ref(db, "baddelha_v2/orders"), payload).catch(() => {});
       e.target.reset();
-      showToast("تم إرسال طلبك بنجاح وسيتواصل معك الفريق");
-    }
+      showToast("تم إرسال طلبك سحابياً بنجاح");
+    };
 
-    function submitDonation(e) {
+    window.submitDonation = async function (e) {
       e.preventDefault();
-      const newDon = {
-        id: Date.now(),
+      const payload = {
         name: document.getElementById("donName").value.trim(),
         phone: document.getElementById("donPhone").value.trim(),
         category: document.getElementById("donCat").value,
         qty: document.getElementById("donQty").value,
         notes: document.getElementById("donNotes").value.trim(),
-        status: "بانتظار الفرز والاستلام"
+        status: "بانتظار الاستلام",
+        time: new Date().toLocaleString("ar-EG")
       };
-      donations.unshift(newDon);
-      saveData("baddelha_donations_v1", donations);
+      await push(ref(db, "baddelha_v2/donations"), payload).catch(() => {});
       e.target.reset();
-      showToast("تم تسجيل طلب استلام المستلزمات الفائضة");
+      showToast("تم تسجيل طلب استلام المستلزمات");
+    };
+
+    window.submitMessage = async function (e, source) {
+      e.preventDefault();
+      const author = source === "admin"
+        ? document.getElementById("admMsgAuthor").value.trim()
+        : document.getElementById("custMsgAuthor").value.trim();
+      const type = source === "admin"
+        ? document.getElementById("admMsgType").value
+        : document.getElementById("custMsgType").value;
+      const text = source === "admin"
+        ? document.getElementById("admMsgText").value.trim()
+        : document.getElementById("custMsgText").value.trim();
+
+      const updated = [{ author, type, text, time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) }, ...state.messages];
+      await set(ref(db, "baddelha_v2/messages"), updated).catch(() => {});
+      state.messages = updated;
+      if (source === "admin") document.getElementById("admMsgText").value = "";
+      else e.target.reset();
+      renderMessages();
+      showToast("تم نشر الرسالة");
+    };
+
+    window.approveRequest = async function (kind, key) {
+      if (!hasPerm("orders")) {
+        showToast("ليس لديك صلاحية اعتماد الطلبات");
+        return;
+      }
+      const path = kind === "order" ? `baddelha_v2/orders/${key}` : `baddelha_v2/donations/${key}`;
+      const newStatus = kind === "order" ? "معتمد للتسليم" : "معتمد للاستلام";
+      await update(ref(db, path), { status: newStatus }).catch(() => {});
+      showToast("تم اعتماد الطلب سحابياً");
+    };
+
+    // تحديث الصلاحيات بيد المدير
+    window.updatePermissionsFromUI = async function () {
+      if (state.role !== "manager") return;
+      const newPerms = {
+        deputy: {
+          items: document.getElementById("perm_deputy_items").checked,
+          orders: document.getElementById("perm_deputy_orders").checked,
+          logins: document.getElementById("perm_deputy_logins").checked,
+          appearance: document.getElementById("perm_deputy_appearance").checked
+        },
+        member: {
+          items: document.getElementById("perm_member_items").checked,
+          orders: document.getElementById("perm_member_orders").checked,
+          logins: document.getElementById("perm_member_logins").checked,
+          appearance: document.getElementById("perm_member_appearance").checked
+        }
+      };
+      state.permissions = newPerms;
+      await set(ref(db, "baddelha_v2/permissions"), newPerms).catch(() => {});
+      showToast("تم تحديث الصلاحيات سحابياً");
+    };
+
+    window.addTeamMember = async function (e) {
+      e.preventDefault();
+      if (state.role !== "manager") return;
+      const name = document.getElementById("newMemberName").value.trim();
+      const id = document.getElementById("newMemberId").value.trim();
+      if (state.members.some(m => String(m.id).trim() === id)) {
+        showToast("الرقم الجامعي مسجل مسبقاً");
+        return;
+      }
+      const updated = [...state.members, { id, name, role: "عضو فريق", isLeader: false }];
+      await set(ref(db, "baddelha_v2/members"), updated).catch(() => {});
+      state.members = updated;
+      e.target.reset();
+      renderAll();
+      showToast("تمت إضافة العضو سحابياً");
+    };
+
+    window.deleteTeamMember = async function (id) {
+      if (state.role !== "manager") return;
+      const updated = state.members.filter(m => String(m.id) !== String(id) || m.isLeader);
+      await set(ref(db, "baddelha_v2/members"), updated).catch(() => {});
+      state.members = updated;
+      renderAll();
+      showToast("تم حذف العضو");
+    };
+
+    window.saveThemeSettings = async function (e) {
+      e.preventDefault();
+      if (!hasPerm("appearance")) {
+        showToast("ليس لديك صلاحية تعديل مظهر الموقع");
+        return;
+      }
+      const newTheme = {
+        siteTitle: document.getElementById("cfgSiteTitle").value.trim(),
+        siteTagline: document.getElementById("cfgSiteTagline").value.trim(),
+        announcement: document.getElementById("cfgAnnouncement").value.trim(),
+        primary: document.getElementById("cfgPrimaryColor").value,
+        secondary: document.getElementById("cfgSecondaryColor").value,
+        accent: document.getElementById("cfgAccentColor").value
+      };
+      state.theme = newTheme;
+      await set(ref(db, "baddelha_v2/theme"), newTheme).catch(() => {});
+      applyThemeToDOM();
+      showToast("تم حفظ وتطبيق مظهر الموقع سحابياً");
+    };
+
+    window.resetDefaultTheme = async function () {
+      if (!hasPerm("appearance")) return;
+      state.theme = { ...DEFAULT_THEME };
+      await set(ref(db, "baddelha_v2/theme"), state.theme).catch(() => {});
+      applyThemeToDOM();
+      showToast("تمت استعادة المظهر الافتراضي");
+    };
+
+    window.exportDataCSV = function () {
+      let csv = "\uFEFFالنوع,الاسم,الجوال,التفاصيل,الحالة\n";
+      state.orders.forEach(o => {
+        csv += `"طلب شراء/استبدال","${o.customerName}","${o.phone}","${o.itemTitle} - ${o.area}","${o.status}"\n`;
+      });
+      state.donations.forEach(d => {
+        csv += `"استلام فائض","${d.name}","${d.phone}","${d.category} (${d.qty})","${d.status}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "baddelha-report.csv";
+      a.click();
+    };
+
+    function renderItems() {
+      const filtered = state.category === "الكل" ? state.items : state.items.filter(i => i.category === state.category);
+      document.getElementById("itemsCountLabel").textContent = `القطع المتاحة: ${filtered.length}`;
+
+      const cardHTML = (item, isAdmin) => `
+        <div class="item-card">
+          <div class="item-img-wrap">
+            ${item.image ? `<img src="${item.image}" alt="${item.title}" />` : `<div class="item-img-placeholder">👕 قطعة مغسولة ومكوية وجاهزة</div>`}
+          </div>
+          <div class="item-body">
+            <div>
+              <div class="item-top">
+                <span class="tag">${item.category}</span>
+                <span class="tag status-ok">${item.status}</span>
+              </div>
+              <h4 style="margin:8px 0 4px; color:var(--primary);">${item.title}</h4>
+              <p style="font-size:0.84rem; color:var(--muted);">${item.size}</p>
+            </div>
+            <div>
+              <div class="price" style="margin-bottom:8px;">${item.price} شيكل</div>
+              ${isAdmin
+                ? (hasPerm("items") ? `<button class="btn btn-danger" style="width:100%;" onclick="deleteItem('${item.id}')">حذف القطعة</button>` : `<span style="font-size:0.8rem; color:var(--muted);">عرض فقط</span>`)
+                : `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="selectItemForOrder('${item.title.replace(/'/g, "\\'")}')">طلب / استبدال</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("customerItemsGrid").innerHTML = filtered.length
+        ? filtered.map(i => cardHTML(i, false)).join("")
+        : `<p style="color:var(--muted);">لا توجد قطع في هذا التصنيف حالياً.</p>`;
+
+      document.getElementById("adminItemsGrid").innerHTML = state.items.length
+        ? state.items.map(i => cardHTML(i, true)).join("")
+        : `<p style="color:var(--muted);">لم يتم نشر أي قطع بعد.</p>`;
     }
 
     function renderMessages() {
-      const box = document.getElementById("messagesBox");
-      box.innerHTML = messages.map(m => `
+      const html = state.messages.map(m => `
         <div class="msg">
           <div class="msg-head">
             <span class="msg-author">${m.author} • <span class="tag">${m.type}</span></span>
-            <span>${m.time}</span>
+            <span>${m.time || ""}</span>
           </div>
           <div>${m.text}</div>
         </div>
       `).join("");
+      document.getElementById("customerMessagesBox").innerHTML = html;
+      document.getElementById("adminMessagesBox").innerHTML = html;
     }
 
-    function submitMessage(e) {
-      e.preventDefault();
-      messages.unshift({
-        author: document.getElementById("msgAuthor").value.trim(),
-        type: document.getElementById("msgType").value,
-        text: document.getElementById("msgText").value.trim(),
-        time: "الآن"
-      });
-      saveData("baddelha_messages_v1", messages);
-      e.target.reset();
-      renderMessages();
-      showToast("تم نشر رسالتك في مساحة التواصل");
-    }
+    function renderAdminDashboard() {
+      if (state.role !== "manager" && state.role !== "deputy" && state.role !== "member") return;
 
-    function addNewItem(e) {
-      e.preventDefault();
-      if (!canOperateTeam()) {
-        showToast("صلاحيات التشغيل غير مفعّلة حالياً");
-        return;
-      }
-      const item = {
-        id: Date.now(),
-        title: document.getElementById("newItemTitle").value.trim(),
-        category: document.getElementById("newItemCat").value,
-        size: document.getElementById("newItemSize").value.trim(),
-        price: Number(document.getElementById("newItemPrice").value),
-        status: "متاح"
-      };
-      items.unshift(item);
-      saveData("baddelha_items_v1", items);
-      e.target.reset();
-      renderItems();
-      renderTeamWorkspace();
-      showToast("تمت إضافة القطعة الجديدة للمنصة");
-    }
+      document.getElementById("statItems").textContent = state.items.length;
+      document.getElementById("statOrders").textContent = state.orders.length;
+      document.getElementById("statDonations").textContent = state.donations.length;
+      document.getElementById("statCustomerLogins").textContent = state.customerLogins.length;
 
-    function deleteItem(id) {
-      if (!canOperateTeam()) {
-        showToast("صلاحيات التشغيل غير مفعّلة حالياً");
-        return;
-      }
-      items = items.filter(i => i.id !== id);
-      saveData("baddelha_items_v1", items);
-      renderItems();
-      renderTeamWorkspace();
-      showToast("تم حذف القطعة");
-    }
-
-    function approveRequest(kind, id) {
-      if (!canOperateTeam()) {
-        showToast("صلاحيات الاعتماد غير مفعّلة حالياً");
-        return;
-      }
-      if (kind === "order") {
-        orders = orders.map(o => o.id === id ? { ...o, status: "معتمد للتسليم" } : o);
-        saveData("baddelha_orders_v1", orders);
-      } else {
-        donations = donations.map(d => d.id === id ? { ...d, status: "معتمد للاستلام" } : d);
-        saveData("baddelha_donations_v1", donations);
-      }
-      renderTeamWorkspace();
-      showToast("تم اعتماد الطلب");
-    }
-
-    function toggleDeputyPermission() {
-      if (currentRole !== "manager") {
-        showToast("هذا الإجراء مخصص للمدير فقط");
-        return;
-      }
-      deputyHasPermission = !deputyHasPermission;
-      saveData("baddelha_deputy_perm_v1", deputyHasPermission);
-      updateRoleUI();
-      showToast(deputyHasPermission ? "تم منح صلاحيات النائب" : "تم رفع صلاحيات النائب");
-    }
-
-    function addTeamMember(e) {
-      e.preventDefault();
-      if (currentRole !== "manager") {
-        showToast("إضافة الأعضاء مخصصة للمدير فقط");
-        return;
-      }
-      const name = document.getElementById("newMemberName").value.trim();
-      const id = document.getElementById("newMemberId").value.trim();
-      if (!name || !id) return;
-      if (members.some(m => String(m.id).trim() === id)) {
-        showToast("هذا الرقم الجامعي مسجل مسبقاً");
-        return;
-      }
-      members.push({ id, name, role: "عضو فريق", isLeader: false });
-      saveData("baddelha_members_v1", members);
-      e.target.reset();
-      renderTeamWorkspace();
-      showToast("تمت إضافة العضو إلى الفريق");
-    }
-
-    function deleteTeamMember(id) {
-      if (currentRole !== "manager") {
-        showToast("حذف الأعضاء مخصص للمدير فقط");
-        return;
-      }
-      const target = members.find(m => String(m.id) === String(id));
-      if (!target || target.isLeader) {
-        showToast("لا يمكن حذف حساب القيادة الأساسي");
-        return;
-      }
-      members = members.filter(m => String(m.id) !== String(id));
-      saveData("baddelha_members_v1", members);
-      renderTeamWorkspace();
-      showToast("تم حذف العضو من الفريق");
-    }
-
-    function renderTeamWorkspace() {
-      const unlocked = currentRole === "member" || currentRole === "manager" || currentRole === "deputy";
-      document.getElementById("teamLockedBanner").style.display = unlocked ? "none" : "block";
-      document.getElementById("teamWorkspace").style.display = unlocked ? "block" : "none";
-      if (!unlocked) return;
-
-      const isManager = currentRole === "manager";
-      const hasOps = canOperateTeam();
-
-      document.getElementById("managerSettingsCard").style.display = isManager ? "block" : "none";
-      document.getElementById("addItemCard").style.display = hasOps ? "block" : "none";
+      // إظهار وإخفاء التبويبات والنماذج حسب الصلاحيات
+      const isManager = state.role === "manager";
+      document.getElementById("addItemCard").style.display = hasPerm("items") ? "block" : "none";
+      document.getElementById("tabBtnLogins").style.display = hasPerm("logins") ? "inline-block" : "none";
+      document.getElementById("tabBtnAppearance").style.display = hasPerm("appearance") ? "inline-block" : "none";
+      document.getElementById("managerControlCard").style.display = isManager ? "block" : "none";
+      document.getElementById("addMemberCard").style.display = isManager ? "block" : "none";
       document.getElementById("memberActionHeader").style.display = isManager ? "table-cell" : "none";
 
-      document.getElementById("deputyPermStatusText").textContent = deputyHasPermission
-        ? "الحالة الحالية: مفعّلة (يستطيع النائب إضافة وحذف القطع واعتماد الطلبات)."
-        : "الحالة الحالية: مرفوعة/معلّقة (عرض فقط حتى يفعّلها المدير).";
-      document.getElementById("toggleDeputyPermBtn").textContent = deputyHasPermission
-        ? "رفع صلاحيات النائب"
-        : "تفعيل صلاحيات النائب";
+      // تعبئة مربعات الصلاحيات للمدير
+      if (isManager) {
+        document.getElementById("perm_deputy_items").checked = Boolean(state.permissions.deputy?.items);
+        document.getElementById("perm_deputy_orders").checked = Boolean(state.permissions.deputy?.orders);
+        document.getElementById("perm_deputy_logins").checked = Boolean(state.permissions.deputy?.logins);
+        document.getElementById("perm_deputy_appearance").checked = Boolean(state.permissions.deputy?.appearance);
 
-      document.getElementById("statItems").textContent = items.length;
-      document.getElementById("statOrders").textContent = orders.length;
-      document.getElementById("statDonations").textContent = donations.length;
-      document.getElementById("statCustomerLogins").textContent = customerLogins.length;
-
-      // سجل دخول الزبائن
-      const logBody = document.getElementById("customerLoginsTableBody");
-      if (customerLogins.length === 0) {
-        logBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد تسجيلات دخول للزبائن حتى الآن.</td></tr>`;
-      } else {
-        logBody.innerHTML = customerLogins.map((entry, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td>${entry.name}</td>
-            <td>${entry.passcodeUsed}</td>
-            <td>${entry.time}</td>
-          </tr>
-        `).join("");
+        document.getElementById("perm_member_items").checked = Boolean(state.permissions.member?.items);
+        document.getElementById("perm_member_orders").checked = Boolean(state.permissions.member?.orders);
+        document.getElementById("perm_member_logins").checked = Boolean(state.permissions.member?.logins);
+        document.getElementById("perm_member_appearance").checked = Boolean(state.permissions.member?.appearance);
       }
 
       // جدول الطلبات
-      const tbody = document.getElementById("requestsTableBody");
       const combined = [
-        ...orders.map(o => ({
-          kind: "order",
-          id: o.id,
-          typeLabel: `طلب: ${o.type}`,
-          person: `${o.customerName} (${o.phone})`,
-          details: `${o.itemTitle} — ${o.area}`,
-          status: o.status
-        })),
-        ...donations.map(d => ({
-          kind: "donation",
-          id: d.id,
-          typeLabel: `استلام فائض (${d.qty} قطعة)`,
-          person: `${d.name} (${d.phone})`,
-          details: `${d.category} — ${d.notes}`,
-          status: d.status
-        }))
+        ...state.orders.map(o => ({ kind: "order", key: o._key, typeLabel: `طلب: ${o.type}`, person: `${o.customerName} (${o.phone})`, details: `${o.itemTitle} — ${o.area}`, status: o.status })),
+        ...state.donations.map(d => ({ kind: "donation", key: d._key, typeLabel: `استلام فائض (${d.qty})`, person: `${d.name} (${d.phone})`, details: `${d.category} — ${d.notes}`, status: d.status }))
       ];
 
-      if (combined.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد طلبات مسجلة حالياً.</td></tr>`;
-      } else {
-        tbody.innerHTML = combined.map(row => `
-          <tr>
-            <td><span class="tag">${row.typeLabel}</span></td>
-            <td>${row.person}</td>
-            <td>${row.details}</td>
-            <td>${row.status}</td>
-            <td>${hasOps ? `<button class="btn btn-emerald btn-sm" onclick="approveRequest('${row.kind}', ${row.id})">اعتماد</button>` : `<span style="color:var(--muted); font-size:0.82rem;">عرض فقط</span>`}</td>
-          </tr>
-        `).join("");
-      }
+      document.getElementById("requestsTableBody").innerHTML = combined.length
+        ? combined.map(r => `
+            <tr>
+              <td><span class="tag">${r.typeLabel}</span></td>
+              <td>${r.person}</td>
+              <td>${r.details}</td>
+              <td>${r.status}</td>
+              <td>${hasPerm("orders") && r.key ? `<button class="btn btn-emerald btn-sm" onclick="approveRequest('${r.kind}', '${r.key}')">اعتماد</button>` : `<span style="color:var(--muted); font-size:0.82rem;">${r.status}</span>`}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد طلبات مسجلة حالياً.</td></tr>`;
 
-      // جدول الأعضاء
-      const memBody = document.getElementById("teamMembersTableBody");
-      memBody.innerHTML = members.map((m, i) => `
+      // سجل دخول الزبائن
+      document.getElementById("customerLoginsTableBody").innerHTML = state.customerLogins.length
+        ? state.customerLogins.map((l, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${l.name}</td>
+              <td>${l.passcodeUsed}</td>
+              <td>${l.time}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد تسجيلات دخول للزبائن حتى الآن.</td></tr>`;
+
+      // جدول أعضاء الفريق
+      document.getElementById("teamMembersTableBody").innerHTML = state.members.map((m, i) => `
         <tr>
           <td>${i + 1}</td>
           <td>${m.name}</td>
@@ -1260,8 +1628,13 @@
       `).join("");
     }
 
-    updateRoleUI();
-    renderMessages();
+    function renderAll() {
+      renderItems();
+      renderMessages();
+      renderAdminDashboard();
+    }
+
+    initCloudSync();
   </script>
 </body>
 </html>
