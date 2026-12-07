@@ -3,56 +3,63 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بدّلها — منصة التبادل الذكي للمستلزمات</title>
+<title>بدّلها — البوابة الرسمية للتبادل الذكي للمستلزمات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #f4f7fb;
     --surface: #ffffff;
-    --surface-2: #f8fafc;
-    --text: #0f172a;
-    --muted: #475569;
-    --navy: #0f3057;
-    --teal: #0e7490;
-    --emerald: #15803d;
-    --amber: #b45309;
+    --surface-2: #f8fafd;
+    --surface-3: #eef4fa;
+    --text: #0c1b33;
+    --muted: #4b5e7a;
+    --navy: #0a2540;
+    --navy-2: #12385b;
+    --teal: #0b6e8a;
+    --emerald: #0f7644;
+    --gold: #b7791f;
     --rose: #be123c;
-    --border: #cbd5e1;
-    --shadow: 0 10px 30px rgba(15, 48, 87, 0.08);
-    --rain-color: rgba(14, 116, 144, 0.35);
-    --banner-bg: linear-gradient(135deg, #0f3057 0%, #0e7490 100%);
+    --border: #d5e0ec;
+    --shadow-sm: 0 4px 14px rgba(10, 37, 64, 0.05);
+    --shadow: 0 14px 36px rgba(10, 37, 64, 0.09);
+    --gradient-hero: linear-gradient(135deg, #092038 0%, #0d3b66 55%, #0b6e8a 100%);
+    --gradient-gold: linear-gradient(135deg, #b7791f 0%, #d69e2e 100%);
   }
 
   [data-theme="dark"] {
-    --bg: #070d19;
-    --surface: #0f172a;
-    --surface-2: #162033;
+    --bg: #060b14;
+    --surface: #0d1626;
+    --surface-2: #132036;
+    --surface-3: #192944;
     --text: #f1f5f9;
-    --muted: #94a3b8;
+    --muted: #94a8c4;
     --navy: #38bdf8;
+    --navy-2: #7dd3fc;
     --teal: #22d3ee;
-    --emerald: #4ade80;
-    --amber: #fbbf24;
+    --emerald: #34d399;
+    --gold: #fbbf24;
     --rose: #fb7185;
-    --border: #24324a;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    --rain-color: rgba(125, 211, 252, 0.34);
-    --banner-bg: linear-gradient(135deg, #0b223d 0%, #094c63 100%);
+    --border: #223452;
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --gradient-hero: linear-gradient(135deg, #071729 0%, #0b2d4d 55%, #095269 100%);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
+    line-height: 1.75;
     min-height: 100vh;
     transition: background-color 0.25s ease, color 0.25s ease;
     position: relative;
     overflow-x: hidden;
   }
 
-  /* Rain Layer */
   #rainCanvas {
     position: fixed;
     inset: 0;
@@ -66,13 +73,13 @@
   .app-shell {
     position: relative;
     z-index: 2;
-    max-width: 1180px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 18px 16px 48px;
+    padding: 16px 16px 40px;
   }
 
-  /* Top Utility Bar: Theme + Weather Rain Control */
-  .top-utility {
+  /* ==================== TOP BAR ==================== */
+  .top-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -81,45 +88,49 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px 14px;
+    padding: 9px 16px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
   }
 
-  .weather-pill {
+  .weather-strip {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.88rem;
-    color: var(--muted);
+    gap: 10px;
     flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 
-  .weather-badge {
-    background: rgba(14, 116, 144, 0.14);
-    color: var(--teal);
-    border: 1px solid rgba(14, 116, 144, 0.3);
-    padding: 3px 10px;
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 11px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    background: rgba(11, 110, 138, 0.12);
+    color: var(--teal);
+    border: 1px solid rgba(11, 110, 138, 0.28);
   }
 
-  .controls-group {
+  .controls-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .btn {
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    padding: 7px 12px;
+    padding: 7px 13px;
     border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -134,18 +145,25 @@
 
   .btn.active {
     background: var(--teal);
-    color: #fff;
+    color: #ffffff;
     border-color: var(--teal);
   }
 
   .btn-primary {
-    background: var(--banner-bg);
+    background: var(--gradient-hero);
     color: #ffffff;
     border: none;
+    box-shadow: 0 4px 14px rgba(11, 110, 138, 0.25);
   }
 
   .btn-emerald {
     background: var(--emerald);
+    color: #ffffff;
+    border: none;
+  }
+
+  .btn-gold {
+    background: var(--gradient-gold);
     color: #ffffff;
     border: none;
   }
@@ -156,228 +174,474 @@
     border: none;
   }
 
-  /* Academic Header Matching Attachment */
-  .portal-header {
+  /* ==================== OFFICIAL HEADER ==================== */
+  .official-header {
     background: var(--surface);
-    border: 3px solid var(--navy);
-    border-radius: 18px;
-    padding: 16px;
+    border: 2px solid var(--border);
+    border-top: 6px solid #0a2540;
+    border-radius: 20px;
+    padding: 20px 22px;
     box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
   }
 
-  .header-grid {
+  [data-theme="dark"] .official-header {
+    border-top-color: #38bdf8;
+  }
+
+  .header-layout {
     display: grid;
-    grid-template-columns: 150px 1fr 150px;
-    gap: 14px;
+    grid-template-columns: 175px 1fr 175px;
+    gap: 18px;
     align-items: center;
   }
 
-  @media (max-width: 780px) {
-    .header-grid {
+  @media (max-width: 840px) {
+    .header-layout {
       grid-template-columns: 1fr;
       text-align: center;
     }
   }
 
-  .emblem-box {
+  .crest-card {
     background: var(--surface-2);
     border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 10px;
+    border-radius: 16px;
+    padding: 12px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 125px;
+    min-height: 138px;
   }
 
-  .emblem-caption {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--navy);
-    text-align: center;
-  }
-
-  .header-center {
-    text-align: center;
-  }
-
-  .college-ar {
-    font-size: 1.35rem;
+  .crest-title {
+    font-size: 0.86rem;
     font-weight: 800;
     color: var(--navy);
-  }
-
-  .college-en {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--teal);
-    margin: 2px 0 8px;
-  }
-
-  .meta-line {
-    font-size: 0.92rem;
-    color: var(--text);
-    margin: 2px 0;
-  }
-
-  .bismillah-box {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1.5px dashed var(--border);
+    line-height: 1.35;
     text-align: center;
   }
 
-  .bismillah {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--teal);
-    margin-bottom: 4px;
-  }
-
-  .poem {
-    font-size: 0.92rem;
-    font-weight: 600;
+  .crest-sub {
+    font-size: 0.74rem;
     color: var(--muted);
+    text-align: center;
   }
 
-  /* Navigation Tabs */
-  .nav-tabs {
+  .header-middle {
+    text-align: center;
+  }
+
+  .acad-badge {
+    display: inline-block;
+    background: rgba(183, 121, 31, 0.13);
+    color: var(--gold);
+    border: 1px solid rgba(183, 121, 31, 0.3);
+    padding: 2px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .uni-ar {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+
+  .uni-en {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .meta-pills {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-top: 6px;
   }
 
-  .tab-btn {
-    padding: 9px 15px;
-    border-radius: 12px;
+  .meta-pill {
+    background: var(--surface-2);
     border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
     font-weight: 700;
-    font-size: 0.9rem;
+  }
+
+  .bismillah-strip {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--border);
+    text-align: center;
+  }
+
+  .bismillah-text {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--teal);
+  }
+
+  .verse-text {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ==================== NAVIGATION ==================== */
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .nav-card-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    text-align: right;
     cursor: pointer;
-    transition: all 0.2s ease;
+    font-family: inherit;
+    color: var(--text);
+    transition: all 0.22s ease;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .tab-btn.active {
-    background: var(--banner-bg);
-    color: #fff;
+  .nav-card-btn:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  .nav-card-btn.active {
+    background: var(--gradient-hero);
+    color: #ffffff;
     border-color: transparent;
+    box-shadow: var(--shadow);
   }
 
-  /* Cards & Sections */
+  .nav-card-btn.active small {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .nav-card-btn small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ==================== HERO & EXPLANATION ==================== */
+  .hero-banner {
+    background: var(--gradient-hero);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .hero-desc {
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 14px;
+  }
+
+  .hero-steps {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 14px 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+  }
+
+  .hero-step-item:last-child { margin-bottom: 0; }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fbbf24;
+    color: #092038;
+    font-weight: 900;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ==================== CARDS & TITLES ==================== */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
   }
 
-  .sec-title {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid rgba(14, 116, 144, 0.25);
+  .sec-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  /* Prominent Task Note Banner on Member / Deputy / Manager Pages */
-  .task-callout {
-    background: rgba(14, 116, 144, 0.12);
-    border-right: 5px solid var(--teal);
-    border-top: 1px solid rgba(14, 116, 144, 0.25);
-    border-bottom: 1px solid rgba(14, 116, 144, 0.25);
-    border-left: 1px solid rgba(14, 116, 144, 0.25);
-    border-radius: 12px;
-    padding: 14px 16px;
+    gap: 10px;
+    padding-bottom: 10px;
     margin-bottom: 14px;
+    border-bottom: 2px solid var(--surface-3);
   }
 
-  .task-callout-label {
-    font-size: 0.85rem;
+  .sec-title {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 800;
+    background: rgba(15, 118, 68, 0.13);
+    color: var(--emerald);
+  }
+
+  .badge-gold {
+    background: rgba(183, 121, 31, 0.15);
+    color: var(--gold);
+  }
+
+  .badge-teal {
+    background: rgba(11, 110, 138, 0.14);
     color: var(--teal);
-    margin-bottom: 4px;
-    display: block;
   }
 
-  .task-callout-text {
-    font-size: 1.08rem;
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  /* ==================== TICKET TRACKER & RECEIPT ==================== */
+  .tracker-box {
+    background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+    border: 1.5px solid var(--teal);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .ticket-receipt {
+    background: var(--surface);
+    border: 2px dashed var(--emerald);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+
+  .ticket-code-display {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    background: var(--surface-3);
+    padding: 4px 12px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* ==================== PRODUCT CARDS ==================== */
+  .product-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background: var(--surface-3);
+  }
+
+  .product-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+
+  /* ==================== FORMS ==================== */
+  .form-group { margin-bottom: 12px; }
+
+  label {
+    display: block;
+    font-size: 0.86rem;
     font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color 0.2s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+  }
+
+  textarea { min-height: 78px; resize: vertical; }
+
+  /* ==================== MEMBER WORKSPACE & EXPANDED TASKS ==================== */
+  .task-banner {
+    background: var(--surface-2);
+    border-right: 6px solid var(--teal);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .task-sub-list {
+    margin-top: 10px;
+    padding-right: 20px;
+  }
+
+  .task-sub-list li {
+    margin-bottom: 5px;
+    font-size: 0.92rem;
     color: var(--text);
   }
 
-  .steps-box {
-    background: var(--surface-2);
+  .steps-guide {
+    background: var(--surface-3);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
+    border-radius: 14px;
+    padding: 14px 18px;
     margin-bottom: 14px;
   }
 
-  .steps-list {
+  .steps-guide ol {
     padding-right: 20px;
     margin-top: 6px;
   }
 
-  .steps-list li {
-    margin-bottom: 6px;
-    font-size: 0.95rem;
+  .steps-guide li {
+    margin-bottom: 5px;
+    font-size: 0.92rem;
   }
 
-  .idea-panel {
+  .idea-drawer {
     background: var(--surface-2);
-    border: 1.5px dashed var(--teal);
+    border: 1.5px dashed var(--gold);
     border-radius: 14px;
     padding: 16px;
     margin-top: 12px;
   }
 
-  /* Grid & Tables */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 14px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px;
-  }
-
+  /* ==================== TABLES ==================== */
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
   }
 
   th, td {
     border: 1px solid var(--border);
     padding: 10px 12px;
     text-align: right;
+    vertical-align: top;
   }
 
   th {
-    background: var(--navy);
+    background: #0a2540;
     color: #ffffff;
-    font-weight: 700;
+    font-weight: 800;
   }
 
   [data-theme="dark"] th {
-    background: #1e293b;
+    background: #172a46;
     color: #38bdf8;
   }
 
@@ -385,38 +649,7 @@
     background: var(--surface-2);
   }
 
-  /* Login Box */
-  .login-card {
-    max-width: 520px;
-    margin: 0 auto 16px;
-  }
-
-  .form-group {
-    margin-bottom: 12px;
-  }
-
-  label {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 700;
-    margin-bottom: 5px;
-    color: var(--muted);
-  }
-
-  input, select, textarea {
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.92rem;
-  }
-
-  textarea { min-height: 76px; resize: vertical; }
-
-  .quick-demo-chips {
+  .chip-row {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -425,7 +658,8 @@
 
   .chip {
     font-size: 0.78rem;
-    padding: 4px 9px;
+    font-weight: 700;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -438,43 +672,36 @@
     color: var(--teal);
   }
 
-  .item-card {
-    background: var(--surface-2);
+  .toast-alert {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 99;
+    background: #0a2540;
+    color: #ffffff;
+    border-right: 5px solid #34d399;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    font-weight: 700;
+    font-size: 0.92rem;
+    max-width: 420px;
+  }
+
+  /* ==================== OFFICIAL FOOTER ==================== */
+  .official-footer {
+    margin-top: 28px;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    border-top: 4px solid #0a2540;
+    border-radius: 18px;
+    padding: 18px 22px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
   }
 
-  .item-thumb {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 10px;
-    background: #e2e8f0;
-  }
-
-  .tag {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    background: rgba(21, 128, 61, 0.14);
-    color: var(--emerald);
-  }
-
-  .alert-msg {
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    background: rgba(21, 128, 61, 0.14);
-    color: var(--emerald);
-    border: 1px solid rgba(21, 128, 61, 0.3);
+  [data-theme="dark"] .official-footer {
+    border-top-color: #38bdf8;
   }
 
   .hidden { display: none !important; }
@@ -483,15 +710,16 @@
 <body>
 
 <canvas id="rainCanvas"></canvas>
+<div id="toastAlert" class="toast-alert hidden"></div>
 
 <div class="app-shell">
-  <!-- Top Controls: Theme Mode (Light / Dark / System) & Weather Rain Control -->
-  <div class="top-utility">
-    <div class="weather-pill">
-      <span class="weather-badge" id="weatherStatusBadge">🌧️ طقس اليوم (7 ديسمبر 2026): أمطار خفيفة / ممطر — المطر نشط</span>
-      <span id="weatherDetailText">درجة الحرارة العظمى 15°C في غزة (و8°C في الضفة الغربية) مع هطول مطري</span>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="weather-strip">
+      <span class="status-pill" id="weatherBadge">🌧️ طقس اليوم (7 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
+      <span>غزة 15°C • الضفة الغربية 8°C • أجواء شتوية ممطرة</span>
     </div>
-    <div class="controls-group">
+    <div class="controls-row">
       <button class="btn" id="themeLightBtn" onclick="setThemeMode('light')">☀️ فاتح</button>
       <button class="btn" id="themeDarkBtn" onclick="setThemeMode('dark')">🌙 داكن</button>
       <button class="btn" id="themeSystemBtn" onclick="setThemeMode('system')">💻 حسب النظام</button>
@@ -499,255 +727,279 @@
     </div>
   </div>
 
-  <!-- Header Matching Attached File Layout & Emblems -->
-  <header class="portal-header">
-    <div class="header-grid">
-      <!-- Right emblem in RTL: بدّلها -->
-      <div class="emblem-box">
-        <svg width="68" height="68" viewBox="0 0 100 100" aria-label="شعار بدّلها">
+  <!-- Official Academic & Brand Header -->
+  <header class="official-header">
+    <div class="header-layout">
+      <!-- Right Crest: بدّلها -->
+      <div class="crest-card">
+        <svg width="66" height="66" viewBox="0 0 100 100" aria-label="شعار منصة بدّلها">
           <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="baddelhaGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#0ea5e9"/>
-              <stop offset="100%" stop-color="#15803d"/>
+              <stop offset="100%" stop-color="#0f7644"/>
             </linearGradient>
           </defs>
-          <circle cx="50" cy="50" r="44" fill="none" stroke="url(#g1)" stroke-width="7" stroke-dasharray="145 35"/>
-          <polygon points="84,34 94,52 72,50" fill="#0e7490"/>
-          <polygon points="16,66 6,48 28,50" fill="#15803d"/>
-          <rect x="28" y="34" width="44" height="32" rx="8" fill="#0f3057"/>
+          <circle cx="50" cy="50" r="43" fill="none" stroke="url(#baddelhaGrad)" stroke-width="7" stroke-dasharray="145 35"/>
+          <polygon points="84,33 94,51 72,49" fill="#0b6e8a"/>
+          <polygon points="16,67 6,49 28,51" fill="#0f7644"/>
+          <rect x="28" y="34" width="44" height="32" rx="8" fill="#0a2540"/>
           <line x1="37" y1="45" x2="63" y2="45" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-          <line x1="40" y1="56" x2="60" y2="56" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+          <line x1="40" y1="56" x2="60" y2="56" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
         </svg>
-        <div class="emblem-caption" style="color:var(--teal)">بدّلها<br/><span style="font-size:0.72rem;color:var(--muted)">منصة التبادل الذكي</span></div>
+        <div class="crest-title" style="color:var(--teal)">منصة بدّلها</div>
+        <div class="crest-sub">التبادل الذكي للمستلزمات</div>
       </div>
 
-      <!-- Center Academic Info -->
-      <div class="header-center">
-        <div class="college-ar">الكلية الجامعية للعلوم التطبيقية</div>
-        <div class="college-en">University College of Applied Sciences — رائدة الإبداع والتميز</div>
-        <div class="meta-line"><strong>مساق:</strong> ريادة الأعمال — الفصل الأول 2026 / 2027 م</div>
-        <div class="meta-line"><strong>إشراف الدكتور الفاضل /</strong> سامي أبو شمالة</div>
-        <div class="meta-line" style="color:var(--emerald);font-weight:700">شعارنا: لا مستحيل بالأمل — من لا شيء إلى كل شيء</div>
+      <!-- Center Official Title -->
+      <div class="header-middle">
+        <div class="acad-badge">بوابة ريادية معتمدة • قطاع غزة</div>
+        <div class="uni-ar">الكلية الجامعية للعلوم التطبيقية</div>
+        <div class="uni-en">University College of Applied Sciences — رائدة الإبداع والتميز</div>
+        <div class="meta-pills">
+          <span class="meta-pill">مساق: ريادة الأعمال (الفصل الأول 2026 / 2027 م)</span>
+          <span class="meta-pill">إشراف الدكتور الفاضل / سامي أبو شمالة</span>
+        </div>
       </div>
 
-      <!-- Left emblem in RTL: شعار الكلية الجامعية -->
-      <div class="emblem-box">
-        <svg width="68" height="68" viewBox="0 0 100 100" aria-label="شعار الكلية الجامعية">
-          <path d="M22,56 C22,26 52,14 78,24 C62,32 54,44 56,58 C38,54 28,54 22,56 Z" fill="#0f4c81"/>
-          <path d="M34,66 C48,62 64,66 76,58 C72,78 54,88 38,82 C33,79 31,72 34,66 Z" fill="#22c55e"/>
-          <circle cx="76" cy="40" r="8" fill="#94a3b8"/>
+      <!-- Left Crest: الكلية الجامعية للعلوم التطبيقية -->
+      <div class="crest-card">
+        <svg width="66" height="66" viewBox="0 0 100 100" aria-label="شعار الكلية الجامعية للعلوم التطبيقية">
+          <path d="M22,56 C22,26 52,14 78,24 C62,32 54,44 56,58 C38,54 28,54 22,56 Z" fill="#0a2540"/>
+          <path d="M34,66 C48,62 64,66 76,58 C72,78 54,88 38,82 C33,79 31,72 34,66 Z" fill="#0f7644"/>
+          <circle cx="76" cy="40" r="8" fill="#b7791f"/>
           <circle cx="84" cy="54" r="6" fill="#64748b"/>
         </svg>
-        <div class="emblem-caption">الكلية الجامعية<br/><span style="font-size:0.72rem;color:var(--muted)">للعلوم التطبيقية</span></div>
+        <div class="crest-title">الكلية الجامعية</div>
+        <div class="crest-sub">للعلوم التطبيقية</div>
       </div>
     </div>
 
-    <div class="bismillah-box">
-      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-      <div class="poem">
-        إِذَا جَمَحَ الفِكْرُ نَحْوَ العُلا ... أَتَاكَ النَّجَاحُ بِمَا قَدْ حَلا<br/>
+    <div class="bismillah-strip">
+      <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="verse-text">
+        إِذَا جَمَحَ الفِكْرُ نَحْوَ العُلا ... أَتَاكَ النَّجَاحُ بِمَا قَدْ حَلا &nbsp;|&nbsp;
         وَإِنَّ ابْتِكَارَ الفَتَى فِي الحَيَاةِ ... يُنِيرُ الدُّرُوبَ وَيَبْنِي المَلا
       </div>
     </div>
   </header>
 
   <!-- Main Navigation -->
-  <nav class="nav-tabs">
-    <button class="tab-btn active" id="navCustomer" onclick="switchMainTab('customer')">🛍️ واجهة الزبائن والمنصة</button>
-    <button class="tab-btn" id="navPortal" onclick="switchMainTab('portal')">🔐 بوابة الفريق والمدير والنائب</button>
-    <button class="tab-btn" id="navOverview" onclick="switchMainTab('overview')">📋 الفريق والمهام وفوائد المنصة</button>
+  <nav class="main-nav">
+    <button class="nav-card-btn active" id="navCustomer" onclick="switchTab('customer')">
+      <div>
+        <strong>🛍️ بوابة الزبائن والطلبات والتتبع</strong>
+        <small>تصفح القطع • اطلب أو بدّل • افحص رقم تذكرتك</small>
+      </div>
+      <span>←</span>
+    </button>
+    <button class="nav-card-btn" id="navAbout" onclick="switchTab('about')">
+      <div>
+        <strong>📖 دليل المنصة وفريق العمل</strong>
+        <small>شرح آلية العمل • توزيع المهام الموسع • الفوائد</small>
+      </div>
+      <span>←</span>
+    </button>
+    <button class="nav-card-btn" id="navPortal" onclick="switchTab('portal')">
+      <div>
+        <strong>🔐 بوابة الفريق والمدير والنائب</strong>
+        <small>دخول بالرقم الجامعي • استلام الطلبات • الإدارة</small>
+      </div>
+      <span>←</span>
+    </button>
   </nav>
 
-  <div id="globalNotice" class="alert-msg hidden"></div>
-
-  <!-- ==================== 1. CUSTOMER STOREFRONT ==================== -->
+  <!-- ==================== 1. CUSTOMER & TICKET PORTAL ==================== -->
   <section id="customerSection">
-    <div class="card">
-      <div class="sec-title">
-        <span>القطع المتاحة للشراء الرمزي أو الاستبدال الذكي (بدّلها)</span>
-        <span class="tag">مغسولة • معقمة • مكوية • مغلفة</span>
+    <!-- Hero Explanation -->
+    <div class="hero-banner">
+      <div class="hero-grid">
+        <div>
+          <div style="font-size:0.84rem;font-weight:800;color:#fbbf24;margin-bottom:4px">
+            شعارنا: لا مستحيل بالأمل — من لا شيء إلى كل شيء
+          </div>
+          <h1 class="hero-title">منصة «بدّلها» الرسمية للتبادل الذكي وتأهيل المستلزمات في قطاع غزة</h1>
+          <p class="hero-desc">
+            نستلم الملابس والمستلزمات المدرسية والمنزلية الفائضة من الأسر، ونُخضعها لعملية فرز دقيقة وغسل وتعقيم وكيّ وتغليف احترافي لتعود بحالة ممتازة تحفظ كرامة الأسرة، ثم نتيحها للشراء بسعر رمزي مخفف أو الاستبدال الذكي عبر رقم تذكرة إلكتروني لمتابعة طلبك لحظة بلحظة.
+          </p>
+        </div>
+        <div class="hero-steps">
+          <div style="font-weight:900;font-size:0.95rem;margin-bottom:8px;color:#fbbf24">كيف تستخدم المنصة بسهولة؟</div>
+          <div class="hero-step-item">
+            <span class="step-num">1</span>
+            <span>تصفّح القطع المتاحة بالأسفل واختر القطعة والمقاس المناسب لك، أو قدّم طلب تسليم مستلزمات فائضة.</span>
+          </div>
+          <div class="hero-step-item">
+            <span class="step-num">2</span>
+            <span>عند إرسال أي طلب، سيصدر لك النظام فوراً <strong>رقم تذكرة رسمي (مثل BDL-1024)</strong> — احتفظ به.</span>
+          </div>
+          <div class="hero-step-item">
+            <span class="step-num">3</span>
+            <span>أدخل رقم التذكرة في خانة <strong>«فحص حالة الطلب»</strong> لمعرفة حالة طلبك واسم العضو المسؤول عن تسليمه ومتابعته.</span>
+          </div>
+        </div>
       </div>
-      <p style="color:var(--muted);font-size:0.95rem;margin-bottom:14px">
-        تصفح الملابس والمستلزمات المدرسية والمنزلية المجددة بأسعار رمزية مخففة أو اطلب استبدال قطعة فائضة لديك بأخرى مناسبة، أو أرسل مستلزماتك الفائضة ليتم فرزها وتجهيزها.
-      </p>
+    </div>
+
+    <!-- Ticket Tracking Box for Customers -->
+    <div class="tracker-box">
+      <div class="sec-header" style="border-bottom-color:rgba(11,110,138,0.2)">
+        <div>
+          <span class="sec-title">🔎 فحص حالة الطلب برقم التذكرة</span>
+          <div style="font-size:0.86rem;color:var(--muted)">أدخل رقم التذكرة الذي حصلت عليه عند تقديم طلب الشراء أو الاستبدال أو تسليم الفائض</div>
+        </div>
+        <span class="badge badge-teal">تتبع مباشر ومرتبط بصفحات الفريق</span>
+      </div>
+
+      <form onsubmit="checkTicketStatus(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <div style="flex:1;min-width:230px">
+          <input type="text" id="trackTicketInput" required placeholder="أدخل رقم التذكرة هنا (مثال: BDL-1001 أو BDL-2001)..." />
+        </div>
+        <button type="submit" class="btn btn-primary">فحص حالة الطلب الآن</button>
+        <button type="button" class="btn" onclick="demoFillTicket('BDL-1001')">تجربة تذكرة طلب: BDL-1001</button>
+        <button type="button" class="btn" onclick="demoFillTicket('BDL-2001')">تجربة تذكرة فائض: BDL-2001</button>
+      </form>
+
+      <div id="ticketSearchResult" class="hidden" style="margin-top:14px"></div>
+    </div>
+
+    <!-- Available Products Grid -->
+    <div class="card">
+      <div class="sec-header">
+        <div>
+          <span class="sec-title">القطع المتاحة حالياً للشراء الرمزي أو الاستبدال الذكي</span>
+          <div style="font-size:0.86rem;color:var(--muted)">جميع القطع مفحوصة ومغسولة ومعقمة ومكوية ومغلفة وجاهزة للتسليم</div>
+        </div>
+        <span class="badge">تحديث مباشر من قسم المنتجات والجودة</span>
+      </div>
       <div class="grid-3" id="customerProductsGrid"></div>
     </div>
 
+    <!-- Customer Order & Surplus Forms -->
     <div class="grid-2">
-      <!-- Customer Order / Exchange Request -->
+      <!-- Order / Exchange Form -->
       <div class="card">
-        <div class="sec-title">طلب شراء رمزي أو استبدال قطعة</div>
+        <div class="sec-header">
+          <div>
+            <span class="sec-title">1. تقديم طلب شراء رمزي أو استبدال قطعة</span>
+            <div style="font-size:0.84rem;color:var(--muted)">يصل الطلب مباشرة إلى مسؤول الطلبات والحسابات + مسؤول خدمة الزبائن</div>
+          </div>
+          <span class="badge badge-gold">يُصدر رقم تذكرة تلقائياً</span>
+        </div>
+
         <form onsubmit="submitCustomerOrder(event)">
           <div class="form-group">
-            <label>الاسم الكامل</label>
-            <input type="text" id="custName" required placeholder="مثال: أم محمد" />
+            <label>الاسم الكامل لمقدم الطلب</label>
+            <input type="text" id="custName" required placeholder="مثال: أم محمد / خالد محمود" />
           </div>
           <div class="form-group">
             <label>رقم التواصل (واتساب / جوال)</label>
             <input type="text" id="custPhone" required placeholder="059..." />
           </div>
           <div class="form-group">
+            <label>المنطقة / العنوان المختصر</label>
+            <input type="text" id="custArea" required placeholder="مثال: دير البلح / النصيرات / المحافظة الوسطى" />
+          </div>
+          <div class="form-group">
             <label>نوع الطلب</label>
             <select id="custOrderType">
-              <option value="شراء رمزي">شراء رمزي</option>
-              <option value="استبدال ذكي (قطعة مقابل قطعة)">استبدال ذكي (قطعة مقابل قطعة)</option>
+              <option value="شراء رمزي">شراء بسعر رمزي مخفف</option>
+              <option value="استبدال ذكي (قطعة مقابل قطعة)">استبدال ذكي (قطعة فائضة مقابل قطعة جاهزة)</option>
             </select>
           </div>
           <div class="form-group">
-            <label>القطعة المطلوبة والمقاس والملاحظات</label>
-            <textarea id="custDetails" required placeholder="اكتب اسم القطعة أو رقمها والمقاس المطلوب..."></textarea>
+            <label>اسم القطعة المطلوبة والمقاس وأي ملاحظات</label>
+            <textarea id="custDetails" required placeholder="اكتب اسم القطعة أو اخترها من البطاقات أعلاه، مع توضيح المقاس المطلوب..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">إرسال الطلب إلى فريق بدّلها</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">إرسال الطلب واستلام رقم التذكرة</button>
         </form>
+
+        <div id="orderTicketReceipt" class="ticket-receipt hidden"></div>
       </div>
 
-      <!-- Surplus Donation Request -->
+      <!-- Surplus Submission Form -->
       <div class="card">
-        <div class="sec-title">تسليم ملابس أو مستلزمات فائضة</div>
+        <div class="sec-header">
+          <div>
+            <span class="sec-title">2. تسليم ملابس أو مستلزمات فائضة للمنصة</span>
+            <div style="font-size:0.84rem;color:var(--muted)">يصل الطلب مباشرة إلى مسؤول استلام الفائض وتجهيز التغليف</div>
+          </div>
+          <span class="badge">يُصدر رقم تذكرة استلام</span>
+        </div>
+
         <form onsubmit="submitSurplus(event)">
           <div class="form-group">
-            <label>اسم المتبرع / الأسرة</label>
+            <label>اسم الأسرة / المتبرع</label>
             <input type="text" id="donName" required placeholder="مثال: أبو أحمد" />
           </div>
           <div class="form-group">
-            <label>رقم التواصل والمنطقة</label>
-            <input type="text" id="donPhone" required placeholder="الوسطى / دير البلح - 059..." />
+            <label>رقم التواصل (واتساب / جوال)</label>
+            <input type="text" id="donPhone" required placeholder="059..." />
+          </div>
+          <div class="form-group">
+            <label>المنطقة وموعد الاستلام المفضل</label>
+            <input type="text" id="donArea" required placeholder="مثال: دير البلح — الفترة الصباحية" />
           </div>
           <div class="form-group">
             <label>وصف المستلزمات الفائضة والكمية التقديرية</label>
-            <textarea id="donItems" required placeholder="مثال: ملابس أطفال شتوية + حقيبة مدرسية..." ></textarea>
+            <textarea id="donItems" required placeholder="مثال: 4 قطع ملابس أطفال شتوية + حقيبة مدرسية بحالة جيدة..."></textarea>
           </div>
-          <button type="submit" class="btn btn-emerald" style="width:100%;justify-content:center">تسجيل طلب استلام الفائض</button>
+          <button type="submit" class="btn btn-emerald" style="width:100%;justify-content:center">تسجيل طلب تسليم الفائض واستلام رقم التذكرة</button>
         </form>
+
+        <div id="surplusTicketReceipt" class="ticket-receipt hidden"></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 2. TEAM / DEPUTY / MANAGER PORTAL ==================== -->
-  <section id="portalSection" class="hidden">
-    <!-- Login Box -->
-    <div id="loginBox" class="card login-card">
-      <div class="sec-title">دخول أعضاء الفريق والنائب والمدير</div>
-      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">
-        أدخل <strong>الرقم الجامعي</strong> الخاص بك ككلمة سر لفتح صفحتك الخاصة بمهام عملك فقط دون إعدادات (بينما يمتلك المدير كافة الإعدادات وتعديل المهام والملاحظات، ويمكنه تفويض النائب).
-      </p>
-      <form onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label>الرقم الجامعي (كلمة السر)</label>
-          <input type="password" id="loginPassword" required placeholder="أدخل الرقم الجامعي..." />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">دخول إلى صفحتي الخاصة</button>
-      </form>
-      <div style="margin-top:12px">
-        <span style="font-size:0.8rem;color:var(--muted)">أرقام دخول سريعة للتجربة:</span>
-        <div class="quick-demo-chips">
-          <span class="chip" onclick="quickFill('120257424')">المدير: 120257424</span>
-          <span class="chip" onclick="quickFill('120234780')">النائب: 120234780</span>
-          <span class="chip" onclick="quickFill('120265660')">المنتجات: 120265660</span>
-          <span class="chip" onclick="quickFill('120257563')">الطلبات: 120257563</span>
-          <span class="chip" onclick="quickFill('120250751')">الفائض: 120250751</span>
-          <span class="chip" onclick="quickFill('120243510')">الزبائن: 120243510</span>
-          <span class="chip" onclick="quickFill('120253576')">الجودة: 120253576</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Logged-In Workspace -->
-    <div id="workspaceBox" class="hidden">
-      <div class="card">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-          <div>
-            <h2 id="activeUserTitle" style="font-size:1.2rem;color:var(--navy)"></h2>
-            <span id="activeUserRole" style="font-size:0.9rem;color:var(--muted)"></span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <button class="btn btn-primary" onclick="toggleIdeaPanel('workspaceIdeaPanel')">💡 مهمتك المكلف بيها (الفكرة العامة)</button>
-            <button class="btn btn-rose" onclick="logoutUser()">خروج</button>
-          </div>
-        </div>
-
-        <!-- Prominent Note at Top of Page: Assigned Task + Manager Editable Note -->
-        <div class="task-callout">
-          <span class="task-callout-label">📌 ملاحظة مهمة — المهمة المسؤول عنها على المنصة:</span>
-          <div class="task-callout-text" id="activeTaskText"></div>
-          <div id="activeManagerNoteBox" style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(14,116,144,0.3);font-size:0.93rem;color:var(--text)"></div>
-        </div>
-
-        <!-- Steps for Using This Page (Shown for Members and Deputy) -->
-        <div id="memberStepsBox" class="steps-box">
-          <strong style="color:var(--navy)">🧭 خطوات التعامل مع صفحتك الخاصة:</strong>
-          <ol class="steps-list" id="memberStepsList"></ol>
-        </div>
-
-        <!-- Collapsible General Project Idea Panel -->
-        <div id="workspaceIdeaPanel" class="idea-panel hidden">
-          <strong style="color:var(--teal);display:block;margin-bottom:6px">الفكرة العامة لمشروع منصة «بدّلها» (من الملف):</strong>
-          <p id="generalIdeaText" style="font-size:0.94rem"></p>
-        </div>
-      </div>
-
-      <!-- Role-Specific Work Area -->
-      <div id="roleWorkArea"></div>
-
-      <!-- Manager / Delegated Deputy Control Center -->
-      <div id="adminControlSection" class="card hidden">
-        <div class="sec-title">
-          <span>⚙️ لوحة إدارة المهام والملاحظات والصلاحيات والإعدادات</span>
-          <span class="tag" id="adminBadgeText">صلاحية المدير</span>
-        </div>
-
-        <!-- Delegation Toggle (Manager Only) -->
-        <div id="delegationBox" class="steps-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
-          <div>
-            <strong>تفويض صلاحية تعديل المهام والملاحظات لنائب قائد الفريق (محمد طلعت صالح الدغمه):</strong>
-            <div style="font-size:0.86rem;color:var(--muted)">عند تفعيل التفويض يمكن للنائب تعديل مهام الأعضاء وملاحظاتهم من هنا، وعند إيقافه تبقى بيد المدير فقط.</div>
-          </div>
-          <button class="btn" id="toggleDelegateBtn" onclick="toggleDeputyDelegation()">تفعيل / إيقاف التفويض</button>
-        </div>
-
-        <!-- Edit Member Tasks & Manager Notes -->
-        <div class="sec-title" style="margin-top:12px">تعديل مهام الأعضاء والملاحظات العلوية</div>
-        <div id="taskEditorList" class="grid-2"></div>
-
-        <!-- Platform Settings (Manager Only) -->
-        <div id="platformSettingsBox" class="hidden" style="margin-top:16px">
-          <div class="sec-title">إعدادات المنصة والطقس والمطر</div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>اسم المنصة الظاهر</label>
-              <input type="text" id="setBrandName" value="بدّلها — منصة التبادل الذكي للمستلزمات" />
-            </div>
-            <div class="form-group">
-              <label>حالة الطقس / المطر على الصفحة</label>
-              <select id="setRainMode" onchange="applyRainSetting(this.value)">
-                <option value="weather_rain">حسب طقس اليوم (أمطار خفيفة — المطر نشط)</option>
-                <option value="heavy_rain">أمطار غزيرة نشطة</option>
-                <option value="off">إيقاف المطر</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="savePlatformSettings()">حفظ إعدادات المنصة</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. OVERVIEW: TEAM, TASKS & BENEFITS ==================== -->
-  <section id="overviewSection" class="hidden">
+  <!-- ==================== 2. ABOUT PLATFORM, WORKFLOW & EXPANDED TEAM ==================== -->
+  <section id="aboutSection" class="hidden">
     <div class="card">
-      <div class="sec-title">
-        <span>الفكرة العامة للمشروع وأهدافه</span>
-        <button class="btn btn-primary" onclick="toggleIdeaPanel('overviewIdeaPanel')">مهمتك المكلف بيها</button>
+      <div class="sec-header">
+        <span class="sec-title">التعريف الرسمي بمنصة «بدّلها» ودورة العمل من الاستلام حتى التسليم</span>
+        <button class="btn btn-primary" onclick="toggleIdeaDrawer('aboutIdeaDrawer')">💡 مهمتك المكلف بيها (الفكرة العامة)</button>
       </div>
-      <p id="overviewIdeaSummary" style="font-size:0.96rem"></p>
-      <div id="overviewIdeaPanel" class="idea-panel hidden">
-        <strong style="color:var(--teal);display:block;margin-bottom:4px">ملخص الأدوار والمهام المكلف بها الفريق:</strong>
-        <p style="font-size:0.92rem">يدخل كل عضو بكلمة سره (رقمه الجامعي) إلى صفحته الخاصة بمهامه فقط دون إعدادات، بينما يمتلك المدير العام كافة الإعدادات وتعديل المهام والملاحظات مع إمكانية تفويض النائب.</p>
+      <p id="aboutGeneralIdea" style="font-size:0.96rem;margin-bottom:14px"></p>
+
+      <div id="aboutIdeaDrawer" class="idea-drawer hidden">
+        <strong style="color:var(--gold);display:block;margin-bottom:4px">نظام الصلاحيات وتوزيع المسؤوليات في المنصة:</strong>
+        <p style="font-size:0.92rem">
+          تعتمد المنصة على بوابات منفصلة: بوابة عامة للزبائن لتصفح القطع وطلب الشراء أو الاستبدال أو تسليم الفائض وفحص حالة الطلب برقم التذكرة، وبوابة داخلية للفريق يدخل فيها كل عضو برقمه الجامعي إلى صفحته الخاصة بمهامه فقط دون إعدادات، بينما يمتلك قائد الفريق والمدير العام كافة الإعدادات وتعديل المهام والملاحظات مع إمكانية تفويض نائب قائد الفريق.
+        </p>
+      </div>
+
+      <!-- Clear Workflow Map: Who receives and delivers each request -->
+      <div class="sec-header" style="margin-top:16px">
+        <span class="sec-title">خريطة مسار الطلبات — أين تذهب الطلبات ومن يسلمها؟</span>
+      </div>
+      <div class="grid-4">
+        <div class="product-card" style="padding:14px">
+          <span class="badge badge-teal">المرحلة 1 • استلام الفائض</span>
+          <strong style="color:var(--navy);margin-top:6px">يامن ريمين أبو الكاس</strong>
+          <p style="font-size:0.86rem;color:var(--muted)">يستلم طلبات تبرع الأسر بالمستلزمات الفائضة (تذاكر BDL-2xxx)، وينسق موعد الاستلام ويجهز مواد التغليف.</p>
+        </div>
+        <div class="product-card" style="padding:14px">
+          <span class="badge">المرحلة 2 • الفرز والغسل والجودة</span>
+          <strong style="color:var(--navy);margin-top:6px">محمود محمد عبدالله الشافعي</strong>
+          <p style="font-size:0.86rem;color:var(--muted)">يشرف على فرز القطع المستلمة وغسلها وتعقيمها وكيّها وتغليفها، ويعتمد جاهزيتها في سجل الجودة.</p>
+        </div>
+        <div class="product-card" style="padding:14px">
+          <span class="badge badge-gold">المرحلة 3 • التصوير والنشر</span>
+          <strong style="color:var(--navy);margin-top:6px">محمد عادل محمود أبو جامع</strong>
+          <p style="font-size:0.86rem;color:var(--muted)">يستلم القطع المغلفة الجاهزة، ويصورها ويرفع بياناتها ومقاساتها وأسعارها الرمزية لتظهر للزبائن.</p>
+        </div>
+        <div class="product-card" style="padding:14px">
+          <span class="badge badge-teal">المرحلة 4 • الطلبات والتسليم للزبون</span>
+          <strong style="color:var(--navy);margin-top:6px">أحمد علي حامد + مؤيد صرصور</strong>
+          <p style="font-size:0.86rem;color:var(--muted)"><strong>أحمد حامد:</strong> يتابع الطلبات (تذاكر BDL-1xxx) والحسابات الرمزية.<br/><strong>مؤيد صرصور:</strong> يؤكد المقاس وموعد التسليم للزبون.</p>
+        </div>
       </div>
     </div>
 
+    <!-- Expanded Team Roles Table -->
     <div class="card">
-      <div class="sec-title">بيانات الفريق وتوزيع المهام على المنصة</div>
+      <div class="sec-header">
+        <span class="sec-title">الهيكل الإداري والمهام الموسعة لأعضاء مجلس إدارة منصة «بدّلها»</span>
+      </div>
       <div style="overflow-x:auto">
         <table>
           <thead>
@@ -755,37 +1007,170 @@
               <th>#</th>
               <th>الاسم الرباعي</th>
               <th>الرقم الجامعي</th>
-              <th>المنصب</th>
-              <th>المهمة المسؤول عنها</th>
+              <th>المنصب الإداري</th>
+              <th>المهام التفصيلية والمسؤوليات المباشرة</th>
             </tr>
           </thead>
-          <tbody id="teamOverviewTableBody"></tbody>
+          <tbody id="expandedTeamTableBody"></tbody>
         </table>
       </div>
     </div>
 
+    <!-- Benefits -->
     <div class="card">
-      <div class="sec-title">بماذا تفيد المنصة؟</div>
+      <div class="sec-header">
+        <span class="sec-title">القيمة المضافة والفوائد المجتمعية والاقتصادية للمنصة</span>
+      </div>
       <div class="grid-2">
-        <div class="item-card">
-          <strong style="color:var(--navy)">1. حفظ الكرامة وتخفيف الأعباء</strong>
-          <p style="font-size:0.92rem;color:var(--muted)">توفّر للأسر في قطاع غزة ملابس ومستلزمات مغسولة ومعقمة ومكوية ومغلفة بأسعار رمزية أو بالاستبدال الذكي دون إحراج.</p>
+        <div class="product-card" style="padding:16px">
+          <strong style="color:var(--navy)">1. حفظ الكرامة الإنسانية وتخفيف الأعباء</strong>
+          <p style="font-size:0.9rem;color:var(--muted)">تقديم الملابس والمستلزمات مغسولة ومعقمة ومكوية ومغلفة بأسعار رمزية أو بالاستبدال الذكي يزيل أي حرج عن الأسر المتعففة.</p>
         </div>
-        <div class="item-card">
-          <strong style="color:var(--navy)">2. الاستفادة من الفائض وتقليل الهدر</strong>
-          <p style="font-size:0.92rem;color:var(--muted)">تحوّل المستلزمات الزائدة لدى بعض الأسر إلى قطع مجددة تخدم أسراً أخرى بدلاً من بقائها أو تلفها.</p>
+        <div class="product-card" style="padding:16px">
+          <strong style="color:var(--navy)">2. الشفافية والمتابعة برقم التذكرة</strong>
+          <p style="font-size:0.9rem;color:var(--muted)">حصول كل مستفيد أو متبرع على رقم تذكرة خاص يتيح له فحص حالة طلبه ومعرفة مرحلة التجهيز والتسليم في أي وقت.</p>
         </div>
-        <div class="item-card">
-          <strong style="color:var(--navy)">3. وضوح المهام وسرعة التنفيذ</strong>
-          <p style="font-size:0.92rem;color:var(--muted)">تمنح كل عضو صفحة خاصة بمهامه فقط فتمنع التداخل، مع بقاء الإعدادات وتعديل المهام بيد المدير (وإمكانية تفويض النائب).</p>
+        <div class="product-card" style="padding:16px">
+          <strong style="color:var(--navy)">3. الحوكمة الإدارية ووضوح الصلاحيات</strong>
+          <p style="font-size:0.9rem;color:var(--muted)">فصل صفحات الأعضاء حسب مهامهم يمنع التداخل، مع إشراف مباشر من قائد الفريق وإمكانية تفويض النائب عند الحاجة.</p>
         </div>
-        <div class="item-card">
-          <strong style="color:var(--navy)">4. الاستدامة والتكافل المجتمعي</strong>
-          <p style="font-size:0.92rem;color:var(--muted)">تساعد العوائد الرمزية في تغطية تكاليف التجهيز والتشغيل واستمرارية المشروع وتعزيز التعاون بين الأسر.</p>
+        <div class="product-card" style="padding:16px">
+          <strong style="color:var(--navy)">4. الاستدامة الاقتصادية وتقليل الهدر</strong>
+          <p style="font-size:0.9rem;color:var(--muted)">إعادة تأهيل الفائض وتحويله إلى قيمة اقتصادية مستدامة تغطي تكاليف الغسل والكيّ والتغليف وتضمن استمرارية المبادرة.</p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ==================== 3. TEAM / DEPUTY / MANAGER PORTAL ==================== -->
+  <section id="portalSection" class="hidden">
+    <!-- Login Card -->
+    <div id="loginBox" class="card" style="max-width:560px;margin:0 auto 18px">
+      <div class="sec-header">
+        <span class="sec-title">بوابة الدخول الرسمية لفريق الإدارة والأعضاء</span>
+        <span class="badge badge-teal">دخول آمن بالرقم الجامعي</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">
+        أدخل <strong>الرقم الجامعي</strong> الخاص بك ككلمة سر للوصول إلى صفحتك الخاصة بمهامك فقط دون إعدادات (وتبقى جميع الإعدادات وتعديل المهام والملاحظات بيد المدير العام، مع إمكانية تفويض نائب قائد الفريق).
+      </p>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>الرقم الجامعي (كلمة المرور)</label>
+          <input type="password" id="loginPassword" required placeholder="أدخل الرقم الجامعي المكون من 9 أرقام..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">تسجيل الدخول إلى مساحة العمل</button>
+      </form>
+      <div style="margin-top:14px">
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted)">اختصارات الدخول السريع للفحص والتجربة:</span>
+        <div class="chip-row">
+          <span class="chip" onclick="quickFill('120257424')">المدير: 120257424</span>
+          <span class="chip" onclick="quickFill('120234780')">النائب: 120234780</span>
+          <span class="chip" onclick="quickFill('120265660')">المنتجات: 120265660</span>
+          <span class="chip" onclick="quickFill('120257563')">الطلبات والحسابات: 120257563</span>
+          <span class="chip" onclick="quickFill('120250751')">استلام الفائض: 120250751</span>
+          <span class="chip" onclick="quickFill('120243510')">خدمة الزبائن: 120243510</span>
+          <span class="chip" onclick="quickFill('120253576')">الجودة والفرز: 120253576</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Workspace -->
+    <div id="workspaceBox" class="hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+          <div>
+            <span class="badge badge-gold" id="activeRoleBadge"></span>
+            <h2 id="activeUserTitle" style="font-size:1.3rem;color:var(--navy);margin-top:4px"></h2>
+            <span id="activeUserMeta" style="font-size:0.88rem;color:var(--muted)"></span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="btn btn-gold" onclick="toggleIdeaDrawer('workspaceIdeaDrawer')">💡 مهمتك المكلف بيها (الفكرة العامة)</button>
+            <button class="btn btn-rose" onclick="logoutUser()">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <!-- Prominent Top Task & Sub-tasks Note -->
+        <div class="task-banner">
+          <div style="font-size:0.86rem;font-weight:900;color:var(--teal);margin-bottom:4px">
+            📌 ملاحظة رسمية — المهام والمسؤوليات المكلف بها على المنصة:
+          </div>
+          <div id="activeMainTaskText" style="font-size:1.05rem;font-weight:800;color:var(--text)"></div>
+          <ul class="task-sub-list" id="activeDetailedTasksList"></ul>
+          <div id="activeManagerDirective" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.92rem"></div>
+        </div>
+
+        <!-- Step-by-Step Guide for Member / Deputy -->
+        <div id="memberGuideBox" class="steps-guide">
+          <strong style="color:var(--navy)">🧭 دليل خطوات التعامل مع صفحتك الخاصة:</strong>
+          <ol id="memberGuideList"></ol>
+        </div>
+
+        <!-- General Project Idea Drawer -->
+        <div id="workspaceIdeaDrawer" class="idea-drawer hidden">
+          <strong style="color:var(--gold);display:block;margin-bottom:5px">الفكرة العامة لمشروع منصة «بدّلها» (من الملف المعتمد):</strong>
+          <p id="workspaceIdeaText" style="font-size:0.94rem"></p>
+        </div>
+      </div>
+
+      <!-- Role Specific Operational Console -->
+      <div id="roleWorkArea"></div>
+
+      <!-- Manager / Delegated Deputy Control Panel -->
+      <div id="adminControlSection" class="card hidden">
+        <div class="sec-header">
+          <div>
+            <span class="sec-title">⚙️ لوحة التحكم الإداري وتعديل المهام والملاحظات</span>
+            <div style="font-size:0.85rem;color:var(--muted)">تعديل مهام الأعضاء التفصيلية والملاحظات العلوية التي تظهر في صفحة كل عضو</div>
+          </div>
+          <span class="badge badge-gold" id="adminAuthBadge">صلاحية المدير العام</span>
+        </div>
+
+        <!-- Delegation Switch (Manager Only) -->
+        <div id="delegationPanel" class="steps-guide" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <strong>تفويض صلاحية تعديل المهام والملاحظات لنائب قائد الفريق (محمد طلعت صالح الدغمه):</strong>
+            <div style="font-size:0.86rem;color:var(--muted)">عند تفعيل التفويض تظهر هذه اللوحة للنائب لتعديل مهام الأعضاء وملاحظاتهم، وعند إيقافه تبقى الصلاحية بيد المدير فقط.</div>
+          </div>
+          <button class="btn" id="toggleDelegateBtn" onclick="toggleDeputyDelegation()">تفعيل / إيقاف التفويض</button>
+        </div>
+
+        <!-- Tasks & Notes Editor -->
+        <div id="taskEditorGrid" class="grid-2"></div>
+
+        <!-- Platform Settings (Manager Only) -->
+        <div id="managerSettingsPanel" class="hidden" style="margin-top:18px;padding-top:16px;border-top:1.5px solid var(--border)">
+          <div class="sec-header">
+            <span class="sec-title">إعدادات البوابة والطقس والمطر (خاصة بالمدير العام)</span>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>عنوان البوابة الرسمي</label>
+              <input type="text" id="setPortalTitle" value="بدّلها — البوابة الرسمية للتبادل الذكي للمستلزمات" />
+            </div>
+            <div class="form-group">
+              <label>حالة الطقس والمطر على المنصة</label>
+              <select id="setRainMode" onchange="applyRainSetting(this.value)">
+                <option value="weather_rain">حسب طقس اليوم (أمطار خفيفة — المطر نشط)</option>
+                <option value="heavy_rain">أمطار غزيرة نشطة</option>
+                <option value="off">إيقاف المطر</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="savePortalSettings()">حفظ إعدادات البوابة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Footer -->
+  <footer class="official-footer">
+    <div style="font-weight:900;font-size:1rem;color:var(--navy);margin-bottom:4px">
+      جميع الحقوق محفوظة لدى منصة بدّلها © 2026 / 2027 م
+    </div>
+    <div style="font-size:0.86rem;color:var(--muted)">
+      منصة التبادل الذكي للمستلزمات — الكلية الجامعية للعلوم التطبيقية (مساق ريادة الأعمال — إشراف د. سامي أبو شمالة)
+    </div>
+  </footer>
 </div>
 
 <script>
@@ -801,12 +1186,18 @@
       roleTitle: "قائد الفريق والمدير العام",
       isManager: true,
       isDeputy: false,
-      task: "الإشراف العام على المنصة والفريق، التحكم الكامل بجميع الإعدادات والملاحظات، توزيع وتعديل مهام الأعضاء، ومنح أو سحب صلاحية التفويض للنائب.",
-      managerNote: "مرحباً بك يا قائد الفريق — جميع الصلاحيات والإعدادات وملاحظات الأعضاء تحت إدارتك المباشرة.",
+      task: "الإشراف العام والقيادة التنفيذية لمنصة «بدّلها»، إدارة كافة إعدادات البوابة، توزيع وتعديل مهام الأعضاء والملاحظات، ومراقبة حركة التذاكر والطلبات.",
+      subTasks: [
+        "اعتماد السياسات التشغيلية والتسعير الرمزي للمستلزمات المعاد تأهيلها.",
+        "التحكم الكامل بتعديل مهام الأعضاء وتوجيه الملاحظات الإدارية لكل عضو في أعلى صفحته.",
+        "منح أو سحب صلاحية تفويض تعديل المهام والملاحظات لنائب قائد الفريق حسب حاجة العمل.",
+        "متابعة مؤشرات الأداء الكلية: عدد القطع الجاهزة، تذاكر الطلبات، وتذاكر استلام الفائض."
+      ],
+      managerNote: "بصفتك المدير العام وقائد الفريق، تمتلك كامل صلاحيات التعديل على مهام الفريق والملاحظات وإعدادات المنصة.",
       steps: [
-        "راجع حالة العمل العامة وطلبات الزبائن والفائض والمنتجات في المنصة.",
-        "عدّل مهام الأعضاء أو أضف ملاحظات توضيحية لكل عضو من لوحة الإدارة بالأسفل.",
-        "فعّل أو أوقف صلاحية تعديل المهام والملاحظات لنائب قائد الفريق حسب الحاجة."
+        "راجع مؤشرات الأداء وتذاكر الطلبات والفائض في لوحة المتابعة.",
+        "استخدم لوحة التحكم الإداري بالأسفل لتحديث مهام أي عضو أو إرسال ملاحظة توجيهية له.",
+        "فعّل أو أوقف التفويض لنائب قائد الفريق متى ما لزم الأمر."
       ]
     },
     {
@@ -817,12 +1208,17 @@
       roleTitle: "نائب قائد الفريق",
       isManager: false,
       isDeputy: true,
-      task: "مساندة قائد الفريق في الإشراف والتنفيذ الميداني ومتابعة سير العمل، وتعديل المهام والملاحظات إذا فوّضك قائد الفريق بذلك.",
-      managerNote: "تابع التنفيذ اليومي مع الأعضاء، وإذا تم تفعيل التفويض لك ستظهر لك أدوات تعديل المهام والملاحظات بالأسفل.",
+      task: "مساندة قائد الفريق في الإشراف الميداني والتنسيقي، متابعة التزام الأعضاء بمواعيد التجهيز والتسليم، وتعديل المهام والملاحظات عند تفويضه من المدير.",
+      subTasks: [
+        "الإشراف المباشر على التنسيق بين قسم استلام الفائض وقسم الجودة وقسم المنتجات.",
+        "متابعة التذاكر المفتوحة والتأكد من عدم تأخر أي طلب شراء أو استبدال أو استلام فائض.",
+        "ممارسة صلاحية تعديل مهام الأعضاء والملاحظات الإدارية فور تفعيل التفويض من قائد الفريق."
+      ],
+      managerNote: "متابعة سير العمل الميداني أولاً بأول، وعند تفعيل التفويض لك ستظهر لك لوحة تعديل المهام والملاحظات بالأسفل.",
       steps: [
-        "اطلع على مهمتك الأساسية والملاحظة العلوية أعلى الصفحة.",
-        "تابع سير العمل والطلبات والتنسيق الميداني مع أعضاء الفريق.",
-        "إذا منحك المدير صلاحية التفويض، استخدم لوحة تعديل المهام والملاحظات لتحديث مهام الأعضاء."
+        "اطلع على المهام التفصيلية والملاحظة الإدارية المثبتة في أعلى صفحتك.",
+        "تابع سجل جميع التذاكر (طلبات الزبائن واستلام الفائض) للتأكد من سرعة الإنجاز.",
+        "في حال تفعيل التفويض لك، استخدم لوحة تعديل المهام والملاحظات لتحديث تكليفات الأعضاء."
       ]
     },
     {
@@ -830,15 +1226,20 @@
       num: 3,
       name: "محمد عادل محمود أبو جامع",
       studentId: "120265660",
-      roleTitle: "عضو — المنتجات والتصوير",
+      roleTitle: "عضو — إدارة المنتجات والتصوير",
       isManager: false,
       isDeputy: false,
-      task: "استلام القطع بعد الفرز والغسل والكيّ، وتصويرها ورفع صورها ومقاساتها وأسعارها الرمزية في صفحتك الخاصة على المنصة.",
-      managerNote: "احرص على وضوح الصور وذكر المقاس والحالة والسعر الرمزي لكل قطعة قبل نشرها للزبائن.",
+      task: "استلام القطع المعتمدة من قسم الجودة بعد الغسل والكيّ والتغليف، وتصويرها باحترافية ونشرها مع المقاسات والأسعار الرمزية في واجهة الزبائن.",
+      subTasks: [
+        "تصوير كل قطعة بإضاءة واضحة تُظهر نظافتها وجودة تغليفها.",
+        "تحديد الفئة (ملابس أطفال، كبار، مدرسية، منزلية) والمقاس الدقيق والسعر الرمزي المخفف.",
+        "إضافة القطعة عبر نموذج النشر في صفحتك لتظهر فوراً للزبائن في الصفحة الرئيسية."
+      ],
+      managerNote: "تأكد من مطابقة المقاس والسعر الرمزي للبطاقة المرفقة من قسم الجودة قبل النشر.",
       steps: [
-        "اقرأ مهمتك والملاحظة العلوية في أعلى صفحتك.",
-        "أدخل بيانات القطعة الجديدة (الاسم، الفئة، المقاس، السعر الرمزي، ورابط/اختيار صورة) في نموذج إضافة المنتجات.",
-        "اضغط على زر «نشر القطعة على المنصة» لتظهر فوراً في واجهة الزبائن."
+        "اقرأ المهام والملاحظة الإدارية المثبتة في أعلى صفحتك.",
+        "عبّئ بيانات القطعة الجاهزة (الاسم، الفئة، المقاس، السعر الرمزي، ورابط الصورة) في النموذج المخصص.",
+        "اضغط على زر «نشر القطعة في بوابة الزبائن» وتأكد من ظهورها في الواجهة الرئيسية."
       ]
     },
     {
@@ -846,15 +1247,20 @@
       num: 4,
       name: "أحمد علي زياد حامد",
       studentId: "120257563",
-      roleTitle: "عضو — الطلبات والحسابات",
+      roleTitle: "عضو — إدارة الطلبات والحسابات الرمزية",
       isManager: false,
       isDeputy: false,
-      task: "متابعة طلبات الشراء الرمزي والاستبدال الواردة على المنصة، وتنظيم حساب التكاليف التشغيلية والعوائد الرمزية في صفحتك.",
-      managerNote: "سجّل المصاريف التشغيلية (غسل، كي، تغليف، نقل) والعوائد الرمزية أولاً بأول لمتابعة صافي الفائض.",
+      task: "استلام ومتابعة تذاكر طلبات الشراء الرمزي والاستبدال الذكي (BDL-1xxx)، وتحديث حالة كل تذكرة، وتنظيم السجل المالي للإيرادات والتكاليف التشغيلية.",
+      subTasks: [
+        "مراجعة تذاكر طلبات الشراء والاستبدال الواردة وتحديث حالتها (قيد المراجعة / قيد التجهيز / جاهز للتسليم / تم التسليم).",
+        "تسجيل كافة العوائد الرمزية المحصّلة من الطلبات في سجل الحسابات.",
+        "تسجيل التكاليف التشغيلية (مواد الغسل والتعقيم والكيّ والتغليف والمواصلات) وحساب صافي الفائض."
+      ],
+      managerNote: "تحديث حالة التذكرة في صفحتك يظهر فوراً للزبون عند فحص رقم تذكرته في الصفحة الرئيسية.",
       steps: [
-        "راجع جدول طلبات الشراء والاستبدال وحدّث حالة كل طلب (قيد التجهيز / مكتمل).",
-        "أضف بنود المصروفات أو الإيرادات الرمزية في جدول الحسابات الخاص بك.",
-        "راقب ملخص الإيرادات والمصروفات وصافي الفائض التشغيلي."
+        "راجع جدول تذاكر طلبات الزبائن (BDL-1xxx) وحدّث حالة كل تذكرة حسب مرحلة التجهيز والتسليم.",
+        "سجّل كل عملية مالية (إيراد رمزي أو تكلفة تشغيلية) في نموذج الحسابات المرفق.",
+        "راقب مؤشرات الإيرادات والتكاليف وصافي الفائض في أعلى لوحتك."
       ]
     },
     {
@@ -862,15 +1268,20 @@
       num: 5,
       name: "يامن ريمين أبو الكاس",
       studentId: "120250751",
-      roleTitle: "عضو — استلام الفائض",
+      roleTitle: "عضو — استلام الفائض والتغليف اللوجستي",
       isManager: false,
       isDeputy: false,
-      task: "متابعة طلبات الأسر المتبرعة بالمستلزمات الفائضة في صفحتك، وتنسيق مواعيد الاستلام وتجهيز مواد التغليف.",
-      managerNote: "تواصل مع الأسر المتبرعة لتحديد وقت ومكان الاستلام المناسب، وبلّغ قسم الجودة عند وصول الدفعات.",
+      task: "استلام تذاكر تبرع الأسر بالمستلزمات الفائضة (BDL-2xxx)، وتنسيق مواعيد الاستلام الميداني، وتوفير مواد التغليف وتوريد الدفعات لقسم الجودة.",
+      subTasks: [
+        "متابعة تذاكر الفائض الواردة من الأسر والتواصل مع المتبرعين لتحديد موعد ومكان الاستلام.",
+        "تحديث حالة تذكرة الفائض (بانتظار الاستلام / تم الاستلام من الأسرة / سُلّم لقسم الفرز والغسل).",
+        "توفير أكياس التغليف والملصقات التعريفية لضمان جاهزية المستلزمات بعد التأهيل."
+      ],
+      managerNote: "احرص على تحديث حالة تذكرة الفائض فور استلامها من الأسرة ليطمئن المتبرع عبر فحص تذكرته.",
       steps: [
-        "استعرض طلبات المستلزمات الفائضة الواردة من الأسر في الجدول المخصص لك.",
-        "حدّث حالة الاستلام (بانتظار الاستلام / تم الاستلام / سُلّم للفرز والغسل).",
-        "تأكد من جاهزية أكياس التغليف ومواد التشغيل."
+        "افتح جدول تذاكر استلام الفائض (BDL-2xxx) في صفحتك.",
+        "تواصل مع الأسرة المتبرعة حسب رقم الجوال والمنطقة المسجلة في التذكرة.",
+        "غيّر حالة التذكرة عند الاستلام وعند تسليمها لقسم الجودة والفرز."
       ]
     },
     {
@@ -878,15 +1289,20 @@
       num: 6,
       name: "مؤيد محمد عاطف صرصور",
       studentId: "120243510",
-      roleTitle: "عضو — خدمة الزبائن",
+      roleTitle: "عضو — خدمة الزبائن وتسليم الطلبات",
       isManager: false,
       isDeputy: false,
-      task: "التواصل مع الزبائن لتأكيد المقاسات ومواعيد الاستلام، والرد على رسائل واستفسارات الأسر في قسم التواصل.",
-      managerNote: "تعامل بلطف واحترام يحفظ كرامة وخصوصية الأسر، وأكّد المقاس والسعر الرمزي قبل التسليم.",
+      task: "التواصل المباشر مع أصحاب تذاكر الطلبات لتأكيد المقاسات وتنسيق موعد ومكان التسليم، وكتابة ملاحظات المتابعة التي تظهر للزبون في فحص التذكرة.",
+      subTasks: [
+        "التواصل مع الزبائن فور صدور تذكرة الطلب لتأكيد المقاس المناسب وتفاصيل الاستبدال أو الشراء الرمزي.",
+        "تحديد موعد ونقطة التسليم المناسبة للأسرة بما يحفظ كرامتها وخصوصيتها.",
+        "تحديث حقل «رسالة المتابعة للزبون» في كل تذكرة ليراها الزبون عند فحص رقم تذكرته."
+      ],
+      managerNote: "أنت حلقة الوصل المباشرة في تسليم الطلبات للزبائن؛ اجعل رسائل المتابعة واضحة ومهذبة.",
       steps: [
-        "راجع طلبات الزبائن وتفاصيل المقاسات والاستبدال في قائمتك.",
-        "سجّل ملاحظة المتابعة أو التواصل لكل زبون لتأكيد الاستلام.",
-        "أجب عن أي استفسار يخص المقاسات أو آلية الاستبدال."
+        "راجع تذاكر الطلبات الواردة في جدول خدمة الزبائن.",
+        "تواصل مع الزبون عبر الجوال أو الواتساب لتأكيد المقاس وموعد الاستلام.",
+        "اكتب تحديث المتابعة وموعد التسليم في خانة الملاحظات بجانب رقم التذكرة."
       ]
     },
     {
@@ -894,65 +1310,76 @@
       num: 7,
       name: "محمود محمد عبدالله الشافعي",
       studentId: "120253576",
-      roleTitle: "عضو — الجودة والفرز",
+      roleTitle: "عضو — ضبط الجودة والفرز والجرد",
       isManager: false,
       isDeputy: false,
-      task: "متابعة جودة الفرز والغسل والتعقيم والكيّ والتغليف قبل العرض، ومراجعة الجرد اليومي للقطع المتاحة.",
-      managerNote: "لا تُعتمد أي قطعة للنشر إلا بعد التأكد من نظافتها التامة وتعقيمها وكيّها وتغليفها بشكل لائق.",
+      task: "الإشراف على فرز المستلزمات المستلمة وغسلها وتعقيمها وكيّها وتغليفها، وفحص جودتها قبل العرض، ومراجعة الجرد اليومي للقطع.",
+      subTasks: [
+        "فحص القطع المستلمة من قسم الفائض واستبعاد أي قطعة تالفة غير صالحة للاستخدام.",
+        "متابعة مراحل الغسل والتعقيم والكيّ والتغليف المحكم لكل قطعة.",
+        "اعتماد حالة الجودة للقطع في السجل اليومي وإبلاغ مسؤول المنتجات لرفعها على المنصة."
+      ],
+      managerNote: "لا تُعتمد أي قطعة للعرض إلا بعد اجتيازها فحص النظافة والتعقيم والكيّ والتغليف الكامل.",
       steps: [
-        "افحص القطع بعد الفرز والغسل والكيّ والتغليف وفق معايير الجودة.",
-        "حدّث حالة الفحص والجرد للقطع المعروضة في جدول الجودة الخاص بك.",
-        "أفد مسؤول المنتجات فور اعتماد جاهزية القطع للتصوير والنشر."
+        "راجع قائمة القطع وحالتها في جدول ضبط الجودة والجرد اليومي.",
+        "حدّث حالة التجهيز لكل قطعة (قيد الفرز والغسل / معقم ومكوي / جاهز ومغلف ومعتمد).",
+        "أبلغ مسؤول المنتجات فور اعتماد القطع المغلفة لتصويرها ونشرها."
       ]
     }
   ];
 
   const DEFAULT_PRODUCTS = [
-    { id: "p1", title: "جاكيت شتوي أطفال مجدد", category: "ملابس أطفال", size: "مقاس 8 سنوات", price: "7 شيكل", status: "جاهز ومغلف", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=70" },
-    { id: "p2", title: "حقيبة مدرسية + دفاتر", category: "مستلزمات مدرسية", size: "متوسط", price: "8 شيكل", status: "معقم ومكوي", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=70" },
-    { id: "p3", title: "طقم ملابس منزلي مريح", category: "ملابس كبار", size: "L", price: "10 شيكل", status: "مغسول ومكوي", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=70" }
+    { id: "p1", title: "جاكيت شتوي أطفال مبطن", category: "ملابس أطفال", size: "مقاس 8 سنوات", price: "7 شيكل", status: "جاهز ومغلف ومعتمد", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=75" },
+    { id: "p2", title: "حقيبة مدرسية متينة + دفاتر", category: "مستلزمات مدرسية", size: "مقاس متوسط", price: "8 شيكل", status: "جاهز ومغلف ومعتمد", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=75" },
+    { id: "p3", title: "طقم ملابس منزلي قطني", category: "ملابس كبار", size: "مقاس L", price: "10 شيكل", status: "جاهز ومغلف ومعتمد", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=75" }
   ];
 
-  const STORAGE_KEY = "baddelha_portal_state_v1";
+  const STORAGE_KEY = "baddelha_official_portal_v2";
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return {
-          members: parsed.members || DEFAULT_MEMBERS,
-          products: parsed.products || DEFAULT_PRODUCTS,
-          orders: parsed.orders || [
-            { id: "ord1", customer: "أم محمد", phone: "0599112233", type: "شراء رمزي", details: "جاكيت شتوي أطفال مقاس 8 سنوات", status: "قيد التجهيز", followNote: "تم تأكيد المقاس" }
-          ],
-          surplus: parsed.surplus || [
-            { id: "sur1", donor: "أبو أحمد", phone: "الوسطى - 0598001122", items: "ملابس أطفال نظيفة + معطف", status: "بانتظار الاستلام" }
-          ],
-          finances: parsed.finances || [
-            { id: "f1", label: "إيرادات مبيعات رمزية أولية", amount: 70, kind: "income" },
-            { id: "f2", label: "مواد غسل وتعقيم وكيّ وتغليف", amount: 25, kind: "expense" }
-          ],
-          deputyDelegated: Boolean(parsed.deputyDelegated),
-          themeMode: parsed.themeMode || "system",
-          rainEnabled: parsed.rainEnabled !== undefined ? parsed.rainEnabled : true,
-          rainMode: parsed.rainMode || "weather_rain"
-        };
+        if (parsed && parsed.members) return parsed;
       }
     } catch (e) {}
     return {
       members: DEFAULT_MEMBERS,
       products: DEFAULT_PRODUCTS,
       orders: [
-        { id: "ord1", customer: "أم محمد", phone: "0599112233", type: "شراء رمزي", details: "جاكيت شتوي أطفال مقاس 8 سنوات", status: "قيد التجهيز", followNote: "تم تأكيد المقاس" }
+        {
+          ticketId: "BDL-1001",
+          customer: "أم محمد",
+          phone: "0599112233",
+          area: "دير البلح — المحافظة الوسطى",
+          type: "شراء رمزي",
+          details: "جاكيت شتوي أطفال مبطن — مقاس 8 سنوات",
+          status: "جاهز للتسليم",
+          followNote: "تم تأكيد المقاس والتغليف، والتسليم اليوم الساعة 4:00 عصراً عبر مسؤول خدمة الزبائن.",
+          assignedTo: "أحمد علي حامد (الطلبات) + مؤيد صرصور (التسليم)",
+          createdAt: "2026-12-07 14:15"
+        }
       ],
       surplus: [
-        { id: "sur1", donor: "أبو أحمد", phone: "الوسطى - 0598001122", items: "ملابس أطفال نظيفة + معطف", status: "بانتظار الاستلام" }
+        {
+          ticketId: "BDL-2001",
+          donor: "أبو أحمد",
+          phone: "0598001122",
+          area: "النصيرات — المحافظة الوسطى",
+          items: "ملابس أطفال شتوية نظيفة + معطف مدرسي",
+          status: "تم الاستلام وسُلّم للفرز والغسل",
+          followNote: "تم الاستلام بنجاح ونقل القطع لقسم الفرز والغسل والتعقيم.",
+          assignedTo: "يامن ريمين أبو الكاس (استلام الفائض)",
+          createdAt: "2026-12-07 12:30"
+        }
       ],
       finances: [
-        { id: "f1", label: "إيرادات مبيعات رمزية أولية", amount: 70, kind: "income" },
-        { id: "f2", label: "مواد غسل وتعقيم وكيّ وتغليف", amount: 25, kind: "expense" }
+        { id: "f1", label: "إيرادات مبيعات رمزية — دفعة أولى", amount: 85, kind: "income" },
+        { id: "f2", label: "مواد غسل وتعقيم وأكياس تغليف", amount: 30, kind: "expense" }
       ],
+      nextOrderNum: 1002,
+      nextSurplusNum: 2002,
       deputyDelegated: false,
       themeMode: "system",
       rainEnabled: true,
@@ -967,21 +1394,29 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  function showNotice(msg) {
-    const el = document.getElementById("globalNotice");
+  function showToast(msg) {
+    const el = document.getElementById("toastAlert");
     el.textContent = msg;
     el.classList.remove("hidden");
-    setTimeout(() => el.classList.add("hidden"), 4000);
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.add("hidden"), 4500);
   }
 
-  /* ==================== THEME MODE (LIGHT / DARK / SYSTEM) ==================== */
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ==================== THEME MODE ==================== */
   function applyEffectiveTheme() {
     let effective = state.themeMode;
     if (effective === "system") {
       effective = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     document.documentElement.setAttribute("data-theme", effective);
-
     document.getElementById("themeLightBtn").classList.toggle("active", state.themeMode === "light");
     document.getElementById("themeDarkBtn").classList.toggle("active", state.themeMode === "dark");
     document.getElementById("themeSystemBtn").classList.toggle("active", state.themeMode === "system");
@@ -999,7 +1434,7 @@
     });
   }
 
-  /* ==================== WEATHER RAIN ANIMATION (TODAY'S RAINY WEATHER) ==================== */
+  /* ==================== RAIN EFFECT ==================== */
   const canvas = document.getElementById("rainCanvas");
   const ctx = canvas.getContext("2d");
   let drops = [];
@@ -1010,26 +1445,26 @@
   }
 
   function initDrops() {
-    const count = state.rainMode === "heavy_rain" ? 140 : 75;
+    const count = state.rainMode === "heavy_rain" ? 135 : 70;
     drops = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      len: state.rainMode === "heavy_rain" ? 18 + Math.random() * 14 : 11 + Math.random() * 9,
-      speed: state.rainMode === "heavy_rain" ? 8 + Math.random() * 6 : 4.5 + Math.random() * 3.5,
-      alpha: 0.25 + Math.random() * 0.35
+      len: state.rainMode === "heavy_rain" ? 17 + Math.random() * 12 : 10 + Math.random() * 8,
+      speed: state.rainMode === "heavy_rain" ? 8 + Math.random() * 5 : 4.2 + Math.random() * 3,
+      alpha: 0.22 + Math.random() * 0.3
     }));
   }
 
   function updateRainUI() {
     const btn = document.getElementById("rainToggleBtn");
-    const badge = document.getElementById("weatherStatusBadge");
+    const badge = document.getElementById("weatherBadge");
     if (state.rainEnabled && state.rainMode !== "off") {
       canvas.style.opacity = "1";
       btn.textContent = state.rainMode === "heavy_rain" ? "⛈️ مطر غزير: مفعل" : "💧 المطر: مفعل";
       btn.classList.add("active");
       badge.textContent = state.rainMode === "heavy_rain"
-        ? "🌧️ طقس اليوم (7 ديسمبر 2026): أمطار — المطر غزير"
-        : "🌧️ طقس اليوم (7 ديسمبر 2026): أمطار خفيفة / ممطر — المطر نشط";
+        ? "🌧️ طقس اليوم (7 ديسمبر 2026): أمطار غزيرة نشطة"
+        : "🌧️ طقس اليوم (7 ديسمبر 2026): أمطار خفيفة — المطر نشط";
     } else {
       canvas.style.opacity = "0";
       btn.textContent = "💧 المطر: متوقف";
@@ -1065,14 +1500,14 @@
         ctx.beginPath();
         ctx.strokeStyle = isDark
           ? `rgba(125, 211, 252, ${d.alpha})`
-          : `rgba(14, 116, 144, ${d.alpha})`;
-        ctx.lineWidth = 1.4;
+          : `rgba(11, 110, 138, ${d.alpha})`;
+        ctx.lineWidth = 1.3;
         ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - 1.5, d.y + d.len);
+        ctx.lineTo(d.x - 1.4, d.y + d.len);
         ctx.stroke();
 
         d.y += d.speed;
-        d.x -= 0.4;
+        d.x -= 0.35;
         if (d.y > canvas.height) {
           d.y = -20;
           d.x = Math.random() * canvas.width;
@@ -1085,69 +1520,196 @@
   window.addEventListener("resize", resizeRain);
 
   /* ==================== NAVIGATION ==================== */
-  function switchMainTab(tab) {
+  function switchTab(tab) {
     document.getElementById("customerSection").classList.toggle("hidden", tab !== "customer");
+    document.getElementById("aboutSection").classList.toggle("hidden", tab !== "about");
     document.getElementById("portalSection").classList.toggle("hidden", tab !== "portal");
-    document.getElementById("overviewSection").classList.toggle("hidden", tab !== "overview");
 
     document.getElementById("navCustomer").classList.toggle("active", tab === "customer");
+    document.getElementById("navAbout").classList.toggle("active", tab === "about");
     document.getElementById("navPortal").classList.toggle("active", tab === "portal");
-    document.getElementById("navOverview").classList.toggle("active", tab === "overview");
   }
 
-  function toggleIdeaPanel(panelId) {
-    document.getElementById(panelId).classList.toggle("hidden");
+  function toggleIdeaDrawer(id) {
+    document.getElementById(id).classList.toggle("hidden");
   }
 
-  /* ==================== CUSTOMER RENDER & ACTIONS ==================== */
-  function renderCustomerStorefront() {
+  /* ==================== CUSTOMER STOREFRONT & TICKETS ==================== */
+  function renderCustomerProducts() {
     const grid = document.getElementById("customerProductsGrid");
     grid.innerHTML = state.products.map(p => `
-      <div class="item-card">
-        <img class="item-thumb" src="${p.img}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'" />
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-          <strong style="color:var(--navy)">${escapeHtml(p.title)}</strong>
-          <span class="tag">${escapeHtml(p.price)}</span>
+      <div class="product-card">
+        <img class="product-img" src="${p.img}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'" />
+        <div class="product-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong style="color:var(--navy);font-size:1rem">${escapeHtml(p.title)}</strong>
+            <span class="badge badge-gold">${escapeHtml(p.price)}</span>
+          </div>
+          <div style="font-size:0.86rem;color:var(--muted)">${escapeHtml(p.category)} • ${escapeHtml(p.size)}</div>
+          <div style="font-size:0.82rem;color:var(--emerald);font-weight:800">✓ ${escapeHtml(p.status)}</div>
+          <button type="button" class="btn" style="margin-top:auto;justify-content:center" onclick="selectProductForOrder('${escapeHtml(p.title)} - ${escapeHtml(p.size)}')">
+            اطلب أو استبدل هذه القطعة
+          </button>
         </div>
-        <div style="font-size:0.86rem;color:var(--muted)">${escapeHtml(p.category)} • ${escapeHtml(p.size)}</div>
-        <div style="font-size:0.82rem;color:var(--emerald);font-weight:700">✓ ${escapeHtml(p.status)}</div>
       </div>
     `).join("");
   }
 
+  function selectProductForOrder(desc) {
+    const field = document.getElementById("custDetails");
+    field.value = desc;
+    field.focus();
+    field.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast("تم اختيار القطعة في نموذج الطلب، أكمل بياناتك لاستلام رقم التذكرة.");
+  }
+
   function submitCustomerOrder(e) {
     e.preventDefault();
-    state.orders.unshift({
-      id: "ord_" + Date.now(),
+    const ticketId = "BDL-" + state.nextOrderNum++;
+    const nowStr = new Date().toLocaleString("ar-EG");
+    const newOrder = {
+      ticketId,
       customer: document.getElementById("custName").value.trim(),
       phone: document.getElementById("custPhone").value.trim(),
+      area: document.getElementById("custArea").value.trim(),
       type: document.getElementById("custOrderType").value,
       details: document.getElementById("custDetails").value.trim(),
-      status: "قيد التجهيز",
-      followNote: "طلب جديد بانتظار التواصل"
-    });
+      status: "قيد المراجعة والتجهيز",
+      followNote: "تم استلام طلبك بنجاح، وسيتواصل معك مسؤول خدمة الزبائن لتأكيد المقاس وموعد التسليم.",
+      assignedTo: "أحمد علي حامد (الطلبات) + مؤيد صرصور (التسليم)",
+      createdAt: nowStr
+    };
+    state.orders.unshift(newOrder);
     saveState();
     e.target.reset();
-    showNotice("تم إرسال طلبك بنجاح إلى فريق منصة بدّلها.");
+
+    const receipt = document.getElementById("orderTicketReceipt");
+    receipt.classList.remove("hidden");
+    receipt.innerHTML = `
+      <div style="font-weight:900;color:var(--emerald);margin-bottom:4px">✅ تم تسجيل طلبك بنجاح وحفظه برقم تذكرة رسمي:</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">
+        <span class="ticket-code-display">${ticketId}</span>
+        <button type="button" class="btn btn-primary" onclick="demoFillTicket('${ticketId}')">فحص هذه التذكرة الآن</button>
+      </div>
+      <div style="font-size:0.86rem;color:var(--muted)">
+        احتفظ برقم التذكرة <strong>${ticketId}</strong> لفحص حالة طلبك في أي وقت. الجهة المستلمة للطلب: <strong>قسم الطلبات وخدمة الزبائن</strong>.
+      </div>
+    `;
+    showToast("تم إصدار رقم التذكرة: " + ticketId);
     if (currentUser) renderWorkspace();
   }
 
   function submitSurplus(e) {
     e.preventDefault();
-    state.surplus.unshift({
-      id: "sur_" + Date.now(),
+    const ticketId = "BDL-" + state.nextSurplusNum++;
+    const nowStr = new Date().toLocaleString("ar-EG");
+    const newSurplus = {
+      ticketId,
       donor: document.getElementById("donName").value.trim(),
       phone: document.getElementById("donPhone").value.trim(),
+      area: document.getElementById("donArea").value.trim(),
       items: document.getElementById("donItems").value.trim(),
-      status: "بانتظار الاستلام"
-    });
+      status: "بانتظار تنسيق الاستلام",
+      followNote: "تم تسجيل تذكرة الفائض، وسيتواصل معك مسؤول استلام الفائض لتحديد موعد الاستلام.",
+      assignedTo: "يامن ريمين أبو الكاس (مسؤول استلام الفائض)",
+      createdAt: nowStr
+    };
+    state.surplus.unshift(newSurplus);
     saveState();
     e.target.reset();
-    showNotice("تم تسجيل طلب استلام المستلزمات الفائضة وسيتم التنسيق معك.");
+
+    const receipt = document.getElementById("surplusTicketReceipt");
+    receipt.classList.remove("hidden");
+    receipt.innerHTML = `
+      <div style="font-weight:900;color:var(--emerald);margin-bottom:4px">✅ تم حفظ طلب تسليم الفائض برقم تذكرة رسمي:</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">
+        <span class="ticket-code-display">${ticketId}</span>
+        <button type="button" class="btn btn-primary" onclick="demoFillTicket('${ticketId}')">فحص هذه التذكرة الآن</button>
+      </div>
+      <div style="font-size:0.86rem;color:var(--muted)">
+        احتفظ برقم التذكرة <strong>${ticketId}</strong>. الجهة المستلمة للطلب: <strong>يامن ريمين أبو الكاس (قسم استلام الفائض)</strong>.
+      </div>
+    `;
+    showToast("تم إصدار تذكرة تسليم الفائض: " + ticketId);
     if (currentUser) renderWorkspace();
   }
 
-  /* ==================== AUTH & WORKSPACE ==================== */
+  function demoFillTicket(code) {
+    const inp = document.getElementById("trackTicketInput");
+    inp.value = code;
+    checkTicketStatus({ preventDefault: () => {} });
+    inp.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function checkTicketStatus(e) {
+    e.preventDefault();
+    const code = document.getElementById("trackTicketInput").value.trim().toUpperCase();
+    const resBox = document.getElementById("ticketSearchResult");
+    resBox.classList.remove("hidden");
+
+    const orderMatch = state.orders.find(o => o.ticketId.toUpperCase() === code);
+    if (orderMatch) {
+      resBox.innerHTML = `
+        <div class="ticket-receipt" style="border-style:solid;border-color:var(--teal)">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+            <strong style="font-size:1.05rem;color:var(--navy)">تذكرة طلب شراء / استبدال: ${escapeHtml(orderMatch.ticketId)}</strong>
+            <span class="badge">${escapeHtml(orderMatch.status)}</span>
+          </div>
+          <div style="font-size:0.92rem;margin-bottom:4px"><strong>مقدم الطلب:</strong> ${escapeHtml(orderMatch.customer)} (${escapeHtml(orderMatch.area)})</div>
+          <div style="font-size:0.92rem;margin-bottom:4px"><strong>نوع وتفاصيل الطلب:</strong> ${escapeHtml(orderMatch.type)} — ${escapeHtml(orderMatch.details)}</div>
+          <div style="font-size:0.92rem;margin-bottom:4px"><strong>القسم والمسؤول عن التجهيز والتسليم:</strong> ${escapeHtml(orderMatch.assignedTo)}</div>
+          <div style="font-size:0.92rem;color:var(--teal);font-weight:700"><strong>تحديث المتابعة:</strong> ${escapeHtml(orderMatch.followNote)}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const surplusMatch = state.surplus.find(s => s.ticketId.toUpperCase() === code);
+    if (surplusMatch) {
+      resBox.innerHTML = `
+        <div class="ticket-receipt" style="border-style:solid;border-color:var(--emerald)">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+            <strong style="font-size:1.05rem;color:var(--navy)">تذكرة تسليم مستلزمات فائضة: ${escapeHtml(surplusMatch.ticketId)}</strong>
+            <span class="badge badge-teal">${escapeHtml(surplusMatch.status)}</span>
+          </div>
+          <div style="font-size:0.92rem;margin-bottom:4px"><strong>المتبرع / الأسرة:</strong> ${escapeHtml(surplusMatch.donor)} (${escapeHtml(surplusMatch.area)})</div>
+          <div style="font-size:0.92rem;margin-bottom:4px"><strong>المستلزمات المسجلة:</strong> ${escapeHtml(surplusMatch.items)}</div>
+          <div style="font-size:0.92rem;margin-bottom:4px"><strong>القسم والمسؤول عن الاستلام:</strong> ${escapeHtml(surplusMatch.assignedTo)}</div>
+          <div style="font-size:0.92rem;color:var(--emerald);font-weight:700"><strong>تحديث المتابعة:</strong> ${escapeHtml(surplusMatch.followNote)}</div>
+        </div>
+      `;
+      return;
+    }
+
+    resBox.innerHTML = `
+      <div class="ticket-receipt" style="border-color:var(--rose)">
+        <strong style="color:var(--rose)">لم يتم العثور على تذكرة بالرقم (${escapeHtml(code)}).</strong>
+        <div style="font-size:0.88rem;color:var(--muted)">تأكد من كتابة رقم التذكرة الصحيح مثل BDL-1001 أو BDL-2001.</div>
+      </div>
+    `;
+  }
+
+  /* ==================== ABOUT TABLE ==================== */
+  function renderExpandedTeamTable() {
+    document.getElementById("aboutGeneralIdea").textContent = GENERAL_IDEA_TEXT;
+    const tbody = document.getElementById("expandedTeamTableBody");
+    tbody.innerHTML = state.members.map(m => `
+      <tr>
+        <td><strong>${m.num}</strong></td>
+        <td><strong>${escapeHtml(m.name)}</strong></td>
+        <td><span class="badge badge-teal">${escapeHtml(m.studentId)}</span></td>
+        <td><strong>${escapeHtml(m.roleTitle)}</strong></td>
+        <td>
+          <div style="font-weight:700;margin-bottom:4px">${escapeHtml(m.task)}</div>
+          <ul style="padding-right:18px;font-size:0.85rem;color:var(--muted)">
+            ${(m.subTasks || []).map(st => `<li>${escapeHtml(st)}</li>`).join("")}
+          </ul>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  /* ==================== TEAM / DEPUTY / MANAGER WORKSPACE ==================== */
   function quickFill(pass) {
     document.getElementById("loginPassword").value = pass;
   }
@@ -1157,13 +1719,14 @@
     const pass = document.getElementById("loginPassword").value.trim();
     const found = state.members.find(m => m.studentId === pass);
     if (!found) {
-      showNotice("الرقم الجامعي غير صحيح. تأكد من إدخال الرقم الجامعي الصحيح للعضو.");
+      showToast("الرقم الجامعي غير صحيح. يرجى إدخال الرقم الجامعي المعتمد للعضو.");
       return;
     }
     currentUser = found.id;
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("workspaceBox").classList.remove("hidden");
     renderWorkspace();
+    showToast("مرحباً بك في مساحة عملك الرسمية: " + found.name);
   }
 
   function logoutUser() {
@@ -1177,37 +1740,46 @@
     const user = state.members.find(m => m.id === currentUser);
     if (!user) return;
 
+    document.getElementById("activeRoleBadge").textContent = user.roleTitle;
     document.getElementById("activeUserTitle").textContent = "أهلاً بك: " + user.name;
-    document.getElementById("activeUserRole").textContent = `${user.roleTitle} | الرقم الجامعي: ${user.studentId}`;
-    document.getElementById("activeTaskText").textContent = user.task;
-    document.getElementById("activeManagerNoteBox").innerHTML =
-      `<strong>ملاحظة الإدارة / التوجيه:</strong> ${escapeHtml(user.managerNote || "لا توجد ملاحظة إضافية حالياً.")}`;
-    document.getElementById("generalIdeaText").textContent = GENERAL_IDEA_TEXT;
+    document.getElementById("activeUserMeta").textContent = `الرقم الجامعي: ${user.studentId} • منصة بدّلها — الكلية الجامعية للعلوم التطبيقية`;
+    document.getElementById("activeMainTaskText").textContent = user.task;
 
-    // Steps for Members & Deputy
-    const stepsBox = document.getElementById("memberStepsBox");
-    const stepsList = document.getElementById("memberStepsList");
+    const subList = document.getElementById("activeDetailedTasksList");
+    subList.innerHTML = (user.subTasks || []).map(st => `<li>${escapeHtml(st)}</li>`).join("");
+
+    document.getElementById("activeManagerDirective").innerHTML =
+      `<strong style="color:var(--gold)">📣 توجيه وملاحظة الإدارة:</strong> ${escapeHtml(user.managerNote || "لا توجد ملاحظات إضافية حالياً.")}`;
+
+    document.getElementById("workspaceIdeaText").textContent = GENERAL_IDEA_TEXT;
+
+    const guideBox = document.getElementById("memberGuideBox");
+    const guideList = document.getElementById("memberGuideList");
     if (!user.isManager) {
-      stepsBox.classList.remove("hidden");
-      stepsList.innerHTML = user.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+      guideBox.classList.remove("hidden");
+      guideList.innerHTML = (user.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join("");
     } else {
-      stepsBox.classList.add("hidden");
+      guideBox.classList.add("hidden");
     }
 
-    renderRoleWorkArea(user);
-    renderAdminSection(user);
+    renderRoleConsole(user);
+    renderAdminConsole(user);
   }
 
-  function renderRoleWorkArea(user) {
+  function renderRoleConsole(user) {
     const area = document.getElementById("roleWorkArea");
+
     if (user.id === "m3") {
       area.innerHTML = `
         <div class="card">
-          <div class="sec-title">صفحة نشر المنتجات وتصوير القطع (محمد عادل محمود أبو جامع)</div>
+          <div class="sec-header">
+            <span class="sec-title">نموذج تصوير ونشر القطع الجاهزة (محمد عادل محمود أبو جامع)</span>
+            <span class="badge">تظهر فوراً في بوابة الزبائن</span>
+          </div>
           <form onsubmit="addNewProduct(event)" class="grid-2">
             <div class="form-group">
               <label>اسم القطعة</label>
-              <input type="text" id="prodTitle" required placeholder="مثال: معطف أطفال شتوي" />
+              <input type="text" id="prodTitle" required placeholder="مثال: معطف شتوي أطفال مبطن" />
             </div>
             <div class="form-group">
               <label>الفئة</label>
@@ -1219,11 +1791,11 @@
               </select>
             </div>
             <div class="form-group">
-              <label>المقاس / الوصف</label>
+              <label>المقاس الدقيق</label>
               <input type="text" id="prodSize" required placeholder="مثال: مقاس 10 سنوات" />
             </div>
             <div class="form-group">
-              <label>السعر الرمزي</label>
+              <label>السعر الرمزي المخفف</label>
               <input type="text" id="prodPrice" required placeholder="مثال: 7 شيكل" />
             </div>
             <div class="form-group" style="grid-column:1/-1">
@@ -1231,7 +1803,7 @@
               <input type="text" id="prodImg" placeholder="https://..." />
             </div>
             <div style="grid-column:1/-1">
-              <button type="submit" class="btn btn-emerald">نشر القطعة على المنصة</button>
+              <button type="submit" class="btn btn-emerald">نشر القطعة في بوابة الزبائن</button>
             </div>
           </form>
         </div>
@@ -1241,47 +1813,59 @@
       const expenseSum = state.finances.filter(f => f.kind === "expense").reduce((a, b) => a + Number(b.amount || 0), 0);
       area.innerHTML = `
         <div class="card">
-          <div class="sec-title">متابعة الطلبات والحسابات الرمزية (أحمد علي زياد حامد)</div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px">
-            <span class="tag">إجمالي الإيرادات الرمزية: ${incomeSum} شيكل</span>
-            <span class="tag" style="background:rgba(190,18,60,0.12);color:var(--rose)">إجمالي التكاليف: ${expenseSum} شيكل</span>
-            <span class="tag" style="background:rgba(14,116,144,0.14);color:var(--teal)">صافي الفائض: ${incomeSum - expenseSum} شيكل</span>
+          <div class="sec-header">
+            <span class="sec-title">إدارة تذاكر الطلبات والحسابات الرمزية (أحمد علي زياد حامد)</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="badge">الإيرادات الرمزية: ${incomeSum} شيكل</span>
+              <span class="badge badge-gold">التكاليف: ${expenseSum} شيكل</span>
+              <span class="badge badge-teal">صافي الفائض: ${incomeSum - expenseSum} شيكل</span>
+            </div>
           </div>
-          <form onsubmit="addFinanceEntry(event)" class="grid-2" style="margin-bottom:16px">
+
+          <form onsubmit="addFinanceEntry(event)" class="grid-3" style="margin-bottom:16px">
             <div class="form-group">
               <label>البيان المالي</label>
-              <input type="text" id="finLabel" required placeholder="مثال: مبيعات 10 قطع رمزية" />
+              <input type="text" id="finLabel" required placeholder="مثال: تحصيل تذكرة BDL-1001" />
             </div>
             <div class="form-group">
               <label>المبلغ (شيكل)</label>
-              <input type="number" id="finAmount" required min="1" placeholder="70" />
+              <input type="number" id="finAmount" required min="1" placeholder="10" />
             </div>
             <div class="form-group">
-              <label>النوع</label>
+              <label>نوع القيد</label>
               <select id="finKind">
                 <option value="income">إيراد رمزي</option>
                 <option value="expense">تكلفة تشغيلية</option>
               </select>
             </div>
-            <div style="display:flex;align-items:flex-end;margin-bottom:12px">
+            <div style="grid-column:1/-1">
               <button type="submit" class="btn btn-primary">تسجيل القيد المالي</button>
             </div>
           </form>
+
           <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>الزبون</th><th>التواصل</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>رقم التذكرة</th>
+                  <th>الزبون والمنطقة</th>
+                  <th>التواصل</th>
+                  <th>تفاصيل الطلب</th>
+                  <th>حالة التذكرة (تظهر للزبون)</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.orders.map((o, idx) => `
                   <tr>
-                    <td>${escapeHtml(o.customer)}</td>
+                    <td><strong>${escapeHtml(o.ticketId)}</strong></td>
+                    <td>${escapeHtml(o.customer)}<br/><small style="color:var(--muted)">${escapeHtml(o.area)}</small></td>
                     <td>${escapeHtml(o.phone)}</td>
-                    <td>${escapeHtml(o.type)}</td>
-                    <td>${escapeHtml(o.details)}</td>
+                    <td>${escapeHtml(o.type)}: ${escapeHtml(o.details)}</td>
                     <td>
                       <select onchange="updateOrderStatus(${idx}, this.value)">
-                        <option ${o.status==="قيد التجهيز"?"selected":""}>قيد التجهيز</option>
+                        <option ${o.status==="قيد المراجعة والتجهيز"?"selected":""}>قيد المراجعة والتجهيز</option>
                         <option ${o.status==="جاهز للتسليم"?"selected":""}>جاهز للتسليم</option>
-                        <option ${o.status==="مكتمل"?"selected":""}>مكتمل</option>
+                        <option ${o.status==="تم التسليم للزبون"?"selected":""}>تم التسليم للزبون</option>
                       </select>
                     </td>
                   </tr>
@@ -1294,22 +1878,38 @@
     } else if (user.id === "m5") {
       area.innerHTML = `
         <div class="card">
-          <div class="sec-title">طلبات استلام المستلزمات الفائضة (يامن ريمين أبو الكاس)</div>
+          <div class="sec-header">
+            <span class="sec-title">إدارة تذاكر استلام الفائض والتغليف (يامن ريمين أبو الكاس)</span>
+            <span class="badge badge-teal">تذاكر BDL-2xxx</span>
+          </div>
           <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>المتبرع</th><th>التواصل والمنطقة</th><th>المستلزمات الفائضة</th><th>حالة الاستلام</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>رقم التذكرة</th>
+                  <th>المتبرع</th>
+                  <th>الجوال والمنطقة</th>
+                  <th>المستلزمات الفائضة</th>
+                  <th>حالة الاستلام</th>
+                  <th>رسالة المتابعة للمتبرع</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.surplus.map((s, idx) => `
                   <tr>
+                    <td><strong>${escapeHtml(s.ticketId)}</strong></td>
                     <td>${escapeHtml(s.donor)}</td>
-                    <td>${escapeHtml(s.phone)}</td>
+                    <td>${escapeHtml(s.phone)}<br/><small style="color:var(--muted)">${escapeHtml(s.area)}</small></td>
                     <td>${escapeHtml(s.items)}</td>
                     <td>
                       <select onchange="updateSurplusStatus(${idx}, this.value)">
-                        <option ${s.status==="بانتظار الاستلام"?"selected":""}>بانتظار الاستلام</option>
-                        <option ${s.status==="تم الاستلام"?"selected":""}>تم الاستلام</option>
-                        <option ${s.status==="سُلّم للفرز والغسل"?"selected":""}>سُلّم للفرز والغسل</option>
+                        <option ${s.status==="بانتظار تنسيق الاستلام"?"selected":""}>بانتظار تنسيق الاستلام</option>
+                        <option ${s.status==="تم الاستلام من الأسرة"?"selected":""}>تم الاستلام من الأسرة</option>
+                        <option ${s.status==="تم الاستلام وسُلّم للفرز والغسل"?"selected":""}>تم الاستلام وسُلّم للفرز والغسل</option>
                       </select>
+                    </td>
+                    <td>
+                      <input type="text" value="${escapeHtml(s.followNote || "")}" onchange="updateSurplusNote(${idx}, this.value)" />
                     </td>
                   </tr>
                 `).join("")}
@@ -1321,18 +1921,38 @@
     } else if (user.id === "m6") {
       area.innerHTML = `
         <div class="card">
-          <div class="sec-title">خدمة الزبائن وتأكيد المقاسات (مؤيد محمد عاطف صرصور)</div>
+          <div class="sec-header">
+            <span class="sec-title">خدمة الزبائن وتنسيق تسليم الطلبات (مؤيد محمد عاطف صرصور)</span>
+            <span class="badge">تحديث مباشر لنتيجة فحص التذكرة</span>
+          </div>
           <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>الزبون</th><th>الجوال</th><th>الطلب</th><th>ملاحظة التواصل والتأكيد</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>رقم التذكرة</th>
+                  <th>الزبون والمنطقة</th>
+                  <th>الجوال</th>
+                  <th>تفاصيل القطعة</th>
+                  <th>حالة التسليم</th>
+                  <th>رسالة المتابعة للزبون</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.orders.map((o, idx) => `
                   <tr>
-                    <td>${escapeHtml(o.customer)}</td>
+                    <td><strong>${escapeHtml(o.ticketId)}</strong></td>
+                    <td>${escapeHtml(o.customer)}<br/><small style="color:var(--muted)">${escapeHtml(o.area)}</small></td>
                     <td>${escapeHtml(o.phone)}</td>
                     <td>${escapeHtml(o.details)}</td>
                     <td>
-                      <input type="text" value="${escapeHtml(o.followNote || "")}" onchange="updateOrderNote(${idx}, this.value)" placeholder="اكتب ملاحظة التواصل..." />
+                      <select onchange="updateOrderStatus(${idx}, this.value)">
+                        <option ${o.status==="قيد المراجعة والتجهيز"?"selected":""}>قيد المراجعة والتجهيز</option>
+                        <option ${o.status==="جاهز للتسليم"?"selected":""}>جاهز للتسليم</option>
+                        <option ${o.status==="تم التسليم للزبون"?"selected":""}>تم التسليم للزبون</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input type="text" value="${escapeHtml(o.followNote || "")}" onchange="updateOrderNote(${idx}, this.value)" placeholder="اكتب موعد التسليم وتأكيد المقاس..." />
                     </td>
                   </tr>
                 `).join("")}
@@ -1344,21 +1964,30 @@
     } else if (user.id === "m7") {
       area.innerHTML = `
         <div class="card">
-          <div class="sec-title">ضبط الجودة والفرز والغسل والكيّ والجرد (محمود محمد عبدالله الشافعي)</div>
+          <div class="sec-header">
+            <span class="sec-title">ضبط الجودة والفرز والغسل والكيّ والجرد اليومي (محمود محمد عبدالله الشافعي)</span>
+          </div>
           <div style="overflow-x:auto">
             <table>
-              <thead><tr><th>القطعة</th><th>الفئة</th><th>المقاس</th><th>حالة الجودة والتجهيز</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>اسم القطعة</th>
+                  <th>الفئة</th>
+                  <th>المقاس</th>
+                  <th>حالة الجودة والتجهيز</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.products.map((p, idx) => `
                   <tr>
-                    <td>${escapeHtml(p.title)}</td>
+                    <td><strong>${escapeHtml(p.title)}</strong></td>
                     <td>${escapeHtml(p.category)}</td>
                     <td>${escapeHtml(p.size)}</td>
                     <td>
                       <select onchange="updateProductStatus(${idx}, this.value)">
                         <option ${p.status==="قيد الفرز والغسل"?"selected":""}>قيد الفرز والغسل</option>
                         <option ${p.status==="معقم ومكوي"?"selected":""}>معقم ومكوي</option>
-                        <option ${p.status==="جاهز ومغلف"?"selected":""}>جاهز ومغلف</option>
+                        <option ${p.status==="جاهز ومغلف ومعتمد"?"selected":""}>جاهز ومغلف ومعتمد</option>
                       </select>
                     </td>
                   </tr>
@@ -1369,102 +1998,161 @@
         </div>
       `;
     } else {
+      // Manager & Deputy executive dashboard
       area.innerHTML = `
         <div class="card">
-          <div class="sec-title">متابعة مؤشرات العمل على المنصة</div>
-          <div class="grid-3">
-            <div class="item-card"><strong>القطع المعروضة</strong><span style="font-size:1.3rem;font-weight:800;color:var(--teal)">${state.products.length}</span></div>
-            <div class="item-card"><strong>طلبات الشراء والاستبدال</strong><span style="font-size:1.3rem;font-weight:800;color:var(--emerald)">${state.orders.length}</span></div>
-            <div class="item-card"><strong>طلبات استلام الفائض</strong><span style="font-size:1.3rem;font-weight:800;color:var(--navy)">${state.surplus.length}</span></div>
+          <div class="sec-header">
+            <span class="sec-title">لوحة المتابعة التنفيذية للتذاكر والمنتجات</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:16px">
+            <div class="product-card" style="padding:14px">
+              <span style="color:var(--muted);font-weight:700">القطع المعروضة للزبائن</span>
+              <strong style="font-size:1.5rem;color:var(--teal)">${state.products.length} قطعة</strong>
+            </div>
+            <div class="product-card" style="padding:14px">
+              <span style="color:var(--muted);font-weight:700">تذاكر الطلبات (BDL-1xxx)</span>
+              <strong style="font-size:1.5rem;color:var(--emerald)">${state.orders.length} تذكرة</strong>
+            </div>
+            <div class="product-card" style="padding:14px">
+              <span style="color:var(--muted);font-weight:700">تذاكر استلام الفائض (BDL-2xxx)</span>
+              <strong style="font-size:1.5rem;color:var(--navy)">${state.surplus.length} تذكرة</strong>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم التذكرة</th>
+                  <th>النوع</th>
+                  <th>صاحب التذكرة</th>
+                  <th>المسؤول المكلف</th>
+                  <th>الحالة الحالية</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.orders.map(o => `
+                  <tr>
+                    <td><strong>${escapeHtml(o.ticketId)}</strong></td>
+                    <td>${escapeHtml(o.type)}</td>
+                    <td>${escapeHtml(o.customer)} (${escapeHtml(o.phone)})</td>
+                    <td>${escapeHtml(o.assignedTo)}</td>
+                    <td><span class="badge">${escapeHtml(o.status)}</span></td>
+                  </tr>
+                `).join("")}
+                ${state.surplus.map(s => `
+                  <tr>
+                    <td><strong>${escapeHtml(s.ticketId)}</strong></td>
+                    <td>تسليم فائض</td>
+                    <td>${escapeHtml(s.donor)} (${escapeHtml(s.phone)})</td>
+                    <td>${escapeHtml(s.assignedTo)}</td>
+                    <td><span class="badge badge-teal">${escapeHtml(s.status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
           </div>
         </div>
       `;
     }
   }
 
-  function renderAdminSection(user) {
+  function renderAdminConsole(user) {
     const sec = document.getElementById("adminControlSection");
-    const canManageTasks = user.isManager || (user.isDeputy && state.deputyDelegated);
-    if (!canManageTasks) {
+    const allowed = user.isManager || (user.isDeputy && state.deputyDelegated);
+    if (!allowed) {
       sec.classList.add("hidden");
       return;
     }
 
     sec.classList.remove("hidden");
-    document.getElementById("adminBadgeText").textContent = user.isManager
+    document.getElementById("adminAuthBadge").textContent = user.isManager
       ? "صلاحية المدير العام (تحكم كامل)"
-      : "صلاحية مفوّضة من المدير للنائب";
+      : "صلاحية مفوّضة من المدير لنائب قائد الفريق";
 
-    const delBox = document.getElementById("delegationBox");
-    const settingsBox = document.getElementById("platformSettingsBox");
+    const delPanel = document.getElementById("delegationPanel");
+    const setPanel = document.getElementById("managerSettingsPanel");
+
     if (user.isManager) {
-      delBox.classList.remove("hidden");
-      settingsBox.classList.remove("hidden");
-      const delBtn = document.getElementById("toggleDelegateBtn");
-      delBtn.textContent = state.deputyDelegated ? "✅ التفويض مفعل للنائب (إيقاف)" : "🔒 التفويض متوقف (تفعيل للنائب)";
-      delBtn.classList.toggle("active", state.deputyDelegated);
+      delPanel.classList.remove("hidden");
+      setPanel.classList.remove("hidden");
+      const btn = document.getElementById("toggleDelegateBtn");
+      btn.textContent = state.deputyDelegated ? "✅ التفويض مفعل للنائب (إيقاف)" : "🔒 التفويض متوقف (تفعيل للنائب)";
+      btn.classList.toggle("active", state.deputyDelegated);
     } else {
-      delBox.classList.add("hidden");
-      settingsBox.classList.add("hidden");
+      delPanel.classList.add("hidden");
+      setPanel.classList.add("hidden");
     }
 
-    const editorList = document.getElementById("taskEditorList");
-    editorList.innerHTML = state.members.map(m => `
-      <div class="item-card">
-        <strong style="color:var(--navy)">${escapeHtml(m.name)} (${escapeHtml(m.roleTitle)})</strong>
-        <label>المهمة المسؤول عنها</label>
-        <textarea id="task_in_${m.id}">${escapeHtml(m.task)}</textarea>
-        <label>ملاحظة الإدارة العلوية للعضو</label>
-        <input type="text" id="note_in_${m.id}" value="${escapeHtml(m.managerNote || "")}" />
-        <button class="btn btn-primary" onclick="saveMemberTaskAndNote('${m.id}')">حفظ المهمة والملاحظة</button>
+    const grid = document.getElementById("taskEditorGrid");
+    grid.innerHTML = state.members.map(m => `
+      <div class="product-card" style="padding:14px">
+        <strong style="color:var(--navy)">${escapeHtml(m.name)} — ${escapeHtml(m.roleTitle)}</strong>
+        <div class="form-group" style="margin-top:8px">
+          <label>المهمة الرئيسية المسؤول عنها</label>
+          <textarea id="edit_task_${m.id}">${escapeHtml(m.task)}</textarea>
+        </div>
+        <div class="form-group">
+          <label>المهام الفرعية التفصيلية (كل نقطة في سطر)</label>
+          <textarea id="edit_sub_${m.id}">${escapeHtml((m.subTasks || []).join("\n"))}</textarea>
+        </div>
+        <div class="form-group">
+          <label>ملاحظة وتوجيه الإدارة في أعلى صفحة العضو</label>
+          <input type="text" id="edit_note_${m.id}" value="${escapeHtml(m.managerNote || "")}" />
+        </div>
+        <button class="btn btn-primary" onclick="saveMemberEdits('${m.id}')">حفظ التعديلات للعضو</button>
       </div>
     `).join("");
   }
 
-  function saveMemberTaskAndNote(memberId) {
-    const m = state.members.find(x => x.id === memberId);
+  function saveMemberEdits(id) {
+    const m = state.members.find(x => x.id === id);
     if (!m) return;
-    m.task = document.getElementById("task_in_" + memberId).value.trim();
-    m.managerNote = document.getElementById("note_in_" + memberId).value.trim();
+    m.task = document.getElementById("edit_task_" + id).value.trim();
+    m.subTasks = document.getElementById("edit_sub_" + id).value
+      .split("\n")
+      .map(line => line.trim())
+      .filter(Boolean);
+    m.managerNote = document.getElementById("edit_note_" + id).value.trim();
     saveState();
-    renderOverviewTable();
+    renderExpandedTeamTable();
     renderWorkspace();
-    showNotice("تم تحديث المهمة والملاحظة لـ " + m.name);
+    showToast("تم حفظ المهام والملاحظة المحدثة لـ " + m.name);
   }
 
   function toggleDeputyDelegation() {
     state.deputyDelegated = !state.deputyDelegated;
     saveState();
     renderWorkspace();
-    showNotice(state.deputyDelegated
-      ? "تم منح صلاحية تعديل المهام والملاحظات لنائب قائد الفريق."
-      : "تم سحب صلاحية التفويض من النائب وحصرها بالمدير العام.");
+    showToast(state.deputyDelegated
+      ? "تم تفويض نائب قائد الفريق بصلاحية تعديل المهام والملاحظات."
+      : "تم سحب التفويض من النائب وحصر التعديل بالمدير العام.");
   }
 
-  function savePlatformSettings() {
-    const brand = document.getElementById("setBrandName").value.trim();
-    if (brand) document.title = brand;
+  function savePortalSettings() {
+    const title = document.getElementById("setPortalTitle").value.trim();
+    if (title) document.title = title;
     saveState();
-    showNotice("تم حفظ إعدادات المنصة بنجاح.");
+    showToast("تم حفظ إعدادات البوابة بنجاح.");
   }
 
   function addNewProduct(e) {
     e.preventDefault();
-    const imgVal = document.getElementById("prodImg").value.trim() ||
-      "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=70";
+    const imgUrl = document.getElementById("prodImg").value.trim() ||
+      "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=75";
     state.products.unshift({
       id: "p_" + Date.now(),
       title: document.getElementById("prodTitle").value.trim(),
       category: document.getElementById("prodCategory").value,
       size: document.getElementById("prodSize").value.trim(),
       price: document.getElementById("prodPrice").value.trim(),
-      status: "جاهز ومغلف",
-      img: imgVal
+      status: "جاهز ومغلف ومعتمد",
+      img: imgUrl
     });
     saveState();
-    renderCustomerStorefront();
+    renderCustomerProducts();
     e.target.reset();
-    showNotice("تم نشر القطعة الجديدة في واجهة الزبائن.");
+    showToast("تم نشر القطعة الجديدة في بوابة الزبائن بنجاح.");
   }
 
   function addFinanceEntry(e) {
@@ -1478,61 +2166,46 @@
     saveState();
     e.target.reset();
     renderWorkspace();
-    showNotice("تم تسجيل القيد المالي.");
+    showToast("تم تسجيل القيد المالي.");
   }
 
   function updateOrderStatus(idx, val) {
     state.orders[idx].status = val;
     saveState();
-    showNotice("تم تحديث حالة الطلب.");
+    showToast("تم تحديث حالة التذكرة " + state.orders[idx].ticketId);
   }
 
   function updateOrderNote(idx, val) {
     state.orders[idx].followNote = val;
     saveState();
+    showToast("تم حفظ رسالة المتابعة للتذكرة " + state.orders[idx].ticketId);
   }
 
   function updateSurplusStatus(idx, val) {
     state.surplus[idx].status = val;
     saveState();
-    showNotice("تم تحديث حالة استلام الفائض.");
+    showToast("تم تحديث حالة تذكرة الفائض " + state.surplus[idx].ticketId);
+  }
+
+  function updateSurplusNote(idx, val) {
+    state.surplus[idx].followNote = val;
+    saveState();
+    showToast("تم حفظ رسالة المتابعة للتذكرة " + state.surplus[idx].ticketId);
   }
 
   function updateProductStatus(idx, val) {
     state.products[idx].status = val;
     saveState();
-    renderCustomerStorefront();
-    showNotice("تم تحديث حالة الجودة للقطعة.");
+    renderCustomerProducts();
+    showToast("تم تحديث حالة الجودة للقطعة.");
   }
 
-  function renderOverviewTable() {
-    document.getElementById("overviewIdeaSummary").textContent = GENERAL_IDEA_TEXT;
-    const tbody = document.getElementById("teamOverviewTableBody");
-    tbody.innerHTML = state.members.map(m => `
-      <tr>
-        <td>${m.num}</td>
-        <td><strong>${escapeHtml(m.name)}</strong></td>
-        <td>${escapeHtml(m.studentId)}</td>
-        <td>${escapeHtml(m.roleTitle)}</td>
-        <td>${escapeHtml(m.task)}</td>
-      </tr>
-    `).join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  // Boot
+  // Initialize
   resizeRain();
   applyEffectiveTheme();
   updateRainUI();
-  renderCustomerStorefront();
-  renderOverviewTable();
+  renderCustomerProducts();
+  renderExpandedTeamTable();
   drawRain();
 </script>
 </body>
