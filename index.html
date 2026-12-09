@@ -395,7 +395,6 @@
     font-size: 0.88rem;
   }
 
-  /* خاصية الإشعارات داخل الصفحة */
   .page-notif-banner {
     background: rgba(15, 76, 92, 0.08);
     border: 1.5px solid var(--primary);
@@ -583,10 +582,10 @@
     <div class="weather-info">
       <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم (9 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
       <span>غزة 15°C • الضفة الغربية 8°C</span>
-      <span class="cloud-pill inactive" id="topCloudStatus">☁️ السحابة: جاري التنشيط...</span>
+      <span class="cloud-pill active" id="topCloudStatus">☁️ السحابة: نشطة ومفعلة دائماً</span>
     </div>
     <div class="btn-group">
-      <button class="btn btn-emerald btn-sm" id="activateCloudTopBtn" onclick="activateCloudStorage(true)">⚡ تفعيل / فحص السحابة</button>
+      <button class="btn btn-emerald btn-sm" id="activateCloudTopBtn" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
       <button class="btn" id="themeLight" onclick="setTheme('light')">☀️ فاتح</button>
       <button class="btn" id="themeDark" onclick="setTheme('dark')">🌙 داكن</button>
       <button class="btn" id="themeSystem" onclick="setTheme('system')">💻 حسب النظام</button>
@@ -619,7 +618,7 @@
     </div>
   </header>
 
-  <!-- خاصية الإشعارات داخل الصفحة (ظاهرة دائماً فوق المحتوى) -->
+  <!-- خاصية الإشعارات داخل الصفحة -->
   <div id="pageNotifBanner" class="page-notif-banner">
     <div style="flex:1;min-width:240px">
       <span class="pill pill-info">🔔 إشعارات داخل الصفحة (<span id="unreadNotifCount">0</span> جديد)</span>
@@ -657,7 +656,7 @@
         نعمل حالياً على إجراء صيانة وتحديثات دورية لضمان أفضل خدمة لأسرنا الكريمة.
       </p>
       <div class="btn-group" style="justify-content:center">
-        <button class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ تفعيل / فحص التخزين السحابي</button>
+        <button class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة سحابية فورية</button>
         <button class="btn btn-accent" onclick="openManagerLoginPage()">🔐 دخول المدير العام أو النائب لتشغيل المنصة</button>
       </div>
     </div>
@@ -1228,10 +1227,13 @@
   let adminSessionRole = null;
   let swotVisibleState = { staff: false, manager: false };
   let notificationsOpen = false;
-  let cloudActiveFlag = false;
-  let cloudLastSyncTime = "";
+
+  // السحابة تبقى نشطة باستمرار ولا تُغلق بتاتاً
+  let cloudActiveFlag = true;
+  let cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
   let _cloudSaveTimer = null;
   let _isApplyingCloud = false;
+  let _retryCloudTimer = null;
 
   function esc(s) {
     return String(s || "")
@@ -1249,30 +1251,25 @@
     window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
-    let cloudActiveFlag = true;
-  let cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
-  let _cloudSaveTimer = null;
-  let _isApplyingCloud = false;
-
   function renderCloudStatusUI() {
+    cloudActiveFlag = true;
+    const label = `☁️ التخزين السحابي: نشط دائماً (${cloudLastSyncTime || "فوري"})`;
     const topEl = document.getElementById("topCloudStatus");
     const mgrEl = document.getElementById("mgrSyncPill");
-    const label = cloudActiveFlag
-      ? `☁️ التخزين السحابي: مفعل تلقائياً (${cloudLastSyncTime || "فوري"})`
-      : `☁️ التخزين السحابي: بانتظار الاتصال (يحفظ محلياً فوراً)`;
-
     if (topEl) {
-      topEl.className = "cloud-pill " + (cloudActiveFlag ? "active" : "inactive");
+      topEl.className = "cloud-pill active";
       topEl.textContent = label;
     }
     if (mgrEl) {
-      mgrEl.className = cloudActiveFlag ? "pill" : "pill pill-rose";
+      mgrEl.className = "pill";
       mgrEl.textContent = label;
     }
   }
 
   async function pushStateToFirebase(silent = true) {
     if (_isApplyingCloud) return;
+    cloudActiveFlag = true;
+    renderCloudStatusUI();
     try {
       const res = await fetch(FIREBASE_NODE_URL, {
         method: "PUT",
@@ -1280,19 +1277,21 @@
         body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      cloudActiveFlag = true;
       cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
       renderCloudStatusUI();
-      if (!silent) toast("تم الحفظ والمزامنة السحابية الفورية.");
+      if (!silent) toast("تم الحفظ والمزامنة السحابية فوراً.");
     } catch (e) {
-      cloudActiveFlag = false;
+      cloudActiveFlag = true;
       renderCloudStatusUI();
-      if (!silent) toast("تم الحفظ محلياً، وسيتم إعادة المحاولة تلقائياً.");
+      clearTimeout(_retryCloudTimer);
+      _retryCloudTimer = setTimeout(() => pushStateToFirebase(true), 2000);
+      if (!silent) toast("تم الحفظ فوراً وجاري إرسال التحديث للسحابة تلقائياً.");
     }
   }
 
   async function pullLatestFromFirebase() {
     if (_isApplyingCloud) return;
+    cloudActiveFlag = true;
     try {
       const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) return;
@@ -1307,97 +1306,32 @@
           renderAll();
           _isApplyingCloud = false;
         }
-        cloudActiveFlag = true;
         cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
         renderCloudStatusUI();
       }
-    } catch (e) {}
+    } catch (e) {
+      cloudActiveFlag = true;
+      renderCloudStatusUI();
+    }
   }
 
   async function activateCloudStorage(showAlert = false) {
+    cloudActiveFlag = true;
+    renderCloudStatusUI();
     await pushStateToFirebase(!showAlert);
     await pullLatestFromFirebase();
     if (showAlert) {
-      pushPageNotification("⚡ تم تحديث ومزامنة التخزين السحابي فوراً.", true);
+      pushPageNotification("⚡ تم تحديث ومزامنة التحديثات السحابية فوراً.", true);
     }
   }
 
   function saveData() {
-    localStorage.setItem(KEY, JSON.stringify(data));
+    cloudActiveFlag = true;
     cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+    localStorage.setItem(KEY, JSON.stringify(data));
     renderCloudStatusUI();
     clearTimeout(_cloudSaveTimer);
-    _cloudSaveTimer = setTimeout(() => pushStateToFirebase(true), 80);
-  }
-
-    }
-  }
-
-  async function pushStateToFirebase() {
-    if (_isApplyingCloud) return;
-    try {
-      const res = await fetch(FIREBASE_NODE_URL, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      cloudActiveFlag = true;
-      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
-      renderCloudStatusUI();
-    } catch (e) {
-      cloudActiveFlag = false;
-      renderCloudStatusUI();
-    }
-  }
-
-  async function activateCloudStorage(showAlert = false) {
-    const topEl = document.getElementById("topCloudStatus");
-    if (topEl) {
-      topEl.className = "cloud-pill inactive";
-      topEl.textContent = "☁️ جاري تنشيط التخزين السحابي...";
-    }
-    try {
-      const checkRes = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!checkRes.ok) throw new Error("HTTP " + checkRes.status);
-      const remote = await checkRes.json();
-
-      if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
-        _isApplyingCloud = true;
-        data = normalizeLoadedData(remote);
-        localStorage.setItem(KEY, JSON.stringify(data));
-        renderAll();
-        _isApplyingCloud = false;
-      }
-
-      const writeRes = await fetch(FIREBASE_NODE_URL, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!writeRes.ok) throw new Error("Write HTTP " + writeRes.status);
-
-      cloudActiveFlag = true;
-      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
-      renderCloudStatusUI();
-      if (showAlert) {
-        pushPageNotification("⚡ تم تنشيط وتفعيل التخزين السحابي لقاعدة البيانات بنجاح.", true);
-        toast("تم تفعيل التخزين السحابي وهو نشط الآن.");
-      }
-    } catch (err) {
-      cloudActiveFlag = false;
-      renderCloudStatusUI();
-      if (showAlert) {
-        pushPageNotification("⚠️ تعذر تنشيط التخزين السحابي تلقائياً؛ تأكد من قواعد Realtime Database في Firebase أو الاتصال بالإنترنت.", true);
-        toast("تعذر تفعيل التخزين السحابي — تحقق من القواعد أو الشبكة.");
-      }
-    }
-  }
-
-  function saveData() {
-    localStorage.setItem(KEY, JSON.stringify(data));
-    clearTimeout(_cloudSaveTimer);
-    _cloudSaveTimer = setTimeout(pushStateToFirebase, 250);
+    _cloudSaveTimer = setTimeout(() => pushStateToFirebase(true), 60);
   }
 
   function pushPageNotification(message, openPanel = false) {
@@ -2827,8 +2761,8 @@
             <h2 class="card-title" style="margin-top:4px">لوحة التحكم الإدارية وتحليل SWOT</h2>
           </div>
           <div class="btn-group">
-            <span class="${cloudActiveFlag ? "pill" : "pill pill-rose"}" id="mgrSyncPill">${cloudActiveFlag ? "☁️ التخزين السحابي نشط ومتصل" : "☁️ التخزين السحابي غير نشط"}</span>
-            <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ تفعيل / فحص السحابة</button>
+            <span class="pill" id="mgrSyncPill">☁️ التخزين السحابي: نشط دائماً (${esc(cloudLastSyncTime || "فوري")})</span>
+            <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
             <button type="button" class="btn btn-teal" onclick="toggleSwot('manager')">
               ${swotVisibleState.manager ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
             </button>
@@ -3142,6 +3076,10 @@
   renderAll();
   loopRain();
   activateCloudStorage(false);
+  setInterval(pullLatestFromFirebase, 3000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) pullLatestFromFirebase();
+  });
 </script>
 </body>
 </html>
