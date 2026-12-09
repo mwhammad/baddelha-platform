@@ -1822,6 +1822,63 @@
   function setSurNote(i, v) { data.surplus[i].followNote = v; saveData(); toast("تم حفظ رسالة المتابعة."); }
   function setProdStatus(i, v) { data.products[i].status = v; saveData(); renderProducts(); toast("تم تحديث حالة الجودة."); }
 
+  /* ==================== FIREBASE REALTIME DATABASE SYNC ==================== */
+  const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
+  const FIREBASE_NODE_URL = FIREBASE_DB_URL + "/baddelha_v3_state.json";
+  let _cloudSaveTimer = null;
+  let _isApplyingCloud = false;
+
+  function renderAllFromState() {
+    applyTheme();
+    refreshRainUI();
+    renderLogos();
+    renderProducts();
+    renderAbout();
+    syncVisibility();
+    if (loggedTeamMember) renderTeamWorkspace();
+    if (isManagerLoggedIn) renderManagerConsole();
+  }
+
+  async function pushStateToFirebase() {
+    if (_isApplyingCloud) return;
+    try {
+      await fetch(FIREBASE_NODE_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+    } catch (e) {}
+  }
+
+  function scheduleFirebasePush() {
+    clearTimeout(_cloudSaveTimer);
+    _cloudSaveTimer = setTimeout(pushStateToFirebase, 250);
+  }
+
+  async function pullStateFromFirebase(showNotice) {
+    try {
+      const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const remote = await res.json();
+      if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
+        _isApplyingCloud = true;
+        data = Object.assign({}, data, remote);
+        localStorage.setItem(KEY, JSON.stringify(data));
+        renderAllFromState();
+        _isApplyingCloud = false;
+        if (showNotice) toast("تمت مزامنة البيانات مع Firebase.");
+      } else if (remote === null) {
+        await pushStateToFirebase();
+      }
+    } catch (e) {}
+  }
+
+  const _origSaveData = saveData;
+  saveData = function() {
+    _origSaveData();
+    scheduleFirebasePush();
+  };
+
   // Boot
   resizeCanvas();
   applyTheme();
@@ -1831,6 +1888,8 @@
   renderAbout();
   syncVisibility();
   loopRain();
+  pullStateFromFirebase(false);
+  setInterval(() => pullStateFromFirebase(false), 6000);
 </script>
 </body>
 </html>
