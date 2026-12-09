@@ -112,6 +112,24 @@
     font-size: 0.78rem;
   }
 
+  .cloud-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    border: 1px solid transparent;
+  }
+  .cloud-pill.active {
+    background: rgba(21, 128, 61, 0.15);
+    color: var(--emerald);
+    border-color: rgba(21, 128, 61, 0.35);
+  }
+  .cloud-pill.inactive {
+    background: rgba(190, 18, 60, 0.14);
+    color: var(--rose);
+    border-color: rgba(190, 18, 60, 0.35);
+  }
+
   .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   .btn {
@@ -377,6 +395,46 @@
     font-size: 0.88rem;
   }
 
+  /* خاصية الإشعارات داخل الصفحة */
+  .page-notif-banner {
+    background: rgba(15, 76, 92, 0.08);
+    border: 1.5px solid var(--primary);
+    border-radius: 14px;
+    padding: 11px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .notif-feed {
+    display: grid;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+
+  .notif-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--muted);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .notif-row.unread {
+    border-right-color: var(--emerald);
+    background: rgba(21, 128, 61, 0.06);
+  }
+
   .swot-box {
     background: var(--surface-2);
     border: 1.5px solid var(--teal);
@@ -525,8 +583,10 @@
     <div class="weather-info">
       <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم (9 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
       <span>غزة 15°C • الضفة الغربية 8°C</span>
+      <span class="cloud-pill inactive" id="topCloudStatus">☁️ السحابة: جاري التنشيط...</span>
     </div>
     <div class="btn-group">
+      <button class="btn btn-emerald btn-sm" id="activateCloudTopBtn" onclick="activateCloudStorage(true)">⚡ تفعيل / فحص السحابة</button>
       <button class="btn" id="themeLight" onclick="setTheme('light')">☀️ فاتح</button>
       <button class="btn" id="themeDark" onclick="setTheme('dark')">🌙 داكن</button>
       <button class="btn" id="themeSystem" onclick="setTheme('system')">💻 حسب النظام</button>
@@ -559,6 +619,35 @@
     </div>
   </header>
 
+  <!-- خاصية الإشعارات داخل الصفحة (ظاهرة دائماً فوق المحتوى) -->
+  <div id="pageNotifBanner" class="page-notif-banner">
+    <div style="flex:1;min-width:240px">
+      <span class="pill pill-info">🔔 إشعارات داخل الصفحة (<span id="unreadNotifCount">0</span> جديد)</span>
+      <strong id="latestNotifText" style="margin-right:8px;font-size:0.9rem">جاري تحميل الإشعارات...</strong>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-sm" onclick="toggleNotificationsPanel()">📋 عرض / إخفاء قائمة الإشعارات</button>
+      <button type="button" class="btn btn-emerald btn-sm" onclick="markAllNotificationsRead()">✓ تحديد الكل كمقروء</button>
+    </div>
+  </div>
+
+  <div id="pageNotificationsCard" class="card hidden">
+    <div class="card-head">
+      <span class="card-title">🔔 مركز الإشعارات داخل الصفحة</span>
+      <div class="btn-group">
+        <button type="button" class="btn btn-sm" onclick="markAllNotificationsRead()">تحديد الكل كمقروء</button>
+        <button type="button" class="btn btn-rose btn-sm" onclick="clearAllNotifications()">مسح الإشعارات</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div style="flex:1;min-width:220px">
+        <input type="text" id="customPageNotifInput" placeholder="اكتب إشعاراً يظهر مباشرة داخل الصفحة..." />
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="sendCustomPageNotification()">إرسال إشعار داخل الصفحة</button>
+    </div>
+    <div id="pageNotificationsList" class="notif-feed"></div>
+  </div>
+
   <!-- Maintenance Wall -->
   <section id="maintenanceWall" class="hidden">
     <div class="maintenance-card">
@@ -567,7 +656,10 @@
       <p id="maintMessageText" style="max-width:680px;margin:0 auto 16px;color:var(--muted);font-size:0.95rem">
         نعمل حالياً على إجراء صيانة وتحديثات دورية لضمان أفضل خدمة لأسرنا الكريمة.
       </p>
-      <button class="btn btn-accent" onclick="openManagerLoginPage()">🔐 دخول المدير العام أو النائب لتشغيل المنصة</button>
+      <div class="btn-group" style="justify-content:center">
+        <button class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ تفعيل / فحص التخزين السحابي</button>
+        <button class="btn btn-accent" onclick="openManagerLoginPage()">🔐 دخول المدير العام أو النائب لتشغيل المنصة</button>
+      </div>
     </div>
   </section>
 
@@ -875,43 +967,43 @@
   const INITIAL_MEMBERS = [
     {
       id: "m1", num: 1, name: "محمد رائد وصفي حمد", studentId: "120257424",
-      role: "المدير العام وقائد الفريق", isManager: true,
+      role: "المدير العام وقائد الفريق", isManager: true, active: true,
       task: "القيادة العامة، إدارة وضع الصيانة والتشغيل، ضبط صلاحيات الزبائن، إعداد البريد التلقائي، تغيير الشعارات، تعديل المهام، مراجعة التقارير المالية والمقترحات والشكاوى، وعرض تحليل SWOT الشامل.",
       note: "دخولك كمدير عام يتم من خانة دخول المدير بكلمتك السرية الخاصة."
     },
     {
       id: "m2", num: 2, name: "محمد طلعت صالح الدغمه", studentId: "120234780",
-      role: "نائب قائد الفريق (صلاحيات المدير كاملة + إدارة التسليم والفائض)", isDeputy: true,
+      role: "نائب قائد الفريق (صلاحيات المدير كاملة + إدارة التسليم والفائض)", isDeputy: true, active: true,
       task: "يمتلك صلاحيات المدير بالكامل عند الدخول من خانة المدير برقمه الجامعي، ويدير تسليم الطلبات للزبائن وإغلاق التذاكر وإدارة الفائض.",
       note: "يمكنك الدخول من خانة المدير بالرقم الجامعي 120234780 بكامل الصلاحيات الإدارية."
     },
     {
       id: "m3", num: 3, name: "محمد عادل محمود أبو جامع", studentId: "120265660",
-      role: "موظف استقبال الطلبات والتواصل", stageKey: "reception",
+      role: "موظف استقبال الطلبات والتواصل", stageKey: "reception", active: true,
       task: "استقبال الطلبات، اختيار رد جاهز أو كتابة رد رسمي للزبون (الشرط اللازم لظهور الرد للزبون)، ثم إحالة التذكرة رسمياً إلى القسم التالي.",
       note: "الزبون لا يرى أي رد حتى تعتمد وتُرسل الرد الرسمي له من لوحتك."
     },
     {
       id: "m4", num: 4, name: "يامن ريمين أبو الكاس", studentId: "120250751",
-      role: "موظف الغسيل والتجهيز", stageKey: "wash",
+      role: "موظف الغسيل والتجهيز", stageKey: "wash", active: true,
       task: "استلام التذاكر المحالة، تحديد مستوى التجهيز (غسل وتعقيم، كيّ، تغليف)، معالجة أسباب الإرجاع الواردة من الفحص، وإحالة القطعة رسمياً إلى موظف الفحص والجودة.",
       note: "تظهر لك إشعارات الفحص سواء بالاعتماد أو بالإرجاع مع ذكر السبب."
     },
     {
       id: "m5", num: 5, name: "محمود محمد عبدالله الشافعي", studentId: "120253576",
-      role: "موظف الفحص والجودة", stageKey: "inspect",
+      role: "موظف الفحص والجودة", stageKey: "inspect", active: true,
       task: "اتخاذ القرار الرسمي للجودة: إما اعتماد اجتياز الفحص وإرسال إعلام لموظف الغسيل وإحالة القطعة للشؤون المالية، أو إرجاعها للغسيل مع تحديد سبب الإرجاع أو اختيار سبب جاهز.",
       note: "قرارك الرسمي يحدّث مسار التذكرة ويُشعر موظف الغسيل فوراً."
     },
     {
       id: "m6", num: 6, name: "أحمد علي زياد حامد", studentId: "120257563",
-      role: "موظف الشؤون المالية", stageKey: "finance",
+      role: "موظف الشؤون المالية", stageKey: "finance", active: true,
       task: "إحصائيات مالية شاملة وتحكم كامل وتحرير الجدول المالي مباشرة (تعديل اسم القطعة، التكلفة، سعر البيع الرمزي، حساب صافي المربح والهامش تلقائياً، أو إضافة وحذف بنود)، تصدير Excel وإرساله للمدير والنائب، وإحالة القطعة بالسعر المعتمد لموظف الإعلانات والترويج.",
       note: "يمكنك تعديل أي صف في الجدول المالي مباشرة وحفظه ثم إحالته لقسم الإعلانات والترويج."
     },
     {
       id: "m7", num: 7, name: "مؤيد محمد عاطف صرصور", studentId: "120243510",
-      role: "موظف نشر الإعلانات والترويج", stageKey: "promo",
+      role: "موظف نشر الإعلانات والترويج", stageKey: "promo", active: true,
       task: "استلام القطعة بالسعر المعتمد من الشؤون المالية، اختيار قناة الترويج وصياغة نص ترويجي جاهز أو مخصص، نشر القطعة على واجهة الزبائن، وإحالة الطلب رسمياً إلى مسؤول التسليم والفائض.",
       note: "السعر المعتمد من المالية يُنقل تلقائياً مع القطعة عند النشر."
     }
@@ -988,6 +1080,14 @@
     } catch (e) {}
     return {
       members: INITIAL_MEMBERS,
+      notifications: [
+        {
+          id: "NTF-INIT-1",
+          text: "مرحباً بك في منصة «بدّلها» — الإشعارات داخل الصفحة نشطة وفورية.",
+          read: false,
+          time: "الآن"
+        }
+      ],
       workflowItems: [
         {
           id: "WF-1001",
@@ -1112,10 +1212,24 @@
     };
   }
 
-  let data = loadData();
+  function normalizeLoadedData(rawObj) {
+    const base = loadData();
+    const merged = Object.assign({}, base, rawObj || {});
+    merged.members = (Array.isArray(rawObj && rawObj.members) && rawObj.members.length ? rawObj.members : INITIAL_MEMBERS).map(m => {
+      const init = INITIAL_MEMBERS.find(x => x.id === m.id) || {};
+      return Object.assign({ active: true }, init, m);
+    });
+    merged.notifications = Array.isArray(rawObj && rawObj.notifications) ? rawObj.notifications : base.notifications;
+    return merged;
+  }
+
+  let data = normalizeLoadedData(loadData());
   let loggedStaffMember = null;
   let adminSessionRole = null;
   let swotVisibleState = { staff: false, manager: false };
+  let notificationsOpen = false;
+  let cloudActiveFlag = false;
+  let cloudLastSyncTime = "";
   let _cloudSaveTimer = null;
   let _isApplyingCloud = false;
 
@@ -1135,17 +1249,89 @@
     window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
+  function renderCloudStatusUI() {
+    const topEl = document.getElementById("topCloudStatus");
+    const mgrEl = document.getElementById("mgrSyncPill");
+    if (cloudActiveFlag) {
+      if (topEl) {
+        topEl.className = "cloud-pill active";
+        topEl.textContent = "☁️ التخزين السحابي: نشط" + (cloudLastSyncTime ? " (" + cloudLastSyncTime + ")" : "");
+      }
+      if (mgrEl) {
+        mgrEl.className = "pill";
+        mgrEl.textContent = "☁️ التخزين السحابي نشط ومتصل" + (cloudLastSyncTime ? " (" + cloudLastSyncTime + ")" : "");
+      }
+    } else {
+      if (topEl) {
+        topEl.className = "cloud-pill inactive";
+        topEl.textContent = "☁️ التخزين السحابي: غير نشط (اضغط تفعيل)";
+      }
+      if (mgrEl) {
+        mgrEl.className = "pill pill-rose";
+        mgrEl.textContent = "☁️ التخزين السحابي غير نشط — اضغط تفعيل السحابة";
+      }
+    }
+  }
+
   async function pushStateToFirebase() {
     if (_isApplyingCloud) return;
     try {
-      await fetch(FIREBASE_NODE_URL, {
+      const res = await fetch(FIREBASE_NODE_URL, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      const pill = document.getElementById("mgrSyncPill");
-      if (pill) pill.textContent = "☁️ تمت المزامنة مع Firebase (" + new Date().toLocaleTimeString("ar-EG") + ")";
-    } catch (e) {}
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cloudActiveFlag = true;
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+    } catch (e) {
+      cloudActiveFlag = false;
+      renderCloudStatusUI();
+    }
+  }
+
+  async function activateCloudStorage(showAlert = false) {
+    const topEl = document.getElementById("topCloudStatus");
+    if (topEl) {
+      topEl.className = "cloud-pill inactive";
+      topEl.textContent = "☁️ جاري تنشيط التخزين السحابي...";
+    }
+    try {
+      const checkRes = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!checkRes.ok) throw new Error("HTTP " + checkRes.status);
+      const remote = await checkRes.json();
+
+      if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
+        _isApplyingCloud = true;
+        data = normalizeLoadedData(remote);
+        localStorage.setItem(KEY, JSON.stringify(data));
+        renderAll();
+        _isApplyingCloud = false;
+      }
+
+      const writeRes = await fetch(FIREBASE_NODE_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!writeRes.ok) throw new Error("Write HTTP " + writeRes.status);
+
+      cloudActiveFlag = true;
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+      if (showAlert) {
+        pushPageNotification("⚡ تم تنشيط وتفعيل التخزين السحابي لقاعدة البيانات بنجاح.", true);
+        toast("تم تفعيل التخزين السحابي وهو نشط الآن.");
+      }
+    } catch (err) {
+      cloudActiveFlag = false;
+      renderCloudStatusUI();
+      if (showAlert) {
+        pushPageNotification("⚠️ تعذر تنشيط التخزين السحابي تلقائياً؛ تأكد من قواعد Realtime Database في Firebase أو الاتصال بالإنترنت.", true);
+        toast("تعذر تفعيل التخزين السحابي — تحقق من القواعد أو الشبكة.");
+      }
+    }
   }
 
   function saveData() {
@@ -1154,21 +1340,86 @@
     _cloudSaveTimer = setTimeout(pushStateToFirebase, 250);
   }
 
-  async function pullStateFromFirebase() {
-    try {
-      const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) return;
-      const remote = await res.json();
-      if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
-        _isApplyingCloud = true;
-        data = Object.assign({}, data, remote);
-        localStorage.setItem(KEY, JSON.stringify(data));
-        renderAll();
-        _isApplyingCloud = false;
-      } else if (remote === null) {
-        await pushStateToFirebase();
+  function pushPageNotification(message, openPanel = false) {
+    data.notifications = data.notifications || [];
+    data.notifications.unshift({
+      id: "NTF-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      text: message,
+      read: false,
+      time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+    });
+    if (openPanel) notificationsOpen = true;
+    saveData();
+    renderPageNotifications();
+  }
+
+  function toggleNotificationsPanel() {
+    notificationsOpen = !notificationsOpen;
+    renderPageNotifications();
+  }
+
+  function sendCustomPageNotification() {
+    const inp = document.getElementById("customPageNotifInput");
+    const txt = (inp && inp.value || "").trim();
+    if (!txt) { toast("اكتب نص الإشعار أولاً."); return; }
+    inp.value = "";
+    pushPageNotification(txt, true);
+    toast("تم نشر الإشعار داخل الصفحة.");
+  }
+
+  function markNotificationRead(id) {
+    const item = (data.notifications || []).find(n => n.id === id);
+    if (item) {
+      item.read = true;
+      saveData();
+      renderPageNotifications();
+    }
+  }
+
+  function markAllNotificationsRead() {
+    (data.notifications || []).forEach(n => { n.read = true; });
+    saveData();
+    renderPageNotifications();
+    toast("تم تحديد جميع الإشعارات كمقروءة.");
+  }
+
+  function clearAllNotifications() {
+    data.notifications = [];
+    saveData();
+    renderPageNotifications();
+    toast("تم مسح جميع الإشعارات.");
+  }
+
+  function renderPageNotifications() {
+    const list = data.notifications || [];
+    const unread = list.filter(n => !n.read).length;
+    const countEl = document.getElementById("unreadNotifCount");
+    const latestEl = document.getElementById("latestNotifText");
+    const cardEl = document.getElementById("pageNotificationsCard");
+    const listEl = document.getElementById("pageNotificationsList");
+
+    if (countEl) countEl.textContent = unread;
+    if (latestEl) {
+      latestEl.textContent = list.length ? list[0].text : "لا توجد إشعارات حالياً داخل الصفحة.";
+    }
+    if (cardEl) {
+      cardEl.classList.toggle("hidden", !notificationsOpen);
+    }
+    if (listEl) {
+      if (!list.length) {
+        listEl.innerHTML = `<div class="ticket-box">لا توجد إشعارات مسجلة حالياً.</div>`;
+      } else {
+        listEl.innerHTML = list.map(n => `
+          <div class="notif-row ${n.read ? "" : "unread"}">
+            <div>
+              <strong style="font-size:0.88rem">${esc(n.text)}</strong>
+              <div style="font-size:0.76rem;color:var(--muted)">${esc(n.time)} • ${n.read ? "مقروء" : "جديد"}</div>
+            </div>
+            ${!n.read ? `<button type="button" class="btn btn-sm" onclick="markNotificationRead('${n.id}')">تمت القراءة</button>` : `<span class="pill">مقروء</span>`}
+          </div>
+        `).join("");
       }
-    } catch (e) {}
+    }
   }
 
   function applyReadyText(inputId, text) {
@@ -1457,6 +1708,7 @@
 
   function canMemberAccessStage(member, stageKey) {
     if (!member) return false;
+    if (member.active === false && !member.isManager && !member.isDeputy) return false;
     if (member.isManager || member.isDeputy) return true;
     return member.stageKey === stageKey;
   }
@@ -1580,6 +1832,7 @@
     };
     data.workflowItems.unshift(wf);
     saveData();
+    pushPageNotification(`🆕 طلب جديد برقم تذكرة (${ticketId}) من (${wf.customer}) — ${wf.kind}.`);
     const mailInfo = await dispatchTicketEmail(wf, customerEmail);
     e.target.reset();
     const box = document.getElementById("orderReceipt");
@@ -1634,6 +1887,7 @@
     };
     data.workflowItems.unshift(wf);
     saveData();
+    pushPageNotification(`♻️ تسجيل فائض جديد برقم تذكرة (${ticketId}) من (${wf.customer}).`);
     let mailMsg = "تم عرض التذكرة احتياطياً على الشاشة.";
     if ((data.emailConfig || {}).autoSendEnabled && (data.emailConfig || {}).applyToSurplus !== false && donorEmail) {
       const mInfo = await dispatchTicketEmail(wf, donorEmail);
@@ -1704,7 +1958,7 @@
         <td>${m.num}</td>
         <td><strong>${esc(m.name)}</strong></td>
         <td><span class="pill pill-info">${esc(m.studentId)}</span></td>
-        <td><strong>${esc(m.role)}</strong></td>
+        <td><strong>${esc(m.role)}</strong> ${m.active === false ? `<span class="pill pill-rose">موقوف</span>` : `<span class="pill">نشط</span>`}</td>
         <td>${esc(m.task)}</td>
       </tr>
     `).join("");
@@ -1718,6 +1972,10 @@
     const found = data.members.find(m => m.studentId === p);
     if (!found) {
       toast("الرقم الجامعي غير صحيح.");
+      return;
+    }
+    if (found.active === false && !found.isManager && !found.isDeputy) {
+      toast("حساب هذا العضو موقوف حالياً من قبل الإدارة.");
       return;
     }
     loggedStaffMember = found.id;
@@ -1748,6 +2006,7 @@
       createdAt: new Date().toISOString().slice(0, 10)
     });
     saveData();
+    pushPageNotification(`💬 ${type} من (${fromName}): ${message.slice(0, 80)}`);
     e.target.reset();
     renderAll();
     toast("تم إرسال المقترح/الملاحظة إلى المدير العام ونائب قائد الفريق.");
@@ -1770,6 +2029,7 @@
     item.history = item.history || [];
     item.history.push(`الاستقبال: اعتمد الرد للزبون وأحال التذكرة رسمياً إلى (${STAGE_LABELS[nextTarget]})${handoffNote ? " — مذكرة: " + handoffNote : ""}.`);
     saveData();
+    pushPageNotification(`📩 تم اعتماد رد الزبون للتذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
     renderAll();
     toast("تم اعتماد رد الزبون وإحالة التذكرة رسمياً إلى " + STAGE_LABELS[nextTarget]);
   }
@@ -1790,6 +2050,7 @@
     item.history = item.history || [];
     item.history.push(`الغسيل والتجهيز: نفّذ (${ops}) وأحالها رسمياً إلى (${STAGE_LABELS[nextTarget]})${memo ? " — مذكرة: " + memo : ""}.`);
     saveData();
+    pushPageNotification(`🧼 تم تجهيز التذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
     renderAll();
     toast("تمت الإحالة الرسمية من الغسيل إلى " + STAGE_LABELS[nextTarget]);
   }
@@ -1811,6 +2072,7 @@
       item.stage = "wash";
       item.deliveryStatus = "مُرجعة رسمياً للغسيل لمعالجة الملاحظة";
       item.history.push(`الفحص والجودة: قرار إرجاع للغسيل (رقم ${item.returnCount}) — السبب: ${memo}`);
+      pushPageNotification(`↩️ إرجاع التذكرة (${item.ticketId}) من الفحص إلى الغسيل: ${memo}`);
       toast("تم إرجاع التذكرة رسمياً لموظف الغسيل مع إشعاره بالسبب.");
     } else {
       item.returnReason = "";
@@ -1819,6 +2081,7 @@
       item.stage = "finance";
       item.deliveryStatus = "اجتازت الفحص — أُحيلت رسمياً للشؤون المالية";
       item.history.push(`الفحص والجودة: اعتماد اجتياز الفحص وإشعار الغسيل وإحالتها للشؤون المالية — ${finalApproveNote}`);
+      pushPageNotification(`✅ اجتازت التذكرة (${item.ticketId}) الفحص وأُحيلت للشؤون المالية.`);
       toast("تم اعتماد الفحص وإشعار الغسيل وإحالتها للشؤون المالية.");
     }
     saveData();
@@ -1845,6 +2108,7 @@
       item.stage = "promo";
       item.deliveryStatus = "اعتمدت مالياً بسعر (" + newSell + " شيكل) وأُحيلت للإعلانات والترويج";
       item.history.push(`الشؤون المالية: اعتمدت التكلفة (${newCost}) وسعر البيع (${newSell}) وصافي الربح (${newSell - newCost}) وأحالتها للإعلانات والترويج.`);
+      pushPageNotification(`💰 تم اعتماد السعر (${newSell} شيكل) للتذكرة (${item.ticketId}) وإحالتها للإعلانات والترويج.`);
       toast("تم حفظ التعديل المالي وإحالة القطعة بالسعر المعتمد لموظف الإعلانات والترويج.");
     } else {
       item.history.push(`الشؤون المالية: تحرير السجل المالي (تكلفة: ${newCost}، بيع: ${newSell}، صافي ربح: ${newSell - newCost}).`);
@@ -1890,6 +2154,7 @@
       history: [`الشؤون المالية: إضافة بند مالي جديد (${details}) بتكلفة ${cost} وسعر بيع ${sell}.`]
     });
     saveData();
+    pushPageNotification(`➕ أضافت الشؤون المالية بنداً جديداً (${ticketId}: ${details}).`);
     e.target.reset();
     renderAll();
     toast("تمت إضافة البند الجديد إلى الجدول المالي.");
@@ -1955,6 +2220,7 @@
       note: "تم تصدير ملف Excel وإرساله إلى المدير العام ونائب قائد الفريق."
     });
     saveData();
+    pushPageNotification(`📊 تم تصدير الكشف المالي Excel وإرساله للإدارة (صافي الربح: ${totalProfit} شيكل).`);
     renderAll();
     toast("تم تصدير ملف Excel وإرسال الكشف المالي للمدير والنائب.");
   }
@@ -1992,6 +2258,7 @@
     item.history = item.history || [];
     item.history.push(`الإعلانات والترويج: نشرت القطعة على (${channel}) بالسعر المعتمد (${sellPrice} شيكل) وأحالتها للتسليم والفائض.`);
     saveData();
+    pushPageNotification(`📢 تم نشر إعلان (${title}) بالسعر (${sellPrice} شيكل) وإحالة (${item.ticketId}) للتسليم.`);
     renderAll();
     toast("تم نشر الإعلان بالسعر المعتمد وإحالة التذكرة للتسليم والفائض.");
   }
@@ -2011,9 +2278,11 @@
     if (statusChoice === "تم التسليم وإغلاق التذكرة نهائياً") {
       item.stage = "completed";
       item.history.push(`التسليم والفائض: تم التسليم النهائي عبر (${method}) وإغلاق التذكرة${note ? " — " + note : ""}.`);
+      pushPageNotification(`🏁 تم التسليم النهائي وإغلاق التذكرة (${item.ticketId}) عبر (${method}).`);
       toast("تم التسليم وإغلاق التذكرة رسمياً.");
     } else {
       item.history.push(`التسليم والفائض: تحديث حالة التسليم إلى (${statusChoice}) عبر (${method}).`);
+      pushPageNotification(`🚚 تحديث حالة تسليم التذكرة (${item.ticketId}): ${statusChoice}.`);
       toast("تم تحديث حالة التسليم.");
     }
     saveData();
@@ -2431,6 +2700,46 @@
     toast("تم تسجيل الخروج من لوحة الإدارة.");
   }
 
+  function mgrSendMemberNotification(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    pushPageNotification(`🔔 إشعار إداري للعضو (${m.name}): تم إرسال تنبيه من لوحة المدير.`, true);
+    toast("تم إرسال إشعار للعضو: " + m.name);
+  }
+
+  function mgrToggleMemberActive(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    if (m.isManager || m.isDeputy) {
+      toast("لا يمكن إيقاف حساب المدير العام أو نائب قائد الفريق.");
+      return;
+    }
+    m.active = m.active === false ? true : false;
+    saveData();
+    pushPageNotification(`👤 تم ${m.active ? "تفعيل" : "إيقاف"} حساب العضو: ${m.name}.`);
+    renderAll();
+    toast((m.active ? "تم تفعيل " : "تم إيقاف ") + m.name);
+  }
+
+  function mgrCycleMemberRole(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    const roles = [
+      "موظف استقبال الطلبات والتواصل",
+      "موظف الغسيل والتجهيز",
+      "موظف الفحص والجودة",
+      "موظف الشؤون المالية",
+      "موظف نشر الإعلانات والترويج",
+      "مسؤول التسليم والفائض"
+    ];
+    const idx = roles.indexOf(m.role);
+    m.role = roles[(idx + 1) % roles.length];
+    saveData();
+    pushPageNotification(`🔄 تم تحديث دور (${m.name}) إلى: ${m.role}.`);
+    renderAll();
+    toast("تم تحديث دور " + m.name);
+  }
+
   function renderManagerConsole() {
     const loginCard = document.getElementById("managerLoginCard");
     const consoleBox = document.getElementById("managerConsole");
@@ -2458,7 +2767,8 @@
             <h2 class="card-title" style="margin-top:4px">لوحة التحكم الإدارية وتحليل SWOT</h2>
           </div>
           <div class="btn-group">
-            <span class="pill pill-info" id="mgrSyncPill">☁️ مزامنة Firebase (يدوية/عند الحفظ)</span>
+            <span class="${cloudActiveFlag ? "pill" : "pill pill-rose"}" id="mgrSyncPill">${cloudActiveFlag ? "☁️ التخزين السحابي نشط ومتصل" : "☁️ التخزين السحابي غير نشط"}</span>
+            <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ تفعيل / فحص السحابة</button>
             <button type="button" class="btn btn-teal" onclick="toggleSwot('manager')">
               ${swotVisibleState.manager ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
             </button>
@@ -2641,14 +2951,26 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="card-title">6. تعديل مهام وملاحظات الأعضاء السبعة</span></div>
+        <div class="card-head">
+          <span class="card-title">6. قائمة الأعضاء وأزرار التحكم لكل عضو وتعديل المهام</span>
+          <span class="pill pill-info">${data.members.length} أعضاء</span>
+        </div>
         <div class="grid-2">
           ${data.members.map(m => `
             <div class="item-card" style="padding:12px">
-              <strong style="color:var(--primary)">${esc(m.name)} (${esc(m.studentId)})</strong>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                <strong style="color:var(--primary)">${esc(m.name)} (${esc(m.studentId)})</strong>
+                <span class="${m.active === false ? "pill pill-rose" : "pill"}">${m.active === false ? "موقوف" : "نشط"}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px">الدور: <strong>${esc(m.role)}</strong></div>
               <div class="form-group" style="margin-top:6px"><label>المهمة</label><textarea id="mgr_task_${m.id}">${esc(m.task)}</textarea></div>
               <div class="form-group"><label>ملاحظة</label><input type="text" id="mgr_note_${m.id}" value="${esc(m.note)}" /></div>
-              <button class="btn btn-primary btn-sm" onclick="mgrSaveMember('${m.id}')">حفظ التعديل</button>
+              <div class="btn-group" style="margin-top:4px">
+                <button class="btn btn-primary btn-sm" onclick="mgrSaveMember('${m.id}')">💾 حفظ التعديل</button>
+                <button class="btn btn-teal btn-sm" onclick="mgrSendMemberNotification('${m.id}')">🔔 إرسال إشعار</button>
+                ${!(m.isManager || m.isDeputy) ? `<button class="btn btn-sm" onclick="mgrCycleMemberRole('${m.id}')">🔄 تغيير الدور</button>` : ""}
+                ${!(m.isManager || m.isDeputy) ? `<button class="btn ${m.active === false ? "btn-emerald" : "btn-rose"} btn-sm" onclick="mgrToggleMemberActive('${m.id}')">${m.active === false ? "تفعيل" : "إيقاف"}</button>` : ""}
+              </div>
             </div>
           `).join("")}
         </div>
@@ -2709,6 +3031,7 @@
     m.task = document.getElementById("mgr_task_" + id).value.trim();
     m.note = document.getElementById("mgr_note_" + id).value.trim();
     saveData();
+    pushPageNotification(`✏️ تم تحديث مهمة وملاحظة العضو (${m.name}).`);
     renderAll();
     toast("تم تحديث مهمة وملاحظة " + m.name);
   }
@@ -2718,6 +3041,7 @@
     saveData();
     syncVisibility();
     renderManagerConsole();
+    pushPageNotification(flag ? "🛠️ تم تحويل المنصة إلى وضع الصيانة." : "✅ تم تشغيل المنصة وعودتها للعمل.");
     toast(flag ? "تم إيقاف المنصة للصيانة." : "تم تشغيل المنصة.");
   }
 
@@ -2744,6 +3068,8 @@
   function renderAll() {
     applyTheme();
     refreshRainUI();
+    renderCloudStatusUI();
+    renderPageNotifications();
     renderLogos();
     renderProducts();
     renderAbout();
@@ -2755,7 +3081,7 @@
   resizeCanvas();
   renderAll();
   loopRain();
-  // تم إيقاف المزامنة الدورية كل 6 ثوانٍ لمنع رجوع الاختيارات والحقول تلقائياً
+  activateCloudStorage(false);
 </script>
 </body>
 </html>
