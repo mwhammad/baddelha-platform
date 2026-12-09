@@ -1249,27 +1249,87 @@
     window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
+    let cloudActiveFlag = true;
+  let cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+  let _cloudSaveTimer = null;
+  let _isApplyingCloud = false;
+
   function renderCloudStatusUI() {
     const topEl = document.getElementById("topCloudStatus");
     const mgrEl = document.getElementById("mgrSyncPill");
-    if (cloudActiveFlag) {
-      if (topEl) {
-        topEl.className = "cloud-pill active";
-        topEl.textContent = "☁️ التخزين السحابي: نشط" + (cloudLastSyncTime ? " (" + cloudLastSyncTime + ")" : "");
+    const label = cloudActiveFlag
+      ? `☁️ التخزين السحابي: مفعل تلقائياً (${cloudLastSyncTime || "فوري"})`
+      : `☁️ التخزين السحابي: بانتظار الاتصال (يحفظ محلياً فوراً)`;
+
+    if (topEl) {
+      topEl.className = "cloud-pill " + (cloudActiveFlag ? "active" : "inactive");
+      topEl.textContent = label;
+    }
+    if (mgrEl) {
+      mgrEl.className = cloudActiveFlag ? "pill" : "pill pill-rose";
+      mgrEl.textContent = label;
+    }
+  }
+
+  async function pushStateToFirebase(silent = true) {
+    if (_isApplyingCloud) return;
+    try {
+      const res = await fetch(FIREBASE_NODE_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cloudActiveFlag = true;
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+      if (!silent) toast("تم الحفظ والمزامنة السحابية الفورية.");
+    } catch (e) {
+      cloudActiveFlag = false;
+      renderCloudStatusUI();
+      if (!silent) toast("تم الحفظ محلياً، وسيتم إعادة المحاولة تلقائياً.");
+    }
+  }
+
+  async function pullLatestFromFirebase() {
+    if (_isApplyingCloud) return;
+    try {
+      const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const remote = await res.json();
+      if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
+        const remoteStr = JSON.stringify(remote);
+        const localStr = JSON.stringify(data);
+        if (remoteStr !== localStr) {
+          _isApplyingCloud = true;
+          data = normalizeLoadedData(remote);
+          localStorage.setItem(KEY, JSON.stringify(data));
+          renderAll();
+          _isApplyingCloud = false;
+        }
+        cloudActiveFlag = true;
+        cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+        renderCloudStatusUI();
       }
-      if (mgrEl) {
-        mgrEl.className = "pill";
-        mgrEl.textContent = "☁️ التخزين السحابي نشط ومتصل" + (cloudLastSyncTime ? " (" + cloudLastSyncTime + ")" : "");
-      }
-    } else {
-      if (topEl) {
-        topEl.className = "cloud-pill inactive";
-        topEl.textContent = "☁️ التخزين السحابي: غير نشط (اضغط تفعيل)";
-      }
-      if (mgrEl) {
-        mgrEl.className = "pill pill-rose";
-        mgrEl.textContent = "☁️ التخزين السحابي غير نشط — اضغط تفعيل السحابة";
-      }
+    } catch (e) {}
+  }
+
+  async function activateCloudStorage(showAlert = false) {
+    await pushStateToFirebase(!showAlert);
+    await pullLatestFromFirebase();
+    if (showAlert) {
+      pushPageNotification("⚡ تم تحديث ومزامنة التخزين السحابي فوراً.", true);
+    }
+  }
+
+  function saveData() {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+    renderCloudStatusUI();
+    clearTimeout(_cloudSaveTimer);
+    _cloudSaveTimer = setTimeout(() => pushStateToFirebase(true), 80);
+  }
+
     }
   }
 
