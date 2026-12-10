@@ -122,6 +122,12 @@
     color: var(--emerald);
   }
 
+  .cloud-pill.warn {
+    border-color: rgba(192, 86, 33, 0.45);
+    background: rgba(192, 86, 33, 0.15);
+    color: var(--accent);
+  }
+
   .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   .btn {
@@ -377,10 +383,7 @@
     transition: all 0.2s ease;
   }
 
-  .wallet-btn:hover {
-    border-color: var(--primary);
-    transform: translateY(-2px);
-  }
+  .wallet-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
 
   .wallet-btn.selected {
     border-color: var(--emerald);
@@ -812,7 +815,7 @@
     <div class="weather-info">
       <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم (10 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
       <span>غزة 15°C • الضفة الغربية 8°C</span>
-      <span class="cloud-pill" id="topCloudStatus">☁️ السحابة: متزامنة مع Firebase</span>
+      <span class="cloud-pill" id="topCloudStatus">☁️ السحابة: جاري الاتصال...</span>
     </div>
     <div class="btn-group">
       <button type="button" class="btn btn-emerald btn-sm" onclick="activateCloudStorage(true)">⚡ مزامنة فورية الآن</button>
@@ -964,7 +967,6 @@
           </div>
         </div>
 
-        <!-- واجهة الدفع الإلكتروني والمحافظ -->
         <div id="customerPaymentGateway" class="payment-gateway-box hidden"></div>
 
         <div class="hero-box">
@@ -978,7 +980,6 @@
           </p>
         </div>
 
-        <!-- Ticket Lookup -->
         <div class="card">
           <div class="card-head">
             <span class="card-title">🔎 واجهة فحص حالة الطلب للزبون برقم التذكرة</span>
@@ -1001,7 +1002,6 @@
           <p id="customerGateMsg" style="font-size:0.9rem;color:var(--muted);margin-top:4px"></p>
         </div>
 
-        <!-- Promoted / Published Products -->
         <div class="card" id="customerProductsCard">
           <div class="card-head">
             <span class="card-title">القطع المنشورة والمروّج لها (بعد اعتماد الشؤون المالية والنشر)</span>
@@ -1010,7 +1010,6 @@
           <div class="grid-3" id="productsGrid"></div>
         </div>
 
-        <!-- Order & Surplus Forms -->
         <div class="grid-2">
           <div class="card" id="orderFormCard">
             <div class="card-head">
@@ -1266,6 +1265,18 @@
   const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
   const FIREBASE_NODE_URL = FIREBASE_DB_URL + "/baddelha_v7_state.json";
 
+  const EMAILJS_DEFAULTS = {
+    autoSendEnabled: true,
+    applyToSurplus: true,
+    provider: "emailjs",
+    publicKey: "2iqnfUvj6FxQvhr0A",
+    serviceId: "service_b3618gj",
+    templateId: "template_qma7ukl",
+    senderName: "منصة بدّلها — البوابة الرسمية",
+    subjectTemplate: "تذكرة طلبك رقم {{ticketId}} — منصة بدّلها",
+    bodyTemplate: "مرحباً {{customer}}، تم تسجيل طلبك بنجاح برقم تذكرة: {{ticketId}} (النوع: {{kind}}، المنطقة: {{area}}، التفاصيل: {{details}})."
+  };
+
   const WALLET_PROVIDERS = [
     {
       id: "jawwal_pay",
@@ -1463,7 +1474,7 @@
       notifications: [
         {
           id: "NTF-INIT-1",
-          text: "مرحباً بك في منصة «بدّلها» — المزامنة السحابية مفعّلة مع Firebase وبوابة الدفع نشطة.",
+          text: "مرحباً بك في منصة «بدّلها» — إعدادات EmailJS وFirebase مفعّلة وجاهزة.",
           read: false,
           time: "الآن"
         }
@@ -1568,17 +1579,7 @@
           note: "كشف مالي مبدئي مرسل للمدير العام ونائب قائد الفريق."
         }
       ],
-      emailConfig: {
-        autoSendEnabled: false,
-        applyToSurplus: true,
-        provider: "emailjs",
-        publicKey: "",
-        serviceId: "",
-        templateId: "",
-        senderName: "منصة بدّلها — البوابة الرسمية",
-        subjectTemplate: "تذكرة طلبك رقم {{ticketId}} — منصة بدّلها",
-        bodyTemplate: "مرحباً {{customer}}، تم تسجيل طلبك بنجاح برقم تذكرة: {{ticketId}} (النوع: {{kind}}، المنطقة: {{area}}، التفاصيل: {{details}})."
-      },
+      emailConfig: Object.assign({}, EMAILJS_DEFAULTS),
       emailLogs: [],
       staffFeedback: [
         {
@@ -1629,6 +1630,10 @@
       return Object.assign({ active: true }, init, m);
     });
     merged.paymentSettings = Object.assign({}, base.paymentSettings, (rawObj && rawObj.paymentSettings) || {});
+    merged.emailConfig = Object.assign({}, EMAILJS_DEFAULTS, (rawObj && rawObj.emailConfig) || {});
+    if (!merged.emailConfig.publicKey) merged.emailConfig.publicKey = EMAILJS_DEFAULTS.publicKey;
+    if (!merged.emailConfig.serviceId) merged.emailConfig.serviceId = EMAILJS_DEFAULTS.serviceId;
+    if (!merged.emailConfig.templateId) merged.emailConfig.templateId = EMAILJS_DEFAULTS.templateId;
     merged.notifications = Array.isArray(rawObj && rawObj.notifications) ? rawObj.notifications : base.notifications;
     merged.customerSession = Object.assign({}, base.customerSession, (rawObj && rawObj.customerSession) || {});
     merged.logos = Object.assign({}, base.logos, (rawObj && rawObj.logos) || {});
@@ -1645,6 +1650,8 @@
   let selectedWalletId = "jawwal_pay";
   let uploadedReceiptBase64 = "";
 
+  let cloudConnected = false;
+  let cloudStatusDetail = "جاري الاتصال...";
   let cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
   let _isApplyingCloud = false;
 
@@ -1664,7 +1671,6 @@
     window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
-  // حماية تامة: لا يتم إعادة رسم الشاشة تلقائياً إذا كان المستخدم يكتب أو يرفع ملفاً أو فاتح بوابة دفع أو لوحة نشطة
   function isUserBusyOrEditing() {
     const ae = document.activeElement;
     if (ae) {
@@ -1678,42 +1684,79 @@
   }
 
   function renderCloudStatusUI() {
-    const label = `☁️ السحابة: متزامنة (${cloudLastSyncTime || "الآن"})`;
+    const label = cloudConnected
+      ? `☁️ السحابة متصلة (${cloudLastSyncTime})`
+      : `⚠️ السحابة: ${cloudStatusDetail} (${cloudLastSyncTime})`;
     const topEl = document.getElementById("topCloudStatus");
     const mgrEl = document.getElementById("mgrSyncPill");
-    if (topEl) topEl.textContent = label;
-    if (mgrEl) mgrEl.textContent = label;
+    if (topEl) {
+      topEl.textContent = label;
+      topEl.classList.toggle("warn", !cloudConnected);
+    }
+    if (mgrEl) {
+      mgrEl.textContent = label;
+    }
+  }
+
+  // نسخة خفيفة للسحابة بدون صور Base64 ضخمة لتجنب تعليق أو فشل الطلب على الجوال
+  function buildCloudPayload() {
+    const leanWorkflow = (data.workflowItems || []).map(w => {
+      const copy = Object.assign({}, w);
+      if (copy.paymentReceiptImg && copy.paymentReceiptImg.length > 25000) {
+        copy.paymentReceiptImg = "";
+      }
+      return copy;
+    });
+    const leanLogos = Object.assign({}, data.logos || {});
+    if (leanLogos.baddelhaUpload && leanLogos.baddelhaUpload.length > 25000) leanLogos.baddelhaUpload = "";
+    if (leanLogos.collegeUpload && leanLogos.collegeUpload.length > 25000) leanLogos.collegeUpload = "";
+    if (leanLogos.gateBgUpload && leanLogos.gateBgUpload.length > 25000) leanLogos.gateBgUpload = "";
+
+    return Object.assign({}, data, {
+      workflowItems: leanWorkflow,
+      logos: leanLogos
+    });
   }
 
   async function pushStateToFirebase(silent = true) {
-    if (_isApplyingCloud) return;
-    renderCloudStatusUI();
+    if (_isApplyingCloud) return false;
     try {
       const res = await fetch(FIREBASE_NODE_URL, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
+        body: JSON.stringify(buildCloudPayload())
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
+      cloudConnected = true;
+      cloudStatusDetail = "متصل بالسحابة";
       cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
       renderCloudStatusUI();
-      if (!silent) toast("تمت المزامنة السحابية مع Firebase بنجاح.");
+      if (!silent) toast("تم الحفظ والمزامنة مع Firebase بنجاح.");
+      return true;
     } catch (e) {
+      cloudConnected = false;
+      cloudStatusDetail = "محلي فقط — " + (e && e.message ? e.message : "تعذر الاتصال");
       cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
       renderCloudStatusUI();
-      if (!silent) toast("تم الحفظ المحلي الفوري وجارٍ تحديث السحابة.");
+      if (!silent) toast("تعذر الاتصال بالسحابة (" + cloudStatusDetail + ") — البيانات محفوظة محلياً.");
+      return false;
     }
   }
 
-  async function pullLatestFromFirebase() {
-    if (_isApplyingCloud || isUserBusyOrEditing()) return;
+  async function pullLatestFromFirebase(silent = true) {
+    if (_isApplyingCloud || isUserBusyOrEditing()) return false;
     try {
       const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const remote = await res.json();
+      cloudConnected = true;
+      cloudStatusDetail = "متصل بالسحابة";
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+
       if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
         const remoteStr = JSON.stringify(remote);
-        const localStr = JSON.stringify(data);
+        const localStr = JSON.stringify(buildCloudPayload());
         if (remoteStr !== localStr) {
           _isApplyingCloud = true;
           data = normalizeLoadedData(remote);
@@ -1721,20 +1764,32 @@
           renderAll();
           _isApplyingCloud = false;
         }
-        cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
-        renderCloudStatusUI();
+      } else {
+        // أول مرة: رفع البيانات الحالية للعقدة الجديدة
+        await pushStateToFirebase(true);
       }
+      return true;
     } catch (e) {
+      cloudConnected = false;
+      cloudStatusDetail = "محلي فقط — " + (e && e.message ? e.message : "تعذر الجلب");
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
       renderCloudStatusUI();
+      if (!silent) toast("تعذر جلب البيانات من السحابة: " + cloudStatusDetail);
+      return false;
     }
   }
 
   async function activateCloudStorage(showAlert = false) {
     renderCloudStatusUI();
-    await pushStateToFirebase(!showAlert);
-    await pullLatestFromFirebase();
+    const ok = await pushStateToFirebase(!showAlert);
+    await pullLatestFromFirebase(!showAlert);
     if (showAlert) {
-      pushPageNotification("⚡ تمت المزامنة السحابية الآن عبر Firebase.", true);
+      pushPageNotification(
+        ok
+          ? "⚡ تم الاتصال والحفظ في Firebase بنجاح."
+          : "⚠️ تم الحفظ محلياً — تعذر الاتصال المباشر بـ Firebase (" + cloudStatusDetail + ").",
+        true
+      );
     }
   }
 
@@ -1827,7 +1882,6 @@
     }
   }
 
-  // ==================== بوابة الدخول للزبائن ====================
   function enterCustomerFeed(e) {
     e.preventDefault();
     const name = document.getElementById("gateCustName").value.trim();
@@ -1900,7 +1954,6 @@
     }
   }
 
-  // ==================== واجهة الدفع الإلكتروني والمحافظ ====================
   function openPaymentGatewayForTicket(wfId) {
     const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
@@ -2056,7 +2109,6 @@
     `;
   }
 
-  // موافقة الإدارة على طلب التبديل قبل إتاحة الدفع
   function adminApproveSwapRequest(wfId) {
     if (!adminSessionRole) { toast("هذه الصلاحية خاصة بالمدير العام أو نائب قائد الفريق."); return; }
     const item = data.workflowItems.find(w => w.id === wfId);
@@ -2465,16 +2517,16 @@
   }
 
   async function dispatchTicketEmail(wf, recipientEmail) {
-    const cfg = data.emailConfig || {};
+    const cfg = Object.assign({}, EMAILJS_DEFAULTS, data.emailConfig || {});
     const cleanEmail = (recipientEmail || "").trim();
-    const subject = (cfg.subjectTemplate || "تذكرة طلبك رقم {{ticketId}} — منصة بدّلها")
+    const subject = (cfg.subjectTemplate || EMAILJS_DEFAULTS.subjectTemplate)
       .replace(/\{\{ticketId\}\}/g, wf.ticketId)
       .replace(/\{\{customer\}\}/g, wf.customer)
       .replace(/\{\{kind\}\}/g, wf.kind)
       .replace(/\{\{area\}\}/g, wf.area)
       .replace(/\{\{details\}\}/g, wf.details);
 
-    const body = (cfg.bodyTemplate || "تذكرتك: {{ticketId}}")
+    const body = (cfg.bodyTemplate || EMAILJS_DEFAULTS.bodyTemplate)
       .replace(/\{\{ticketId\}\}/g, wf.ticketId)
       .replace(/\{\{customer\}\}/g, wf.customer)
       .replace(/\{\{kind\}\}/g, wf.kind)
@@ -2484,7 +2536,7 @@
     if (!cfg.autoSendEnabled) {
       return {
         status: "disabled_backup_shown",
-        message: "تم عرض التذكرة احتياطياً على الشاشة."
+        message: "الإرسال التلقائي متوقف — تم عرض التذكرة احتياطياً على الشاشة."
       };
     }
     if (!cleanEmail) {
@@ -2495,7 +2547,7 @@
     }
 
     let liveSent = false;
-    let detailMsg = "تم تجهيز القالب وتسجيل التذكرة للبريد (" + cleanEmail + ") مع عرضها احتياطياً على الشاشة.";
+    let detailMsg = "تم تسجيل التذكرة للبريد (" + cleanEmail + ") وعرضها احتياطياً على الشاشة.";
 
     if (cfg.serviceId && cfg.templateId && cfg.publicKey) {
       try {
@@ -2508,7 +2560,7 @@
             user_id: cfg.publicKey,
             template_params: {
               to_email: cleanEmail,
-              from_name: cfg.senderName || "منصة بدّلها",
+              from_name: cfg.senderName || EMAILJS_DEFAULTS.senderName,
               subject: subject,
               message: body,
               ticket_id: wf.ticketId,
@@ -2520,9 +2572,13 @@
         });
         if (res.ok) {
           liveSent = true;
-          detailMsg = "تم إرسال التذكرة تلقائياً إلى البريد (" + cleanEmail + ").";
+          detailMsg = "تم إرسال التذكرة تلقائياً عبر EmailJS إلى البريد (" + cleanEmail + ").";
+        } else {
+          detailMsg = "تم تسجيل التذكرة وعرضها احتياطياً على الشاشة (تحقق من إعدادات القالب في EmailJS).";
         }
-      } catch (err) {}
+      } catch (err) {
+        detailMsg = "تم تسجيل التذكرة وعرضها احتياطياً على الشاشة.";
+      }
     }
 
     data.emailLogs = data.emailLogs || [];
@@ -3600,6 +3656,7 @@
     const totalCost = data.workflowItems.reduce((s, w) => s + Number(w.costPrice || 0), 0);
     const totalSell = data.workflowItems.reduce((s, w) => s + Number(w.sellPrice || 0), 0);
     const netProfit = totalSell - totalCost;
+    const eCfg = Object.assign({}, EMAILJS_DEFAULTS, data.emailConfig || {});
 
     consoleBox.innerHTML = `
       <div class="card">
@@ -3609,7 +3666,7 @@
             <h2 class="card-title" style="margin-top:4px">لوحة التحكم الإدارية وموافقات التبديل وتحليل SWOT</h2>
           </div>
           <div class="btn-group">
-            <span class="pill" id="mgrSyncPill">☁️ السحابة: متزامنة (${esc(cloudLastSyncTime || "الآن")})</span>
+            <span class="pill" id="mgrSyncPill">☁️ السحابة: ${cloudConnected ? "متصلة" : esc(cloudStatusDetail)} (${esc(cloudLastSyncTime)})</span>
             <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
             <button type="button" class="btn btn-teal" onclick="toggleSwot('manager')">
               ${swotVisibleState.manager ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
@@ -3618,6 +3675,9 @@
             <button type="button" class="btn" onclick="exportJsonBackup()">💾 نسخة احتياطية JSON</button>
             <button type="button" class="btn btn-rose" onclick="logoutAdmin()">تسجيل خروج</button>
           </div>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">
+          <strong>رابط قاعدة البيانات السحابية:</strong> <code>${esc(FIREBASE_DB_URL)}</code> — <strong>الحالة:</strong> ${esc(cloudStatusDetail)}
         </div>
         <div class="kpi-grid">
           <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">إجمالي التذاكر في السلسلة</div></div>
@@ -3660,53 +3720,61 @@
 
       <div class="card">
         <div class="card-head">
-          <span class="card-title">✉️ إعدادات إرسال التذكرة تلقائياً بالبريد الإلكتروني (قالب الإيميل)</span>
-          <span class="pill ${(data.emailConfig && data.emailConfig.autoSendEnabled) ? "" : "pill-warn"}">${(data.emailConfig && data.emailConfig.autoSendEnabled) ? "الإرسال التلقائي مفعل" : "الإرسال التلقائي متوقف"}</span>
+          <span class="card-title">✉️ إعدادات إرسال التذكرة تلقائياً بالبريد الإلكتروني (EmailJS)</span>
+          <span class="pill ${eCfg.autoSendEnabled ? "" : "pill-warn"}">${eCfg.autoSendEnabled ? "الإرسال التلقائي مفعل" : "الإرسال التلقائي متوقف"}</span>
         </div>
         <div class="grid-2">
           <div class="form-group">
             <label>تفعيل الإرسال التلقائي للتذكرة بالبريد عند تسجيل الطلب</label>
             <select id="cfgEmailEnabled">
-              <option value="true" ${(data.emailConfig && data.emailConfig.autoSendEnabled) ? "selected" : ""}>مفعل — إرسال تلقائي لبريد الزبون</option>
-              <option value="false" ${!(data.emailConfig && data.emailConfig.autoSendEnabled) ? "selected" : ""}>متوقف — عرض احتياطي على الشاشة فقط</option>
+              <option value="true" ${eCfg.autoSendEnabled ? "selected" : ""}>مفعل — إرسال تلقائي لبريد الزبون</option>
+              <option value="false" ${!eCfg.autoSendEnabled ? "selected" : ""}>متوقف — عرض احتياطي على الشاشة فقط</option>
             </select>
           </div>
           <div class="form-group">
             <label>تطبيق الإرسال التلقائي أيضاً على تذاكر الفائض</label>
             <select id="cfgEmailSurplus">
-              <option value="true" ${(!data.emailConfig || data.emailConfig.applyToSurplus !== false) ? "selected" : ""}>نعم — يشمل الطلبات والفائض</option>
-              <option value="false" ${(data.emailConfig && data.emailConfig.applyToSurplus === false) ? "selected" : ""}>الطلبات فقط</option>
+              <option value="true" ${eCfg.applyToSurplus !== false ? "selected" : ""}>نعم — يشمل الطلبات والفائض</option>
+              <option value="false" ${eCfg.applyToSurplus === false ? "selected" : ""}>الطلبات فقط</option>
             </select>
           </div>
           <div class="form-group">
             <label>اسم المرسل الظاهر في الرسالة</label>
-            <input type="text" id="cfgEmailSender" value="${esc((data.emailConfig && data.emailConfig.senderName) || "منصة بدّلها — البوابة الرسمية")}" />
+            <input type="text" id="cfgEmailSender" value="${esc(eCfg.senderName)}" />
           </div>
           <div class="form-group">
             <label>عنوان البريد / Subject Template</label>
-            <input type="text" id="cfgEmailSubject" value="${esc((data.emailConfig && data.emailConfig.subjectTemplate) || "تذكرة طلبك رقم {{ticketId}} — منصة بدّلها")}" />
+            <input type="text" id="cfgEmailSubject" value="${esc(eCfg.subjectTemplate)}" />
           </div>
           <div class="form-group">
-            <label>EmailJS Public Key (اختياري للإرسال المباشر)</label>
-            <input type="text" id="cfgEmailPubKey" value="${esc((data.emailConfig && data.emailConfig.publicKey) || "")}" placeholder="مثال: user_xxxxxxxxx" />
+            <label>EmailJS Public Key</label>
+            <input type="text" id="cfgEmailPubKey" value="${esc(eCfg.publicKey)}" placeholder="2iqnfUvj6FxQvhr0A" />
           </div>
           <div class="form-group">
             <label>EmailJS Service ID / Template ID</label>
             <div style="display:flex;gap:8px">
-              <input type="text" id="cfgEmailServiceId" value="${esc((data.emailConfig && data.emailConfig.serviceId) || "")}" placeholder="Service ID" />
-              <input type="text" id="cfgEmailTemplateId" value="${esc((data.emailConfig && data.emailConfig.templateId) || "")}" placeholder="Template ID" />
+              <input type="text" id="cfgEmailServiceId" value="${esc(eCfg.serviceId)}" placeholder="service_b3618gj" />
+              <input type="text" id="cfgEmailTemplateId" value="${esc(eCfg.templateId)}" placeholder="template_qma7ukl" />
             </div>
           </div>
         </div>
         <div class="form-group">
           <label>قالب نص الرسالة (يدعم المتغيرات: {{ticketId}}، {{customer}}، {{kind}}، {{area}}، {{details}})</label>
-          <textarea id="cfgEmailBody">${esc((data.emailConfig && data.emailConfig.bodyTemplate) || "مرحباً {{customer}}، تم تسجيل طلبك بنجاح برقم تذكرة: {{ticketId}} (النوع: {{kind}}، المنطقة: {{area}}، التفاصيل: {{details}}).")}</textarea>
+          <textarea id="cfgEmailBody">${esc(eCfg.bodyTemplate)}</textarea>
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-primary" onclick="saveEmailSettings()">💾 حفظ إعدادات وقالب البريد</button>
           <button type="button" class="btn btn-teal btn-sm" onclick="testEmailTemplatePreview()">👁️ معاينة القالب</button>
         </div>
         <div id="emailTemplatePreviewBox" class="ticket-box hidden" style="margin-top:10px"></div>
+        ${(data.emailLogs && data.emailLogs.length) ? `
+          <div style="margin-top:12px">
+            <strong style="font-size:0.86rem;color:var(--primary)">سجل إرسال البريد الأخير:</strong>
+            <ul class="log-list">
+              ${data.emailLogs.slice(0, 5).map(l => `<li>• [${esc(l.sentAt)}] تذكرة ${esc(l.ticketId)} إلى ${esc(l.toEmail)} — ${esc(l.note)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
       </div>
 
       <div class="card">
@@ -3849,12 +3917,12 @@
       autoSendEnabled: document.getElementById("cfgEmailEnabled").value === "true",
       applyToSurplus: document.getElementById("cfgEmailSurplus").value === "true",
       provider: "emailjs",
-      senderName: document.getElementById("cfgEmailSender").value.trim() || "منصة بدّلها",
-      subjectTemplate: document.getElementById("cfgEmailSubject").value.trim() || "تذكرة رقم {{ticketId}}",
-      publicKey: document.getElementById("cfgEmailPubKey").value.trim(),
-      serviceId: document.getElementById("cfgEmailServiceId").value.trim(),
-      templateId: document.getElementById("cfgEmailTemplateId").value.trim(),
-      bodyTemplate: document.getElementById("cfgEmailBody").value.trim()
+      senderName: document.getElementById("cfgEmailSender").value.trim() || EMAILJS_DEFAULTS.senderName,
+      subjectTemplate: document.getElementById("cfgEmailSubject").value.trim() || EMAILJS_DEFAULTS.subjectTemplate,
+      publicKey: document.getElementById("cfgEmailPubKey").value.trim() || EMAILJS_DEFAULTS.publicKey,
+      serviceId: document.getElementById("cfgEmailServiceId").value.trim() || EMAILJS_DEFAULTS.serviceId,
+      templateId: document.getElementById("cfgEmailTemplateId").value.trim() || EMAILJS_DEFAULTS.templateId,
+      bodyTemplate: document.getElementById("cfgEmailBody").value.trim() || EMAILJS_DEFAULTS.bodyTemplate
     };
     saveData();
     syncVisibility();
@@ -3949,15 +4017,14 @@
   resizeCanvas();
   renderAll();
   loopRain();
-  activateCloudStorage(false);
+  pullLatestFromFirebase(true);
 
-  // جلب آمن للتحديثات من Firebase عند عدم انشغال المستخدم أو الكتابة (دون إغلاق أي صفحة أو نافذة)
   setInterval(() => {
-    pullLatestFromFirebase();
-  }, 4000);
+    pullLatestFromFirebase(true);
+  }, 4500);
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) pullLatestFromFirebase();
+    if (!document.hidden) pullLatestFromFirebase(true);
   });
 </script>
 </body>
