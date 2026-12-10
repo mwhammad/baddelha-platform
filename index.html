@@ -1,0 +1,4027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بدّلها — نظام التشغيل الرسمي وبوابة الدفع الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef3f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f4c5c;
+    --primary-2: #1b6b7d;
+    --accent: #c05621;
+    --emerald: #15803d;
+    --rose: #be123c;
+    --indigo: #3730a3;
+    --teal: #0f766e;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    --hero-bg: linear-gradient(120deg, #0f4c5c 0%, #16324f 65%, #1e293b 100%);
+  }
+
+  [data-theme="dark"] {
+    --bg: #070c16;
+    --surface: #0f172a;
+    --surface-2: #162038;
+    --surface-3: #1e2c4a;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-2: #7dd3fc;
+    --accent: #fb923c;
+    --emerald: #4ade80;
+    --rose: #fb7185;
+    --indigo: #818cf8;
+    --teal: #2dd4bf;
+    --border: #243452;
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    --hero-bg: linear-gradient(120deg, #0c2d48 0%, #0f172a 65%, #111827 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Cairo", "Tajawal", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  #rainCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .app-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 16px 48px;
+  }
+
+  .utility-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .weather-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .weather-tag {
+    background: rgba(15, 76, 92, 0.12);
+    color: var(--primary);
+    border: 1px solid rgba(15, 76, 92, 0.25);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+  }
+
+  .cloud-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    border: 1px solid rgba(21, 128, 61, 0.35);
+    background: rgba(21, 128, 61, 0.15);
+    color: var(--emerald);
+  }
+
+  .cloud-pill.warn {
+    border-color: rgba(192, 86, 33, 0.45);
+    background: rgba(192, 86, 33, 0.15);
+    color: var(--accent);
+  }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+
+  .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+  .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary { background: var(--primary); color: #fff; border: none; }
+  .btn-accent { background: var(--accent); color: #fff; border: none; }
+  .btn-emerald { background: var(--emerald); color: #fff; border: none; }
+  .btn-rose { background: var(--rose); color: #fff; border: none; }
+  .btn-indigo { background: var(--indigo); color: #fff; border: none; }
+  .btn-teal { background: var(--teal); color: #fff; border: none; }
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+  .mast-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mast-grid {
+    display: grid;
+    grid-template-columns: 165px 1fr 165px;
+    gap: 16px;
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .mast-grid { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  .logo-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 120px;
+  }
+
+  .logo-box img { max-width: 72px; max-height: 72px; object-fit: contain; border-radius: 8px; }
+  .logo-label { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-align: center; line-height: 1.3; }
+  .mast-center { text-align: center; }
+  .mast-uni { font-size: 1.42rem; font-weight: 900; color: var(--primary); }
+  .mast-sub { font-size: 0.88rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .mast-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .mast-tag {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .verse-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  @keyframes multiCycleBorder {
+    0%   { border-color: #facc15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.55), inset 0 0 18px rgba(250, 204, 21, 0.22); }
+    16%  { border-color: #ef4444; box-shadow: 0 0 24px rgba(239, 68, 68, 0.55), inset 0 0 18px rgba(239, 68, 68, 0.22); }
+    33%  { border-color: #22c55e; box-shadow: 0 0 24px rgba(34, 197, 94, 0.55), inset 0 0 18px rgba(34, 197, 94, 0.22); }
+    50%  { border-color: #3b82f6; box-shadow: 0 0 24px rgba(59, 130, 246, 0.55), inset 0 0 18px rgba(59, 130, 246, 0.22); }
+    66%  { border-color: #090d16; box-shadow: 0 0 24px rgba(9, 13, 22, 0.75), inset 0 0 18px rgba(9, 13, 22, 0.35); }
+    83%  { border-color: #ffffff; box-shadow: 0 0 24px rgba(255, 255, 255, 0.65), inset 0 0 18px rgba(255, 255, 255, 0.22); }
+    100% { border-color: #facc15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.55), inset 0 0 18px rgba(250, 204, 21, 0.22); }
+  }
+
+  @keyframes multiCycleText {
+    0%   { color: #facc15; }
+    16%  { color: #f87171; }
+    33%  { color: #4ade80; }
+    50%  { color: #60a5fa; }
+    66%  { color: #cbd5e1; }
+    83%  { color: #ffffff; }
+    100% { color: #facc15; }
+  }
+
+  .arch-gate-hero {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 4px solid #facc15;
+    animation: multiCycleBorder 6s linear infinite;
+    box-shadow: var(--shadow);
+  }
+
+  .arch-gate-bg {
+    position: relative;
+    min-height: 520px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 20px 24px;
+  }
+
+  .arch-gate-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 15, 28, 0.72) 0%, rgba(10, 24, 42, 0.64) 50%, rgba(6, 15, 28, 0.84) 100%);
+    z-index: 0;
+  }
+
+  .arch-gate-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  .arch-top-corners {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .arch-corner-badge {
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(6px);
+    border: 2px solid #facc15;
+    animation: multiCycleBorder 6s linear infinite;
+    border-radius: 16px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    max-width: 340px;
+  }
+
+  .arch-corner-badge img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 3px;
+  }
+
+  .arch-center-wrap {
+    max-width: 560px;
+    margin: 14px auto 0;
+    background: rgba(11, 20, 36, 0.86);
+    backdrop-filter: blur(8px);
+    border: 3px solid #facc15;
+    animation: multiCycleBorder 6s linear infinite;
+    border-top-left-radius: 230px;
+    border-top-right-radius: 230px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    padding: 34px 24px 24px;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .arch-cycle-title {
+    font-size: 1.48rem;
+    font-weight: 900;
+    animation: multiCycleText 6s linear infinite;
+    margin-bottom: 4px;
+  }
+
+  .arch-sub-en {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.3px;
+    margin-bottom: 14px;
+  }
+
+  .arch-form-grid { text-align: right; }
+
+  .arch-input {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #0f172a !important;
+    border: 2px solid rgba(250, 204, 21, 0.85) !important;
+    font-weight: 700;
+  }
+
+  .arch-label { color: #f8fafc !important; }
+
+  .customer-session-bar {
+    background: var(--surface);
+    border: 2px solid var(--emerald);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .payment-gateway-box {
+    background: var(--surface);
+    border: 2.5px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .wallet-btn {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+    transition: all 0.2s ease;
+  }
+
+  .wallet-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+  .wallet-btn.selected {
+    border-color: var(--emerald);
+    background: rgba(21, 128, 61, 0.1);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.18);
+  }
+
+  .wallet-logo-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 4px;
+  }
+
+  .wallet-transfer-panel {
+    background: var(--surface-2);
+    border: 2px dashed var(--emerald);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .receipt-thumb {
+    max-width: 220px;
+    max-height: 160px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .page-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .page-btn {
+    flex: 1;
+    min-width: 195px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .page-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .page-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  .hero-box {
+    background: var(--hero-bg);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid var(--surface-3);
+  }
+
+  .card-title { font-size: 1.12rem; font-weight: 900; color: var(--primary); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: rgba(21, 128, 61, 0.14);
+    color: var(--emerald);
+  }
+
+  .pill-warn { background: rgba(192, 86, 33, 0.15); color: var(--accent); }
+  .pill-info { background: rgba(15, 76, 92, 0.15); color: var(--primary); }
+  .pill-rose { background: rgba(190, 18, 60, 0.15); color: var(--rose); }
+  .pill-indigo { background: rgba(55, 48, 163, 0.15); color: var(--indigo); }
+  .pill-teal { background: rgba(15, 118, 110, 0.15); color: var(--teal); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .quick-gate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .quick-gate-btn {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    text-align: right;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .quick-gate-btn:hover {
+    border-color: var(--primary);
+    background: rgba(15, 76, 92, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .form-group { margin-bottom: 10px; }
+  label { display: block; font-size: 0.83rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  textarea { min-height: 68px; resize: vertical; }
+
+  .tbl-input {
+    padding: 6px 8px;
+    font-size: 0.84rem;
+    border-radius: 8px;
+    min-width: 85px;
+  }
+
+  .item-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .item-img { width: 100%; height: 162px; object-fit: cover; background: var(--surface-3); }
+  .item-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+  .ticket-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--emerald);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+
+  .customer-portal-box {
+    background: var(--surface-2);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .task-banner {
+    background: var(--surface-2);
+    border-right: 5px solid var(--primary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .dispatch-panel {
+    background: var(--surface);
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+
+  .template-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 8px;
+  }
+
+  .chip-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .chip-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .alert-box {
+    background: rgba(21, 128, 61, 0.1);
+    border: 1.5px solid var(--emerald);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+  }
+
+  .return-alert-box {
+    background: rgba(190, 18, 60, 0.09);
+    border: 1.5px solid var(--rose);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+  }
+
+  .page-notif-banner {
+    background: rgba(15, 76, 92, 0.08);
+    border: 1.5px solid var(--primary);
+    border-radius: 14px;
+    padding: 11px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .notif-feed {
+    display: grid;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+
+  .notif-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--muted);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .notif-row.unread {
+    border-right-color: var(--emerald);
+    background: rgba(21, 128, 61, 0.06);
+  }
+
+  .swot-box {
+    background: var(--surface-2);
+    border: 1.5px solid var(--teal);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+
+  .swot-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .swot-s { border-top: 4px solid var(--emerald); }
+  .swot-w { border-top: 4px solid var(--rose); }
+  .swot-o { border-top: 4px solid var(--primary); }
+  .swot-t { border-top: 4px solid var(--accent); }
+
+  .pipeline-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .step-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .step-badge.done { background: rgba(21, 128, 61, 0.14); color: var(--emerald); border-color: var(--emerald); }
+  .step-badge.current { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .step-badge.returned { background: rgba(190, 18, 60, 0.15); color: var(--rose); border-color: var(--rose); }
+
+  .log-list {
+    list-style: none;
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    font-size: 0.81rem;
+    color: var(--muted);
+  }
+  .log-list li { padding: 3px 0; }
+
+  .maintenance-card {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: right; vertical-align: middle; }
+  th { background: var(--primary); color: #fff; font-weight: 800; }
+  [data-theme="dark"] th { background: #1e293b; color: #38bdf8; }
+  tr:nth-child(even) td { background: var(--surface-2); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .kpi-val { font-size: 1.22rem; font-weight: 900; color: var(--primary); }
+  .kpi-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 99;
+    background: #0f172a;
+    color: #fff;
+    border-right: 4px solid #4ade80;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: var(--shadow);
+  }
+
+  .site-footer {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .idea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .idea-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<canvas id="rainCanvas"></canvas>
+<div id="toast" class="toast hidden"></div>
+
+<div class="app-wrap">
+  <!-- Top Bar -->
+  <div class="utility-bar">
+    <div class="weather-info">
+      <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم (10 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
+      <span>غزة 15°C • الضفة الغربية 8°C</span>
+      <span class="cloud-pill" id="topCloudStatus">☁️ السحابة: جاري الاتصال...</span>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-emerald btn-sm" onclick="activateCloudStorage(true)">⚡ مزامنة فورية الآن</button>
+      <button type="button" class="btn" id="themeLight" onclick="setTheme('light')">☀️ فاتح</button>
+      <button type="button" class="btn" id="themeDark" onclick="setTheme('dark')">🌙 داكن</button>
+      <button type="button" class="btn" id="themeSystem" onclick="setTheme('system')">💻 حسب النظام</button>
+      <button type="button" class="btn btn-teal" onclick="openIdeaModal()">💡 الفكرة العامة</button>
+      <button type="button" class="btn active" id="rainBtn" onclick="toggleRain()">💧 المطر: مفعل</button>
+      <button type="button" class="btn btn-accent" id="mgrQuickLoginBtn" onclick="openManagerLoginPage()">🔐 دخول المدير / النائب</button>
+    </div>
+  </div>
+
+  <!-- Official Header -->
+  <header class="mast-header">
+    <div class="mast-grid">
+      <div class="logo-box" id="rightLogoBox"></div>
+      <div class="mast-center">
+        <div class="mast-uni">الكلية الجامعية للعلوم التطبيقية</div>
+        <div class="mast-sub">University College of Applied Sciences • منصة «بدّلها» للتبادل الذكي</div>
+        <div class="mast-tags">
+          <span class="mast-tag">مساق: ريادة الأعمال (الفصل الأول 2026 / 2027 م)</span>
+          <span class="mast-tag">إشراف الدكتور الفاضل / سامي أبو شمالة</span>
+        </div>
+      </div>
+      <div class="logo-box" id="leftLogoBox"></div>
+    </div>
+    <div class="verse-bar">
+      <div style="font-weight:900;color:var(--primary)">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div style="font-size:0.88rem;color:var(--muted)">
+        إِذَا جَمَحَ الفِكْرُ نَحْوَ العُلا ... أَتَاكَ النَّجَاحُ بِمَا قَدْ حَلا &nbsp;|&nbsp;
+        وَإِنَّ ابْتِكَارَ الفَتَى فِي الحَيَاةِ ... يُنِيرُ الدُّرُوبَ وَيَبْنِي المَلا
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعارات داخل الصفحة -->
+  <div id="pageNotifBanner" class="page-notif-banner">
+    <div style="flex:1;min-width:240px">
+      <span class="pill pill-info">🔔 إشعارات داخل الصفحة (<span id="unreadNotifCount">0</span> جديد)</span>
+      <strong id="latestNotifText" style="margin-right:8px;font-size:0.9rem">جاري تحميل الإشعارات...</strong>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-sm" onclick="toggleNotificationsPanel()">📋 عرض / إخفاء قائمة الإشعارات</button>
+      <button type="button" class="btn btn-emerald btn-sm" onclick="markAllNotificationsRead()">✓ تحديد الكل كمقروء</button>
+    </div>
+  </div>
+
+  <div id="pageNotificationsCard" class="card hidden">
+    <div class="card-head">
+      <span class="card-title">🔔 مركز الإشعارات داخل الصفحة</span>
+      <div class="btn-group">
+        <button type="button" class="btn btn-sm" onclick="markAllNotificationsRead()">تحديد الكل كمقروء</button>
+        <button type="button" class="btn btn-rose btn-sm" onclick="clearAllNotifications()">مسح الإشعارات</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div style="flex:1;min-width:220px">
+        <input type="text" id="customPageNotifInput" placeholder="اكتب إشعاراً يظهر مباشرة داخل الصفحة..." />
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="sendCustomPageNotification()">إرسال إشعار داخل الصفحة</button>
+    </div>
+    <div id="pageNotificationsList" class="notif-feed"></div>
+  </div>
+
+  <!-- Maintenance Wall -->
+  <section id="maintenanceWall" class="hidden">
+    <div class="maintenance-card">
+      <span class="pill pill-warn" style="font-size:0.9rem;padding:5px 14px">🛠️ المنصة في وضع الصيانة حالياً</span>
+      <h1 id="maintTitleText" style="font-size:1.5rem;color:var(--primary);margin:10px 0 6px">منصة «بدّلها» قيد الصيانة والتحديث الفني</h1>
+      <p id="maintMessageText" style="max-width:680px;margin:0 auto 16px;color:var(--muted);font-size:0.95rem">
+        نعمل حالياً على إجراء صيانة وتحديثات دورية لضمان أفضل خدمة لأسرنا الكريمة.
+      </p>
+      <div class="btn-group" style="justify-content:center">
+        <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة سحابية فورية</button>
+        <button type="button" class="btn btn-accent" onclick="openManagerLoginPage()">🔐 دخول المدير العام أو النائب لتشغيل المنصة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Normal Site -->
+  <div id="normalSiteContainer">
+    <nav class="page-bar">
+      <button type="button" class="page-btn active" id="tabCustomer" onclick="openPage('customer')">
+        <span>🛍️ واجهة الزبائن والطلبات والدفع</span>
+        <span>←</span>
+      </button>
+      <button type="button" class="page-btn" id="tabAbout" onclick="openPage('about')">
+        <span>📖 المسار التسلسلي والمهام السبعة</span>
+        <span>←</span>
+      </button>
+      <button type="button" class="page-btn" id="tabPortal" onclick="openPage('portal')">
+        <span>👥 دخول المسؤولين والأعضاء</span>
+        <span>←</span>
+      </button>
+      <button type="button" class="page-btn" id="tabManager" onclick="openPage('manager')">
+        <span>🛡️ دخول المدير والنائب والإدارة</span>
+        <span>←</span>
+      </button>
+    </nav>
+
+    <!-- ==================== PAGE 1: CUSTOMER INTERFACE ==================== -->
+    <section id="pageCustomer">
+      <div id="customerGatePortal" class="arch-gate-hero">
+        <div id="archGateBgEl" class="arch-gate-bg">
+          <div class="arch-gate-overlay"></div>
+          <div class="arch-gate-content">
+            <div class="arch-top-corners">
+              <div class="arch-corner-badge" id="gateRightBadge"></div>
+              <div class="arch-corner-badge" id="gateLeftBadge"></div>
+            </div>
+
+            <div class="arch-center-wrap">
+              <div class="arch-cycle-title">الكلية الجامعية للعلوم التطبيقية</div>
+              <div class="arch-sub-en">University College of Applied Sciences</div>
+              <div style="font-size:0.9rem;font-weight:800;color:#fbbf24;margin-bottom:12px">
+                بوابة الدخول إلى صفحة الإعلانات والمنشورات — منصة «بدّلها»
+              </div>
+
+              <form onsubmit="enterCustomerFeed(event)" class="arch-form-grid">
+                <div class="form-group">
+                  <label class="arch-label">الاسم الكامل</label>
+                  <input type="text" id="gateCustName" class="arch-input" required placeholder="اكتب اسمك الكامل..." />
+                </div>
+                <div class="form-group">
+                  <label class="arch-label">رقم الجوال</label>
+                  <input type="tel" id="gateCustPhone" class="arch-input" required placeholder="059..." />
+                </div>
+                <div class="form-group">
+                  <label class="arch-label">البريد الإلكتروني</label>
+                  <input type="email" id="gateCustEmail" class="arch-input" required placeholder="example@mail.com" />
+                </div>
+                <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;padding:10px 16px;font-size:0.95rem;margin-top:6px">
+                  دخول إلى صفحة الإعلانات والمنشورات ←
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="customerMainFeed" class="hidden">
+        <div id="customerSessionBar" class="customer-session-bar">
+          <div>
+            <span class="pill">👤 زبون مسجل الدخول</span>
+            <strong id="activeCustSummary" style="margin-right:8px;font-size:0.9rem"></strong>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm" onclick="editCustomerSession()">✏️ تعديل بيانات الدخول</button>
+          </div>
+        </div>
+
+        <div id="customerPaymentGateway" class="payment-gateway-box hidden"></div>
+
+        <div class="hero-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+            <div style="font-size:0.82rem;font-weight:800;color:#fbbf24">شعارنا: لا مستحيل بالأمل — من لا شيء إلى كل شيء</div>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35)" onclick="openIdeaModal()">💡 استعراض الفكرة العامة للمشروع</button>
+          </div>
+          <h1 style="font-size:1.45rem;font-weight:900;margin:6px 0 8px">بوابة «بدّلها» للشراء الرمزي والاستبدال الذكي والدفع الإلكتروني</h1>
+          <p style="font-size:0.94rem;color:rgba(255,255,255,0.92)">
+            الشراء الرمزي متاح مباشرة للانتقال إلى الدفع الإلكتروني، بينما طلب التبديل يخضع أولاً لموافقة الإدارة قبل إتاحة الدفع.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">🔎 واجهة فحص حالة الطلب للزبون برقم التذكرة</span>
+            <span class="pill pill-info">اكتب رقم التذكرة يدوياً</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">
+            اكتب رقم تذكرتك يدوياً لمعرفة مرحلتها الحالية، وحالة موافقة الإدارة على التبديل، وحالة اعتماد التحويل المالي.
+          </p>
+          <form onsubmit="lookupTicket(event)" style="display:flex;flex-wrap:wrap;gap:10px">
+            <div style="flex:1;min-width:230px">
+              <input type="text" id="ticketLookupInput" required autocomplete="off" placeholder="اكتب رقم التذكرة هنا..." />
+            </div>
+            <button type="submit" class="btn btn-primary">دخول واجهة متابعة التذكرة</button>
+          </form>
+          <div id="ticketLookupResult" class="hidden"></div>
+        </div>
+
+        <div id="customerGateNotice" class="card hidden" style="border-color:var(--accent)">
+          <strong style="color:var(--accent)">تنويه إداري حول صلاحيات الزبائن:</strong>
+          <p id="customerGateMsg" style="font-size:0.9rem;color:var(--muted);margin-top:4px"></p>
+        </div>
+
+        <div class="card" id="customerProductsCard">
+          <div class="card-head">
+            <span class="card-title">القطع المنشورة والمروّج لها (بعد اعتماد الشؤون المالية والنشر)</span>
+            <span class="pill">اضغط على أي قطعة لطلبها</span>
+          </div>
+          <div class="grid-3" id="productsGrid"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" id="orderFormCard">
+            <div class="card-head">
+              <span class="card-title">1. طلب شراء رمزي أو طلب تبديل قطعة</span>
+              <span class="pill pill-warn">الشراء للدفع فوراً • التبديل بعد موافقة الإدارة</span>
+            </div>
+            <form onsubmit="createOrderTicket(event)">
+              <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input type="text" id="ordName" required placeholder="مثال: أم محمد" />
+              </div>
+              <div class="form-group">
+                <label>رقم التواصل (جوال / واتساب)</label>
+                <input type="text" id="ordPhone" required placeholder="059..." />
+              </div>
+              <div class="form-group">
+                <label>المنطقة</label>
+                <input type="text" id="ordArea" required placeholder="مثال: دير البلح / النصيرات" />
+              </div>
+              <div class="form-group">
+                <label>نوع الطلب</label>
+                <select id="ordType" onchange="syncOrderPaymentHint()">
+                  <option value="شراء رمزي">شراء بسعر رمزي مخفف (ينتقل للدفع مباشرة)</option>
+                  <option value="تبديل قطعة">تبديل قطعة (يتطلب موافقة الإدارة قبل الدفع)</option>
+                </select>
+              </div>
+              <div id="swapApprovalHint" class="alert-box hidden" style="border-color:var(--accent);background:rgba(192,86,33,0.1)">
+                <strong style="color:var(--accent)">تنبيه طلب التبديل:</strong> سيُسجل طلب التبديل ويُعرض للإدارة لاعتماده؛ وبعد موافقة الإدارة يُتاح لك الانتقال إلى واجهة الدفع.
+              </div>
+              <div class="form-group">
+                <label>قيمة القطعة / المبلغ المطلوب (شيكل)</label>
+                <input type="number" id="ordAmount" required min="0" step="0.5" value="10" />
+              </div>
+              <div class="form-group" id="ordEmailGroup">
+                <label>البريد الإلكتروني لاستقبال التذكرة تلقائياً <span id="ordEmailReqBadge" class="pill pill-info" style="font-size:0.72rem">اختياري</span></label>
+                <input type="email" id="ordEmail" placeholder="example@mail.com" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label>تفاصيل القطعة والمقاس</label>
+                <textarea id="ordDetails" required placeholder="اكتب اسم القطعة المطلوبة والمقاس..."></textarea>
+              </div>
+              <button type="submit" id="ordSubmitBtn" class="btn btn-primary" style="width:100%;justify-content:center">تأكيد طلب الشراء والانتقال للدفع ←</button>
+            </form>
+            <div id="orderReceipt" class="ticket-box hidden"></div>
+          </div>
+
+          <div class="card" id="surplusFormCard">
+            <div class="card-head">
+              <span class="card-title">2. تسليم ملابس أو مستلزمات فائضة</span>
+              <span class="pill">يُصدر رقم تذكرة استلام</span>
+            </div>
+            <form onsubmit="createSurplusTicket(event)">
+              <div class="form-group">
+                <label>اسم الأسرة / المتبرع</label>
+                <input type="text" id="surName" required placeholder="مثال: أبو أحمد" />
+              </div>
+              <div class="form-group">
+                <label>رقم التواصل (جوال / واتساب)</label>
+                <input type="text" id="surPhone" required placeholder="059..." />
+              </div>
+              <div class="form-group">
+                <label>المنطقة وموعد الاستلام المناسب</label>
+                <input type="text" id="surArea" required placeholder="مثال: دير البلح — صباحاً" />
+              </div>
+              <div class="form-group" id="surEmailGroup">
+                <label>البريد الإلكتروني لاستقبال التذكرة (اختياري)</label>
+                <input type="email" id="surEmail" placeholder="example@mail.com" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label>وصف المستلزمات الفائضة</label>
+                <textarea id="surItems" required placeholder="مثال: ملابس أطفال شتوية + حقيبة مدرسية..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-emerald" style="width:100%;justify-content:center">تسجيل الفائض وإصدار رقم التذكرة</button>
+            </form>
+            <div id="surplusReceipt" class="ticket-box hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: ABOUT & SEQUENTIAL ROLES ==================== -->
+    <section id="pageAbout" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">القاعدة التسلسلية الرسمية للمنصة</span>
+          <span class="pill pill-info">مسؤوليات رسمية وإحالات معتمدة</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">
+          كل عضو في الفريق مُعيّن بصفة رسمية بصفته <strong>مسؤولاً</strong> عن مجاله: عند اعتماد التحويل من <strong>مسؤول الشؤون المالية</strong> يتم إبلاغ <strong>مسؤول استقبال الطلبات والتواصل (الاستلام)</strong> لبدء العمل بالطلبية وتمريرها عبر السلسلة.
+        </p>
+        <div class="pipeline-strip">
+          <span class="step-badge done">0. الدفع والتحويل المالي</span>
+          <span class="step-badge">← 1. مسؤول استقبال الطلبات والتواصل</span>
+          <span class="step-badge">← 2. مسؤول الغسيل والتعقيم والتجهيز</span>
+          <span class="step-badge">← 3. مسؤول الفحص وضبط الجودة</span>
+          <span class="step-badge">← 4. مسؤول الشؤون المالية</span>
+          <span class="step-badge">← 5. مسؤول الإعلانات والترويج</span>
+          <span class="step-badge">← 6. مسؤول التسليم وإدارة الفائض</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">الهيكل المسؤول والمهام الرسمية لكافة أفراد المجموعة (7 أفراد)</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم الرباعي</th>
+                <th>الرقم الجامعي</th>
+                <th>الصفة الرسمية / المسؤولية</th>
+                <th>المهام والصلاحيات المحددة</th>
+              </tr>
+            </thead>
+            <tbody id="aboutTeamBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: STAFF PORTAL ==================== -->
+    <section id="pagePortal" class="hidden">
+      <div id="teamLoginCard" class="card" style="max-width:740px;margin:0 auto 16px">
+        <div class="card-head">
+          <span class="card-title">بوابة دخول المسؤولين والأعضاء — منصة «بدّلها»</span>
+          <span class="pill pill-info">الأرقام الجامعية متاحة للدخول السريع</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px">
+          يمكنك الضغط مباشرة على بطاقة المسؤول أو إدخال <strong>الرقم الجامعي</strong> يدوياً لفتح واجهة عملك الرسمية.
+        </p>
+        <form onsubmit="loginTeamMember(event)">
+          <div class="form-group">
+            <label>الرقم الجامعي للمسؤول / العضو</label>
+            <input type="password" id="teamPassInput" required placeholder="أدخل الرقم الجامعي..." />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">دخول إلى واجهة المسؤول</button>
+        </form>
+
+        <div style="margin-top:14px">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--primary)">أزرار الدخول السريع بالأرقام الجامعية للمسؤولين:</div>
+          <div class="quick-gate-grid">
+            <button type="button" class="quick-gate-btn" onclick="quickLoginStaff('120265660')">
+              <strong style="color:var(--primary)">مسؤول استقبال الطلبات والتواصل</strong>
+              <div style="font-size:0.78rem;color:var(--muted)">محمد عادل محمود أبو جامع • <code>120265660</code></div>
+            </button>
+            <button type="button" class="quick-gate-btn" onclick="quickLoginStaff('120250751')">
+              <strong style="color:var(--primary)">مسؤول الغسيل والتعقيم والتجهيز</strong>
+              <div style="font-size:0.78rem;color:var(--muted)">يامن ريمين أبو الكاس • <code>120250751</code></div>
+            </button>
+            <button type="button" class="quick-gate-btn" onclick="quickLoginStaff('120253576')">
+              <strong style="color:var(--primary)">مسؤول الفحص وضبط الجودة</strong>
+              <div style="font-size:0.78rem;color:var(--muted)">محمود محمد عبدالله الشافعي • <code>120253576</code></div>
+            </button>
+            <button type="button" class="quick-gate-btn" onclick="quickLoginStaff('120257563')">
+              <strong style="color:var(--primary)">مسؤول الشؤون المالية</strong>
+              <div style="font-size:0.78rem;color:var(--muted)">أحمد علي زياد حامد • <code>120257563</code></div>
+            </button>
+            <button type="button" class="quick-gate-btn" onclick="quickLoginStaff('120243510')">
+              <strong style="color:var(--primary)">مسؤول الإعلانات والترويج</strong>
+              <div style="font-size:0.78rem;color:var(--muted)">مؤيد محمد عاطف صرصور • <code>120243510</code></div>
+            </button>
+            <button type="button" class="quick-gate-btn" onclick="quickLoginStaff('120234780')">
+              <strong style="color:var(--primary)">نائب القائد / مسؤول التسليم والفائض</strong>
+              <div style="font-size:0.78rem;color:var(--muted)">محمد طلعت صالح الدغمه • <code>120234780</code></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="teamWorkspace" class="hidden"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: MANAGER & DEPUTY LOGIN + ADMIN CONSOLE ==================== -->
+    <section id="pageManager" class="hidden">
+      <div id="managerLoginCard" class="card" style="max-width:680px;margin:0 auto 16px">
+        <div class="card-head">
+          <span class="card-title">🔐 بوابة دخول المدير العام ونائب قائد الفريق</span>
+          <span class="pill pill-warn">صلاحيات إدارية وموافقات التبديل</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px">
+          أدخل كلمة السر الخاصة بالمدير العام أو الرقم الجامعي لنائب قائد الفريق (`120234780`)، أو استخدم زر الدخول السريع للنائب.
+        </p>
+        <form onsubmit="loginManagerOrDeputy(event)">
+          <div class="form-group">
+            <label>كلمة السر الخاصة بالمدير العام أو الرقم الجامعي للنائب</label>
+            <input type="password" id="managerPassInput" required placeholder="أدخل كلمة السر أو الرقم الجامعي للنائب..." />
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center">دخول لوحة الإدارة</button>
+        </form>
+        <div class="quick-gate-grid" style="margin-top:12px">
+          <button type="button" class="quick-gate-btn" onclick="quickLoginAdmin('deputy')">
+            <strong style="color:var(--accent)">دخول نائب قائد الفريق (محمد الدغمه)</strong>
+            <div style="font-size:0.78rem;color:var(--muted)">الرقم الجامعي: <code>120234780</code> • صلاحيات إدارية كاملة</div>
+          </button>
+          <button type="button" class="quick-gate-btn" onclick="document.getElementById('managerPassInput').value='admin2026'; document.getElementById('managerPassInput').focus();">
+            <strong style="color:var(--primary)">تعبئة رمز المدير العام</strong>
+            <div style="font-size:0.78rem;color:var(--muted)">محمد رائد وصفي حمد • إدخال الرمز الإداري</div>
+          </button>
+        </div>
+      </div>
+
+      <div id="managerConsole" class="hidden"></div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div style="font-weight:900;color:var(--primary)">جميع الحقوق محفوظة لدى منصة بدّلها © 2026 / 2027 م</div>
+    <div style="font-size:0.84rem;color:var(--muted)">
+      الكلية الجامعية للعلوم التطبيقية — مساق ريادة الأعمال (إشراف د. سامي أبو شمالة)
+    </div>
+  </footer>
+</div>
+
+<!-- General Idea Modal -->
+<div id="ideaModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeIdeaModal()">
+  <div class="modal-card">
+    <div class="card-head">
+      <div>
+        <span class="pill pill-teal">💡 الفكرة العامة لمنصة «بدّلها»</span>
+        <h2 class="card-title" style="margin-top:4px">من لا شيء إلى كل شيء — تبادل ذكي يحفظ الكرامة ويحمي البيئة</h2>
+      </div>
+      <button type="button" class="btn btn-rose btn-sm" onclick="closeIdeaModal()">✕ إغلاق</button>
+    </div>
+    <p style="font-size:0.92rem;color:var(--muted);margin-bottom:10px">
+      <strong>«بدّلها»</strong> مبادرة ريادية مجتمعية تهدف إلى إطالة عمر الملابس والمستلزمات القابلة لإعادة الاستخدام عبر منظومة متكاملة تجمع بين <strong>الشراء الرمزي المخفف</strong>، <strong>الاستبدال الذكي</strong>، و<strong>تدوير الفائض</strong> بعد إخضاع كل قطعة لمسار تعقيم وفحص وتسعير منضبط.
+    </p>
+    <div class="idea-grid">
+      <div class="idea-box">
+        <strong style="color:var(--primary)">🎯 المشكلة والحل</strong>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:4px">تكدس فائض ملابس ومستلزمات لدى أسر بينما تحتاج أسر أخرى لقطع بأسعار ميسورة؛ تحل «بدّلها» ذلك بآلية واضحة وآمنة تحفظ كرامة الجميع.</p>
+      </div>
+      <div class="idea-box">
+        <strong style="color:var(--emerald)">♻️ الأثر الاجتماعي والبيئي</strong>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:4px">تقليل الهدر والفاقد، دعم الأسر بتكلفة رمزية مدعومة، وبناء نموذج تشغيلي مستدام يوازن بين الأثر المجتمعي والانضباط المالي.</p>
+      </div>
+      <div class="idea-box">
+        <strong style="color:var(--accent)">⚙️ سلسلة المسؤوليات (7 أدوار)</strong>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:4px">دفع واعتماد مالي ← مسؤول الاستقبال والتواصل ← مسؤول الغسيل والتعقيم ← مسؤول الفحص والجودة ← مسؤول الشؤون المالية ← مسؤول الإعلانات ← مسؤول التسليم والفائض.</p>
+      </div>
+    </div>
+    <div class="btn-group" style="margin-top:12px;justify-content:flex-end">
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeIdeaModal();openPage('about')">عرض جدول المسؤولين السبعة</button>
+      <button type="button" class="btn btn-sm" onclick="closeIdeaModal()">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MANAGER_SECRET = "admin2026";
+  const DEPUTY_ID = "120234780";
+  const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
+  const FIREBASE_NODE_URL = FIREBASE_DB_URL + "/baddelha_v7_state.json";
+
+  const EMAILJS_DEFAULTS = {
+    autoSendEnabled: true,
+    applyToSurplus: true,
+    provider: "emailjs",
+    publicKey: "2iqnfUvj6FxQvhr0A",
+    serviceId: "service_b3618gj",
+    templateId: "template_qma7ukl",
+    senderName: "منصة بدّلها — البوابة الرسمية",
+    subjectTemplate: "تذكرة طلبك رقم {{ticketId}} — منصة بدّلها",
+    bodyTemplate: "مرحباً {{customer}}، تم تسجيل طلبك بنجاح برقم تذكرة: {{ticketId}} (النوع: {{kind}}، المنطقة: {{area}}، التفاصيل: {{details}})."
+  };
+
+  const WALLET_PROVIDERS = [
+    {
+      id: "jawwal_pay",
+      name: "جوال بي (Jawwal Pay)",
+      subtitle: "محفظة جوال الإلكترونية",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16a34a"/><path d="M22 42c6 4 14 4 20 0M24 22h16v14H24z" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="29" r="3" fill="#facc15"/></svg>`
+    },
+    {
+      id: "palpay",
+      name: "بال بي (PalPay)",
+      subtitle: "محفظتي / PalPay",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><path d="M22 44V20h13c6 0 10 3.5 10 8.5S41 37 35 37H22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="44" r="5" fill="#facc15"/></svg>`
+    },
+    {
+      id: "bank_palestine",
+      name: "بنك فلسطين (Bank of Palestine)",
+      subtitle: "تطبيق بنكي / تحويل مباشر",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#991b1b"/><polygon points="32,14 48,26 16,26" fill="#fff"/><rect x="20" y="29" width="5" height="15" fill="#fff"/><rect x="29.5" y="29" width="5" height="15" fill="#fff"/><rect x="39" y="29" width="5" height="15" fill="#fff"/><rect x="15" y="46" width="34" height="4" fill="#facc15"/></svg>`
+    },
+    {
+      id: "maltshat",
+      name: "مالتشات (Maltshat)",
+      subtitle: "تحويل مالتشات السريع",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M16 44V22l16 14 16-14v22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="18" r="4" fill="#4ade80"/></svg>`
+    }
+  ];
+
+  const DEFAULT_SVG_BADDELHA = `
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-label="شعار بدّلها">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#0f4c5c" stroke-width="7" stroke-dasharray="145 35"/>
+      <polygon points="84,33 94,51 72,49" fill="#0f4c5c"/>
+      <polygon points="16,67 6,49 28,51" fill="#15803d"/>
+      <rect x="28" y="34" width="44" height="32" rx="8" fill="#0f172a"/>
+      <line x1="37" y1="45" x2="63" y2="45" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="40" y1="56" x2="60" y2="56" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  `;
+
+  const DEFAULT_SVG_COLLEGE = `
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-label="شعار الكلية الجامعية للعلوم التطبيقية">
+      <path d="M22,56 C22,26 52,14 78,24 C62,32 54,44 56,58 C38,54 28,54 22,56 Z" fill="#0f4c5c"/>
+      <path d="M34,66 C48,62 64,66 76,58 C72,78 54,88 38,82 C33,79 31,72 34,66 Z" fill="#15803d"/>
+      <circle cx="76" cy="40" r="8" fill="#c05621"/>
+    </svg>
+  `;
+
+  const DEFAULT_GATE_BG_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e3a5f"/>
+          <stop offset="55%" stop-color="#335c67"/>
+          <stop offset="100%" stop-color="#1d2d44"/>
+        </linearGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e7d7b5"/>
+          <stop offset="100%" stop-color="#cbb282"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#sky)"/>
+      <rect x="260" y="90" width="680" height="610" fill="url(#stone)" opacity="0.92"/>
+      <path d="M360,700 L360,340 Q600,140 840,340 L840,700 Z" fill="#0f172a" opacity="0.72"/>
+      <path d="M345,700 L345,332 Q600,122 855,332 L855,700" fill="none" stroke="#facc15" stroke-width="8"/>
+      <rect x="110" y="250" width="150" height="450" fill="url(#stone)" opacity="0.82"/>
+      <path d="M145,700 L145,420 Q185,350 225,420 L225,700 Z" fill="#0f172a" opacity="0.65"/>
+      <rect x="940" y="250" width="150" height="450" fill="url(#stone)" opacity="0.82"/>
+      <path d="M975,700 L975,420 Q1015,350 1055,420 L1055,700 Z" fill="#0f172a" opacity="0.65"/>
+      <circle cx="130" cy="480" r="85" fill="#15803d" opacity="0.65"/>
+      <circle cx="1070" cy="470" r="95" fill="#15803d" opacity="0.65"/>
+    </svg>
+  `);
+
+  const INITIAL_MEMBERS = [
+    {
+      id: "m1", num: 1, name: "محمد رائد وصفي حمد", studentId: "120257424",
+      role: "المدير العام وقائد الفريق", isManager: true, active: true,
+      task: "القيادة العامة، اعتماد طلبات التبديل قبل الدفع، إدارة وضع الصيانة والتشغيل، ضبط صلاحيات الزبائن، تحديد أرقام الدفع الإلكتروني، تغيير الشعارات، وتعديل المهام.",
+      note: "دخولك كمدير عام يتم من بوابة الإدارة بكلمة السر الإدارية."
+    },
+    {
+      id: "m2", num: 2, name: "محمد طلعت صالح الدغمه", studentId: "120234780",
+      role: "نائب قائد الفريق ومسؤول التسليم وإدارة الفائض", stageKey: "delivery", isDeputy: true, active: true,
+      task: "يمتلك الصلاحيات الإدارية واعتماد طلبات التبديل، ويدير مسؤولية تسليم الطلبات للزبائن وإغلاق التذاكر ومتابعة الفائض.",
+      note: "الدخول متاح برقمه الجامعي 120234780 من بوابة المسؤولين أو بوابة الإدارة."
+    },
+    {
+      id: "m3", num: 3, name: "محمد عادل محمود أبو جامع", studentId: "120265660",
+      role: "مسؤول استقبال الطلبات والتواصل (الاستلام)", stageKey: "reception", active: true,
+      task: "مسؤول استقبال الطلبات وإشعارات اعتماد التحويل من مسؤول الشؤون المالية للبدء بالطلبية، والرد الرسمي على الزبون، وإحالة التذكرة لمسؤول الغسيل والتعقيم والتجهيز.",
+      note: "تصل إليك إشعارات الشؤون المالية فوراً عند اعتماد تحويل الزبون لتباشر العمل بالطلبية."
+    },
+    {
+      id: "m4", num: 4, name: "يامن ريمين أبو الكاس", studentId: "120250751",
+      role: "مسؤول الغسيل والتعقيم والتجهيز", stageKey: "wash", active: true,
+      task: "مسؤول تنفيذ الغسيل والتعقيم والكيّ والتغليف أو الصيانة وإعادة التجهيز، ومعالجة أسباب الإرجاع، وإحالة القطعة لمسؤول الفحص وضبط الجودة.",
+      note: "تظهر لك إشعارات الفحص سواء بالاعتماد أو بالإرجاع مع ذكر السبب."
+    },
+    {
+      id: "m5", num: 5, name: "محمود محمد عبدالله الشافعي", studentId: "120253576",
+      role: "مسؤول الفحص وضبط الجودة", stageKey: "inspect", active: true,
+      task: "مسؤول الفحص واعتماد الجودة أو إرجاع القطعة لمسؤول الغسيل والتعقيم والتجهيز مع بيان السبب، ثم إحالة القطعة المعتمدة لمسؤول الشؤون المالية.",
+      note: "قرارك الرسمي يحدّث مسار التذكرة ويُشعر مسؤول الغسيل والتعقيم فوراً."
+    },
+    {
+      id: "m6", num: 6, name: "أحمد علي زياد حامد", studentId: "120257563",
+      role: "مسؤول الشؤون المالية", stageKey: "finance", active: true,
+      task: "مسؤول ضبط أرقام الدفع على الأزرار، ومراجعة إيصالات التحويل واعتمادها وإبلاغ مسؤول الاستلام، وتحديد التكلفة والبيع وصافي الربح وتصدير كشف Excel.",
+      note: "يمكنك تعديل أرقام التحويل ومراجعة إيصالات الدفع واعتمادها فوراً لمسؤول الاستلام."
+    },
+    {
+      id: "m7", num: 7, name: "مؤيد محمد عاطف صرصور", studentId: "120243510",
+      role: "مسؤول الإعلانات والترويج", stageKey: "promo", active: true,
+      task: "مسؤول صياغة ونشر الإعلانات والترويج للقطع المعتمدة بالسعر المحدد من مسؤول الشؤون المالية، وإحالة الطلب لمسؤول التسليم وإدارة الفائض.",
+      note: "السعر المعتمد من مسؤول الشؤون المالية يُنقل تلقائياً مع القطعة عند النشر."
+    }
+  ];
+
+  const READY_TEMPLATES = {
+    receptionReply: [
+      "تم تأكيد وصول الحوالة واعتماد طلبك، وجارٍ تجهيز القطعة وتحويلها لمسؤول الغسيل والتعقيم والتجهيز.",
+      "تم استلام طلبك بنجاح، وجارٍ تحويله إلى مسؤول الغسيل والتعقيم والتجهيز قبل الفحص.",
+      "تم استلام الفائض المسجل من قبلكم، وسيتم فرزه وتعقيمه وإعادة تأهيله للأسر المستفيدة."
+    ],
+    receptionHandoff: [
+      "إحالة رسمية للتجهيز الكامل (غسل + تعقيم + كيّ + تغليف) بعد اعتماد التحويل.",
+      "إحالة فائضة ذات أولوية لتأهيلها السريع."
+    ],
+    washMemo: [
+      "تم الغسل والتعقيم والكيّ والتغليف بنجاح والقطعة جاهزة لمسؤول الفحص وضبط الجودة.",
+      "تمت معالجة ملاحظة الفحص السابقة وإعادة التعقيم والتجهيز."
+    ],
+    inspectApprove: [
+      "اجتازت القطعة الفحص بنجاح من حيث النظافة والخياطة والجاهزية؛ تُحال لمسؤول الشؤون المالية."
+    ],
+    inspectReturn: [
+      "إرجاع للغسيل والتعقيم: تحتاج القطعة إلى إعادة غسل وتعقيم وإزالة أثر سابق.",
+      "إرجاع للتجهيز: تحتاج القطعة إلى كيّ وتعديل التغليف قبل الاعتماد."
+    ],
+    financeNote: [
+      "تم التحويل المالي بنجاح وإبلاغ مسؤول الاستلام بالبدء بالطلبية.",
+      "تسعير رمزي اجتماعي مدعوم يحقق الاستدامة التشغيلية."
+    ],
+    promoCaption: [
+      "قطعة مفحوصة ومغسولة ومعقمة ومكوية ومغلفة — متاحة الآن بسعر رمزي مخفف.",
+      "عرض «بدّلها» الذكي: جودة مضمونة وحفظ للكرامة بأقل تكلفة ممكنة."
+    ],
+    deliveryNote: [
+      "تم التسليم يداً بيد للزبون/المستلم مع تأكيد الاستلام وإغلاق التذكرة.",
+      "تم الاستلام الميداني للفائض وإدخاله في سلسلة التجهيز."
+    ]
+  };
+
+  const SWOT_DATA = {
+    S: [
+      "نموذج هجين يجمع بين الشراء الرمزي المخفف، الاستبدال الذكي بعد موافقة الإدارة، وتدوير الفائض مع بوابة دفع إلكتروني متكاملة.",
+      "سلسلة مسؤوليات رسمية واضحة ومفصولة الصلاحيات (7 أدوار) تمنع العشوائية وتضمن المساءلة والشفافية.",
+      "ضمان الجودة قبل وصول القطعة للزبون عبر مرحلتي الغسيل والتعقيم ثم الفحص وضبط الجودة.",
+      "تتبع رقمي لكل تذكرة وإيصال تحويل يضمن للمستخدم معرفة مرحلته وحالة الموافقة والرد الرسمي."
+    ],
+    W: [
+      "الاعتماد على توفر قطع ملابس وفائض متجدد ومتنوع المقاسات والمواسم.",
+      "الحاجة إلى تنسيق لوجستي مستمر بين مراحل النقل والغسيل والتعقيم والتخزين والتسليم.",
+      "تفاوت تكاليف الغسيل والتعقيم والتغليف مقارنة بالأسعار الرمزية المخففة."
+    ],
+    O: [
+      "الطلب المجتمعي المرتفع على الملابس والمستلزمات الميسورة والآمنة مع سهولة الدفع عبر المحافظ المحلية.",
+      "إمكانية الشراكة مع المبادرات المجتمعية، المؤسسات التعليمية، ومراكز الإيواء والتوزيع.",
+      "التوسع مستقبلاً لتصنيفات إضافية كالمستلزمات المدرسية والمنزلية وتقديم تقارير أثر اجتماعي."
+    ],
+    T: [
+      "ارتفاع تكاليف التشغيل أو المواد أو النقل في فترات الأزمات أو شح الإمدادات.",
+      "تأخر بعض المراحل التشغيلية في حال تراكم الطلبات أو تعدد مرات الإرجاع للفحص.",
+      "تغير سلوك أو توقعات المستخدمين في الطلبات والاستبدال مما يتطلب وضوح الشروط منذ البداية."
+    ]
+  };
+
+  const KEY = "baddelha_v7_state";
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.members) return parsed;
+      }
+    } catch (e) {}
+    return {
+      members: INITIAL_MEMBERS,
+      paymentSettings: {
+        jawwal_pay: "0595554678",
+        palpay: "0595554678",
+        bank_palestine: "0595554678",
+        maltshat: "0595554678"
+      },
+      notifications: [
+        {
+          id: "NTF-INIT-1",
+          text: "مرحباً بك في منصة «بدّلها» — إعدادات EmailJS وFirebase مفعّلة وجاهزة.",
+          read: false,
+          time: "الآن"
+        }
+      ],
+      workflowItems: [
+        {
+          id: "WF-1001",
+          ticketId: "BDL-1001",
+          kind: "طلب (شراء رمزي)",
+          isSwap: false,
+          swapApproved: true,
+          customer: "أم محمد",
+          phone: "0599112233",
+          email: "",
+          area: "دير البلح",
+          details: "جاكيت شتوي أطفال مبطن — مقاس 8 سنوات",
+          stage: "reception",
+          paymentMethod: "جوال بي (Jawwal Pay)",
+          paymentTargetPhone: "0595554678",
+          paymentAmount: 7,
+          paymentReceiptImg: "",
+          paymentStatus: "تم رفع إشعار التحويل — بانتظار اعتماد مسؤول الشؤون المالية",
+          financeVerifiedPayment: false,
+          receptionDispatchNotice: "",
+          customerReplySent: false,
+          customerReplyText: "",
+          washOps: "غسل وتعقيم + كيّ + تغليف",
+          returnCount: 0,
+          returnReason: "",
+          washInspectionAlert: "بانتظار إحالة التذكرة من مسؤول الاستقبال.",
+          costPrice: 4,
+          sellPrice: 7,
+          financeNote: "سعر رمزي مدعوم",
+          promoChannel: "الصفحة الرئيسية للزبائن",
+          promoAdNote: "عرض شتوي رمزي للأطفال — جودة مضمونة ومغلفة.",
+          deliveryMethod: "تسليم مباشر في نقطة دير البلح",
+          deliveryStatus: "بانتظار اعتماد التحويل والرد من مسؤول الاستقبال",
+          history: [
+            "تم إنشاء التذكرة BDL-1001 وإيداعها لدى مسؤول استقبال الطلبات والتواصل."
+          ]
+        },
+        {
+          id: "WF-1002",
+          ticketId: "BDL-1002",
+          kind: "طلب (تبديل قطعة)",
+          isSwap: true,
+          swapApproved: false,
+          customer: "سالم أبو يوسف",
+          phone: "0597441122",
+          email: "",
+          area: "النصيرات",
+          details: "تبديل معطف قديم بمعطف شتوي رجالي مقاس XL",
+          stage: "reception",
+          paymentMethod: "بانتظار موافقة الإدارة على التبديل",
+          paymentTargetPhone: "",
+          paymentAmount: 8,
+          paymentReceiptImg: "",
+          paymentStatus: "بانتظار موافقة الإدارة على التبديل قبل إتاحة الدفع",
+          financeVerifiedPayment: false,
+          receptionDispatchNotice: "",
+          customerReplySent: false,
+          customerReplyText: "",
+          washOps: "غسل وتعقيم + كيّ + تغليف",
+          returnCount: 0,
+          returnReason: "",
+          washInspectionAlert: "بانتظار موافقة الإدارة على طلب التبديل.",
+          costPrice: 4,
+          sellPrice: 8,
+          financeNote: "فرق تبديل رمزي بعد موافقة الإدارة",
+          promoChannel: "الصفحة الرئيسية للزبائن",
+          promoAdNote: "",
+          deliveryMethod: "تسليم مباشر",
+          deliveryStatus: "طلب تبديل بانتظار موافقة الإدارة قبل الانتقال للدفع",
+          history: [
+            "تم تسجيل طلب التبديل BDL-1002 — بانتظار موافقة الإدارة قبل الانتقال إلى واجهة الدفع."
+          ]
+        }
+      ],
+      publishedProducts: [
+        {
+          id: "P-1",
+          wfId: "WF-0000",
+          title: "طقم ملابس منزلي قطني",
+          category: "ملابس كبار",
+          size: "مقاس L",
+          costPrice: 6,
+          sellPrice: 10,
+          profit: 4,
+          promoCaption: "مغسول ومعقم ومكوي ومغلف — سعر رمزي مخفف بعد اعتماد الشؤون المالية.",
+          img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=75"
+        }
+      ],
+      financeSentLogs: [
+        {
+          id: "FINLOG-1",
+          sentAt: "2026-12-10",
+          by: "أحمد علي زياد حامد",
+          totalCost: 8,
+          totalSell: 15,
+          netProfit: 7,
+          rowsCount: 2,
+          note: "كشف مالي مبدئي مرسل للمدير العام ونائب قائد الفريق."
+        }
+      ],
+      emailConfig: Object.assign({}, EMAILJS_DEFAULTS),
+      emailLogs: [],
+      staffFeedback: [
+        {
+          id: "FB-1",
+          fromName: "محمود محمد عبدالله الشافعي",
+          fromRole: "مسؤول الفحص وضبط الجودة",
+          type: "مقترح تطوير",
+          message: "اعتماد قائمة أسباب إرجاع جاهزة ومحددة لتسريع معالجة القطع لدى مسؤول الغسيل والتعقيم والتجهيز.",
+          createdAt: "2026-12-10"
+        }
+      ],
+      nextOrderNum: 1003,
+      nextSurplusNum: 2002,
+      maintenanceMode: false,
+      maintTitle: "منصة «بدّلها» قيد الصيانة والتحديث الفني",
+      maintMessage: "نعمل حالياً على إجراء صيانة وتحديثات دورية لضمان أفضل خدمة لأسرنا الكريمة.",
+      customerPerms: {
+        ordersEnabled: true,
+        surplusEnabled: true,
+        lookupEnabled: true,
+        noticeMsg: "بعض خدمات الزبائن متوقفة مؤقتاً بقرار من إدارة المنصة."
+      },
+      customerSession: {
+        entered: false,
+        name: "",
+        phone: "",
+        email: ""
+      },
+      logos: {
+        baddelhaUrl: "",
+        baddelhaUpload: "",
+        collegeUrl: "",
+        collegeUpload: "",
+        gateBgUrl: "",
+        gateBgUpload: ""
+      },
+      theme: "system",
+      rainActive: true,
+      rainMode: "light"
+    };
+  }
+
+  function normalizeLoadedData(rawObj) {
+    const base = loadData();
+    const merged = Object.assign({}, base, rawObj || {});
+    merged.members = (Array.isArray(rawObj && rawObj.members) && rawObj.members.length ? rawObj.members : INITIAL_MEMBERS).map(m => {
+      const init = INITIAL_MEMBERS.find(x => x.id === m.id) || {};
+      return Object.assign({ active: true }, init, m);
+    });
+    merged.paymentSettings = Object.assign({}, base.paymentSettings, (rawObj && rawObj.paymentSettings) || {});
+    merged.emailConfig = Object.assign({}, EMAILJS_DEFAULTS, (rawObj && rawObj.emailConfig) || {});
+    if (!merged.emailConfig.publicKey) merged.emailConfig.publicKey = EMAILJS_DEFAULTS.publicKey;
+    if (!merged.emailConfig.serviceId) merged.emailConfig.serviceId = EMAILJS_DEFAULTS.serviceId;
+    if (!merged.emailConfig.templateId) merged.emailConfig.templateId = EMAILJS_DEFAULTS.templateId;
+    merged.notifications = Array.isArray(rawObj && rawObj.notifications) ? rawObj.notifications : base.notifications;
+    merged.customerSession = Object.assign({}, base.customerSession, (rawObj && rawObj.customerSession) || {});
+    merged.logos = Object.assign({}, base.logos, (rawObj && rawObj.logos) || {});
+    return merged;
+  }
+
+  let data = normalizeLoadedData(loadData());
+  let loggedStaffMember = null;
+  let adminSessionRole = null;
+  let swotVisibleState = { staff: false, manager: false };
+  let notificationsOpen = false;
+
+  let activePaymentWfId = null;
+  let selectedWalletId = "jawwal_pay";
+  let uploadedReceiptBase64 = "";
+
+  let cloudConnected = false;
+  let cloudStatusDetail = "جاري الاتصال...";
+  let cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+  let _isApplyingCloud = false;
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
+  }
+
+  function isUserBusyOrEditing() {
+    const ae = document.activeElement;
+    if (ae) {
+      const tag = (ae.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    }
+    if (activePaymentWfId || uploadedReceiptBase64) return true;
+    const ideaModal = document.getElementById("ideaModal");
+    if (ideaModal && !ideaModal.classList.contains("hidden")) return true;
+    return false;
+  }
+
+  function renderCloudStatusUI() {
+    const label = cloudConnected
+      ? `☁️ السحابة متصلة (${cloudLastSyncTime})`
+      : `⚠️ السحابة: ${cloudStatusDetail} (${cloudLastSyncTime})`;
+    const topEl = document.getElementById("topCloudStatus");
+    const mgrEl = document.getElementById("mgrSyncPill");
+    if (topEl) {
+      topEl.textContent = label;
+      topEl.classList.toggle("warn", !cloudConnected);
+    }
+    if (mgrEl) {
+      mgrEl.textContent = label;
+    }
+  }
+
+  function buildCloudPayload() {
+    const leanWorkflow = (data.workflowItems || []).map(w => {
+      const copy = Object.assign({}, w);
+      if (copy.paymentReceiptImg && copy.paymentReceiptImg.length > 25000) {
+        copy.paymentReceiptImg = "";
+      }
+      return copy;
+    });
+    const leanLogos = Object.assign({}, data.logos || {});
+    if (leanLogos.baddelhaUpload && leanLogos.baddelhaUpload.length > 25000) leanLogos.baddelhaUpload = "";
+    if (leanLogos.collegeUpload && leanLogos.collegeUpload.length > 25000) leanLogos.collegeUpload = "";
+    if (leanLogos.gateBgUpload && leanLogos.gateBgUpload.length > 25000) leanLogos.gateBgUpload = "";
+
+    return Object.assign({}, data, {
+      workflowItems: leanWorkflow,
+      logos: leanLogos
+    });
+  }
+
+  async function pushStateToFirebase(silent = true) {
+    if (_isApplyingCloud) return false;
+    try {
+      const res = await fetch(FIREBASE_NODE_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildCloudPayload())
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cloudConnected = true;
+      cloudStatusDetail = "متصل بالسحابة";
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+      if (!silent) toast("تم الحفظ والمزامنة مع Firebase بنجاح.");
+      return true;
+    } catch (e) {
+      cloudConnected = false;
+      cloudStatusDetail = "محلي فقط — " + (e && e.message ? e.message : "تعذر الاتصال");
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+      if (!silent) toast("تعذر الاتصال بالسحابة (" + cloudStatusDetail + ") — البيانات محفوظة محلياً.");
+      return false;
+    }
+  }
+
+  async function pullLatestFromFirebase(silent = true, forceRender = false) {
+    if (_isApplyingCloud || (!forceRender && isUserBusyOrEditing())) return false;
+    try {
+      const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const remote = await res.json();
+      cloudConnected = true;
+      cloudStatusDetail = "متصل بالسحابة";
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+
+      if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
+        const remoteStr = JSON.stringify(remote);
+        const localStr = JSON.stringify(buildCloudPayload());
+        if (remoteStr !== localStr) {
+          _isApplyingCloud = true;
+          data = normalizeLoadedData(remote);
+          localStorage.setItem(KEY, JSON.stringify(data));
+          renderAll();
+          _isApplyingCloud = false;
+        }
+      } else {
+        await pushStateToFirebase(true);
+      }
+      return true;
+    } catch (e) {
+      cloudConnected = false;
+      cloudStatusDetail = "محلي فقط — " + (e && e.message ? e.message : "تعذر الجلب");
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+      renderCloudStatusUI();
+      if (!silent) toast("تعذر جلب البيانات من السحابة: " + cloudStatusDetail);
+      return false;
+    }
+  }
+
+  async function activateCloudStorage(showAlert = false) {
+    renderCloudStatusUI();
+    const ok = await pushStateToFirebase(!showAlert);
+    await pullLatestFromFirebase(!showAlert, true);
+    if (showAlert) {
+      pushPageNotification(
+        ok
+          ? "⚡ تم الاتصال والحفظ في Firebase بنجاح."
+          : "⚠️ تم الحفظ محلياً — تعذر الاتصال المباشر بـ Firebase (" + cloudStatusDetail + ").",
+        true
+      );
+    }
+  }
+
+  function saveData() {
+    cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
+    localStorage.setItem(KEY, JSON.stringify(data));
+    renderCloudStatusUI();
+    pushStateToFirebase(true);
+  }
+
+  function pushPageNotification(message, openPanel = false) {
+    data.notifications = data.notifications || [];
+    data.notifications.unshift({
+      id: "NTF-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      text: message,
+      read: false,
+      time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+    });
+    if (openPanel) notificationsOpen = true;
+    saveData();
+    renderPageNotifications();
+  }
+
+  function toggleNotificationsPanel() {
+    notificationsOpen = !notificationsOpen;
+    renderPageNotifications();
+  }
+
+  function sendCustomPageNotification() {
+    const inp = document.getElementById("customPageNotifInput");
+    const txt = (inp && inp.value || "").trim();
+    if (!txt) { toast("اكتب نص الإشعار أولاً."); return; }
+    inp.value = "";
+    pushPageNotification(txt, true);
+    toast("تم نشر الإشعار داخل الصفحة.");
+  }
+
+  function markNotificationRead(id) {
+    const item = (data.notifications || []).find(n => n.id === id);
+    if (item) {
+      item.read = true;
+      saveData();
+      renderPageNotifications();
+    }
+  }
+
+  function markAllNotificationsRead() {
+    (data.notifications || []).forEach(n => { n.read = true; });
+    saveData();
+    renderPageNotifications();
+    toast("تم تحديد جميع الإشعارات كمقروءة.");
+  }
+
+  function clearAllNotifications() {
+    data.notifications = [];
+    saveData();
+    renderPageNotifications();
+    toast("تم مسح جميع الإشعارات.");
+  }
+
+  function renderPageNotifications() {
+    const list = data.notifications || [];
+    const unread = list.filter(n => !n.read).length;
+    const countEl = document.getElementById("unreadNotifCount");
+    const latestEl = document.getElementById("latestNotifText");
+    const cardEl = document.getElementById("pageNotificationsCard");
+    const listEl = document.getElementById("pageNotificationsList");
+
+    if (countEl) countEl.textContent = unread;
+    if (latestEl) {
+      latestEl.textContent = list.length ? list[0].text : "لا توجد إشعارات حالياً داخل الصفحة.";
+    }
+    if (cardEl) {
+      cardEl.classList.toggle("hidden", !notificationsOpen);
+    }
+    if (listEl) {
+      if (!list.length) {
+        listEl.innerHTML = `<div class="ticket-box">لا توجد إشعارات مسجلة حالياً.</div>`;
+      } else {
+        listEl.innerHTML = list.map(n => `
+          <div class="notif-row ${n.read ? "" : "unread"}">
+            <div>
+              <strong style="font-size:0.88rem">${esc(n.text)}</strong>
+              <div style="font-size:0.76rem;color:var(--muted)">${esc(n.time)} • ${n.read ? "مقروء" : "جديد"}</div>
+            </div>
+            ${!n.read ? `<button type="button" class="btn btn-sm" onclick="markNotificationRead('${n.id}')">تمت القراءة</button>` : `<span class="pill">مقروء</span>`}
+          </div>
+        `).join("");
+      }
+    }
+  }
+
+  function enterCustomerFeed(e) {
+    e.preventDefault();
+    const name = document.getElementById("gateCustName").value.trim();
+    const phone = document.getElementById("gateCustPhone").value.trim();
+    const email = document.getElementById("gateCustEmail").value.trim();
+    if (!name || !phone || !email) {
+      toast("يرجى إدخال الاسم ورقم الجوال والبريد الإلكتروني.");
+      return;
+    }
+    data.customerSession = { entered: true, name, phone, email };
+    const ordName = document.getElementById("ordName");
+    const ordPhone = document.getElementById("ordPhone");
+    const ordEmail = document.getElementById("ordEmail");
+    const surName = document.getElementById("surName");
+    const surPhone = document.getElementById("surPhone");
+    const surEmail = document.getElementById("surEmail");
+    if (ordName && !ordName.value) ordName.value = name;
+    if (ordPhone && !ordPhone.value) ordPhone.value = phone;
+    if (ordEmail && !ordEmail.value) ordEmail.value = email;
+    if (surName && !surName.value) surName.value = name;
+    if (surPhone && !surPhone.value) surPhone.value = phone;
+    if (surEmail && !surEmail.value) surEmail.value = email;
+
+    saveData();
+    pushPageNotification(`🚪 دخول زبون إلى صفحة الإعلانات: (${name}) — ${phone} — ${email}.`);
+    renderCustomerGateState();
+    toast("أهلاً بك " + name + " في صفحة الإعلانات والمنشورات.");
+  }
+
+  function editCustomerSession() {
+    data.customerSession.entered = false;
+    saveData();
+    renderCustomerGateState();
+  }
+
+  function renderCustomerGateState() {
+    const gateEl = document.getElementById("customerGatePortal");
+    const feedEl = document.getElementById("customerMainFeed");
+    const sess = data.customerSession || { entered: false, name: "", phone: "", email: "" };
+
+    if (sess.name && document.getElementById("gateCustName") && !isUserBusyOrEditing()) document.getElementById("gateCustName").value = sess.name;
+    if (sess.phone && document.getElementById("gateCustPhone") && !isUserBusyOrEditing()) document.getElementById("gateCustPhone").value = sess.phone;
+    if (sess.email && document.getElementById("gateCustEmail") && !isUserBusyOrEditing()) document.getElementById("gateCustEmail").value = sess.email;
+
+    if (sess.entered) {
+      gateEl.classList.add("hidden");
+      feedEl.classList.remove("hidden");
+      const sumEl = document.getElementById("activeCustSummary");
+      if (sumEl) {
+        sumEl.textContent = `${sess.name} • جوال: ${sess.phone} • بريد: ${sess.email}`;
+      }
+    } else {
+      gateEl.classList.remove("hidden");
+      feedEl.classList.add("hidden");
+    }
+    syncOrderPaymentHint();
+  }
+
+  function syncOrderPaymentHint() {
+    const sel = document.getElementById("ordType");
+    const hint = document.getElementById("swapApprovalHint");
+    const btn = document.getElementById("ordSubmitBtn");
+    if (!sel) return;
+    const isSwap = sel.value.includes("تبديل");
+    if (hint) hint.classList.toggle("hidden", !isSwap);
+    if (btn) {
+      btn.textContent = isSwap
+        ? "إرسال طلب التبديل بانتظار موافقة الإدارة ←"
+        : "تأكيد طلب الشراء والانتقال للدفع ←";
+    }
+  }
+
+  function openPaymentGatewayForTicket(wfId) {
+    const item = data.workflowItems.find(w => w.id === wfId);
+    if (!item) return;
+    if (item.isSwap && !item.swapApproved) {
+      toast("طلب التبديل بانتظار موافقة الإدارة أولاً قبل الانتقال إلى الدفع.");
+      return;
+    }
+    activePaymentWfId = wfId;
+    selectedWalletId = "jawwal_pay";
+    uploadedReceiptBase64 = "";
+    renderPaymentGateway();
+    const box = document.getElementById("customerPaymentGateway");
+    if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function closePaymentGateway() {
+    activePaymentWfId = null;
+    uploadedReceiptBase64 = "";
+    renderPaymentGateway();
+  }
+
+  function selectPaymentWallet(walletId) {
+    selectedWalletId = walletId;
+    renderPaymentGateway();
+  }
+
+  function handlePaymentReceiptUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      uploadedReceiptBase64 = ev.target.result;
+      renderPaymentGateway();
+      toast("تم إرفاق صورة إشعار التحويل بنجاح.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function submitCustomerPaymentReceipt(e, wfId) {
+    e.preventDefault();
+    const item = data.workflowItems.find(w => w.id === wfId);
+    if (!item) return;
+    if (item.isSwap && !item.swapApproved) {
+      toast("لا يمكن الدفع قبل موافقة الإدارة على طلب التبديل.");
+      return;
+    }
+    if (!uploadedReceiptBase64) {
+      toast("يرجى رفع صورة إشعار التحويل أولاً قبل الإرسال.");
+      return;
+    }
+    const walletObj = WALLET_PROVIDERS.find(w => w.id === selectedWalletId) || WALLET_PROVIDERS[0];
+    const targetNumber = (data.paymentSettings && data.paymentSettings[selectedWalletId]) || "غير محدد";
+    const senderNote = (document.getElementById("paySenderNote")?.value || "").trim();
+
+    item.paymentMethod = walletObj.name;
+    item.paymentTargetPhone = targetNumber;
+    item.paymentReceiptImg = uploadedReceiptBase64;
+    item.paymentStatus = `تم رفع إشعار التحويل عبر (${walletObj.name}) — بانتظار اعتماد مسؤول الشؤون المالية`;
+    item.financeVerifiedPayment = false;
+    item.deliveryStatus = "تم إرسال إشعار التحويل المالي — بانتظار اعتماد مسؤول الشؤون المالية";
+    item.history = item.history || [];
+    item.history.push(`الدفع الإلكتروني: رفع الزبون صورة إشعار التحويل بمبلغ (${item.paymentAmount} شيكل) عبر (${walletObj.name}) إلى الرقم (${targetNumber})${senderNote ? " — ملاحظة: " + senderNote : ""}.`);
+
+    activePaymentWfId = null;
+    uploadedReceiptBase64 = "";
+    saveData();
+    pushPageNotification(`💳 دفع إلكتروني جديد للتذكرة (${item.ticketId}) من (${item.customer}) بمبلغ (${item.paymentAmount} شيكل) عبر (${walletObj.name}).`, true);
+    renderAll();
+    toast("تم إرسال صورة إشعار التحويل مع الطلب إلى مسؤول الشؤون المالية بنجاح!");
+  }
+
+  function renderPaymentGateway() {
+    const box = document.getElementById("customerPaymentGateway");
+    if (!box) return;
+    if (!activePaymentWfId) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    const item = data.workflowItems.find(w => w.id === activePaymentWfId);
+    if (!item || (item.isSwap && !item.swapApproved)) {
+      activePaymentWfId = null;
+      box.classList.add("hidden");
+      return;
+    }
+    const walletObj = WALLET_PROVIDERS.find(w => w.id === selectedWalletId) || WALLET_PROVIDERS[0];
+    const targetPhone = (data.paymentSettings && data.paymentSettings[selectedWalletId]) || "لم يُضف بعد من الإدارة";
+
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="card-head">
+        <div>
+          <span class="pill pill-warn">💳 بوابة الدفع الإلكتروني والتحويل المالي</span>
+          <h2 class="card-title" style="margin-top:4px">إتمام الدفع للتذكرة رقم (${esc(item.ticketId)}) — ${esc(item.details)}</h2>
+        </div>
+        <button type="button" class="btn btn-rose btn-sm" onclick="closePaymentGateway()">✕ إغلاق نافذة الدفع</button>
+      </div>
+
+      <div class="alert-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <strong>الزبون:</strong> ${esc(item.customer)} • <strong>النوع:</strong> ${esc(item.kind)} • <strong>القطعة:</strong> ${esc(item.details)}
+        </div>
+        <div style="font-size:1.15rem;font-weight:900;color:var(--primary)">
+          المبلغ المطلوب تحويله: <span style="color:var(--emerald)">${Number(item.paymentAmount || item.sellPrice || 0)} شيكل</span>
+        </div>
+      </div>
+
+      <div style="font-weight:800;font-size:0.9rem;color:var(--muted);margin-bottom:6px">
+        1. اختر وسيلة التحويل المناسبة لك:
+      </div>
+      <div class="wallet-grid">
+        ${WALLET_PROVIDERS.map(w => `
+          <button type="button" class="wallet-btn ${selectedWalletId === w.id ? "selected" : ""}" onclick="selectPaymentWallet('${w.id}')">
+            <div class="wallet-logo-wrap">${w.svg}</div>
+            <div>
+              <div style="font-weight:900;font-size:0.92rem;color:var(--primary)">${esc(w.name)}</div>
+              <div style="font-size:0.76rem;color:var(--muted)">${esc(w.subtitle)}</div>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="wallet-transfer-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <div>
+            <span class="pill pill-info">الوسيلة المختارة: ${esc(walletObj.name)}</span>
+            <div style="font-size:1.05rem;font-weight:900;margin-top:6px">
+              📱 رقم الجوال / الحساب المراد التحويل عليه:
+              <span style="color:var(--accent);font-size:1.2rem;direction:ltr;display:inline-block">${esc(targetPhone)}</span>
+            </div>
+          </div>
+          <div style="background:var(--surface);border:1.5px solid var(--emerald);border-radius:12px;padding:10px 14px;text-align:center">
+            <div style="font-size:0.78rem;color:var(--muted);font-weight:800">قيمة المبلغ المطلوب</div>
+            <div style="font-size:1.25rem;font-weight:900;color:var(--emerald)">${Number(item.paymentAmount || item.sellPrice || 0)} شيكل</div>
+          </div>
+        </div>
+
+        <form onsubmit="submitCustomerPaymentReceipt(event, '${item.id}')">
+          <div class="form-group">
+            <label>2. ارفع صورة إشعار التحويل (لقطة شاشة / وصل التحويل) بعد التحويل *</label>
+            <input type="file" accept="image/*" required onchange="handlePaymentReceiptUpload(event)" />
+            ${uploadedReceiptBase64 ? `<img src="${uploadedReceiptBase64}" class="receipt-thumb" alt="معاينة إشعار التحويل" />` : ""}
+          </div>
+          <div class="form-group">
+            <label>ملاحظة إضافية أو رقم مرجع الحوالة (اختياري)</label>
+            <input type="text" id="paySenderNote" placeholder="مثال: تم التحويل من رقم جوالي..." />
+          </div>
+          <button type="submit" class="btn btn-emerald" style="width:100%;justify-content:center;padding:10px 16px;font-size:0.95rem">
+            ✅ إرسال صورة إشعار التحويل مع الطلب إلى مسؤول الشؤون المالية
+          </button>
+        </form>
+      </div>
+    `;
+  }
+
+  function adminApproveSwapRequest(wfId) {
+    if (!adminSessionRole) { toast("هذه الصلاحية خاصة بالمدير العام أو نائب قائد الفريق."); return; }
+    const item = data.workflowItems.find(w => w.id === wfId);
+    if (!item) return;
+    item.swapApproved = true;
+    item.paymentStatus = "تمت موافقة الإدارة على التبديل — متاح للزبون إتمام الدفع";
+    item.deliveryStatus = "موافقة الإدارة معتمدة — بانتظار إتمام الدفع من الزبون";
+    item.history = item.history || [];
+    item.history.push(`الإدارة (${adminSessionRole === "deputy" ? "نائب القائد" : "المدير العام"}): وافقت على طلب التبديل وأتاحت واجهة الدفع للزبون.`);
+    saveData();
+    pushPageNotification(`✅ تمت موافقة الإدارة على طلب التبديل (${item.ticketId}) للزبون (${item.customer}) — أصبح الدفع متاحاً.`, true);
+    renderAll();
+    toast("تمت الموافقة على طلب التبديل وأصبح الدفع متاحاً للزبون.");
+  }
+
+  function savePaymentWalletNumbers() {
+    data.paymentSettings = {
+      jawwal_pay: (document.getElementById("payNum_jawwal_pay")?.value || "").trim(),
+      palpay: (document.getElementById("payNum_palpay")?.value || "").trim(),
+      bank_palestine: (document.getElementById("payNum_bank_palestine")?.value || "").trim(),
+      maltshat: (document.getElementById("payNum_maltshat")?.value || "").trim()
+    };
+    saveData();
+    pushPageNotification("💳 تم تحديث أرقام التحويل للمحافظ الإلكترونية (جوال بي، بال بي، بنك فلسطين، مالتشات).");
+    renderAll();
+    toast("تم حفظ أرقام التحويل بنجاح وستظهر للزبائن فوراً.");
+  }
+
+  function renderWalletNumbersEditorHtml() {
+    const ps = data.paymentSettings || {};
+    return `
+      <div class="dispatch-panel" style="margin-bottom:14px">
+        <div class="card-head" style="margin-bottom:8px">
+          <span class="card-title" style="font-size:1rem">💳 إعداد أرقام الجوال / الحسابات على أزرار الدفع الإلكتروني</span>
+          <span class="pill pill-info">يظهر للزبون عند اختيار المحفظة</span>
+        </div>
+        <div class="grid-4">
+          ${WALLET_PROVIDERS.map(w => `
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:6px">
+                <span style="display:inline-flex;width:24px;height:24px">${w.svg}</span>
+                <span>${esc(w.name)}</span>
+              </label>
+              <input type="text" id="payNum_${w.id}" value="${esc(ps[w.id] || "")}" placeholder="أدخل رقم الجوال / الحساب..." />
+            </div>
+          `).join("")}
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="savePaymentWalletNumbers()">💾 حفظ أرقام التحويل على الأزرار</button>
+      </div>
+    `;
+  }
+
+  function financeApproveTransferToReception(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "finance")) {
+      toast("صلاحية غير مخولة لمسؤول الشؤون المالية.");
+      return;
+    }
+    const item = data.workflowItems.find(w => w.id === wfId);
+    if (!item) return;
+
+    const dispatchMsg = `✅ تم التحويل (${item.paymentAmount} شيكل عبر ${item.paymentMethod || "المحفظة"}) — اشتغل بالطلبية تبعت الزبون (${item.customer}) وهي عبارة عن: (${item.details}) — رقم التذكرة (${item.ticketId}).`;
+
+    item.financeVerifiedPayment = true;
+    item.paymentStatus = `معتمد مالياً (${item.paymentAmount} شيكل عبر ${item.paymentMethod || "المحفظة"})`;
+    item.receptionDispatchNotice = dispatchMsg;
+    item.stage = "reception";
+    item.deliveryStatus = "تم اعتماد التحويل من مسؤول الشؤون المالية — بانتظار مباشرة مسؤول الاستلام";
+    item.history = item.history || [];
+    item.history.push(`مسؤول الشؤون المالية: اعتمد وصول التحويل وأبلغ مسؤول الاستلام: "${dispatchMsg}"`);
+
+    saveData();
+    pushPageNotification(dispatchMsg, true);
+    renderAll();
+    toast("تم اعتماد التحويل وإرسال أمر البدء بالطلبية لمسؤول الاستلام!");
+  }
+
+  function applyReadyText(inputId, text) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    el.value = text;
+    el.focus();
+    toast("تم إدراج النص الجاهز — يمكنك تعديله أو اعتماده مباشرة.");
+  }
+
+  function renderSwotBlock(contextKey) {
+    const isOpen = Boolean(swotVisibleState[contextKey]);
+    if (!isOpen) return "";
+    return `
+      <div class="swot-box">
+        <div class="card-head" style="margin-bottom:10px">
+          <span class="card-title">📊 تحليل SWOT الشامل لفكرة منصة «بدّلها»</span>
+          <span class="pill pill-teal">نقاط القوة • الضعف • الفرص • التهديدات</span>
+        </div>
+        <div class="grid-2">
+          <div class="swot-card swot-s">
+            <strong style="color:var(--emerald)">S — نقاط القوة (Strengths)</strong>
+            <ul class="log-list" style="border-top:none;padding-top:4px">
+              ${SWOT_DATA.S.map(x => `<li>• ${esc(x)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="swot-card swot-w">
+            <strong style="color:var(--rose)">W — نقاط الضعف (Weaknesses)</strong>
+            <ul class="log-list" style="border-top:none;padding-top:4px">
+              ${SWOT_DATA.W.map(x => `<li>• ${esc(x)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="swot-card swot-o">
+            <strong style="color:var(--primary)">O — الفرص (Opportunities)</strong>
+            <ul class="log-list" style="border-top:none;padding-top:4px">
+              ${SWOT_DATA.O.map(x => `<li>• ${esc(x)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="swot-card swot-t">
+            <strong style="color:var(--accent)">T — التهديدات (Threats)</strong>
+            <ul class="log-list" style="border-top:none;padding-top:4px">
+              ${SWOT_DATA.T.map(x => `<li>• ${esc(x)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function toggleSwot(contextKey) {
+    swotVisibleState[contextKey] = !swotVisibleState[contextKey];
+    if (contextKey === "staff") renderTeamWorkspace();
+    if (contextKey === "manager") renderManagerConsole();
+  }
+
+  function applyTheme() {
+    let eff = data.theme;
+    if (eff === "system") {
+      eff = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", eff);
+    document.getElementById("themeLight").classList.toggle("active", data.theme === "light");
+    document.getElementById("themeDark").classList.toggle("active", data.theme === "dark");
+    document.getElementById("themeSystem").classList.toggle("active", data.theme === "system");
+  }
+
+  function setTheme(mode) { data.theme = mode; saveData(); applyTheme(); }
+
+  const rainCanvas = document.getElementById("rainCanvas");
+  const rctx = rainCanvas.getContext("2d");
+  let rainDrops = [];
+  function resizeCanvas() { rainCanvas.width = window.innerWidth; rainCanvas.height = window.innerHeight; }
+  function buildRainDrops() {
+    const n = data.rainMode === "heavy" ? 130 : 68;
+    rainDrops = Array.from({ length: n }, () => ({
+      x: Math.random() * rainCanvas.width,
+      y: Math.random() * rainCanvas.height,
+      len: data.rainMode === "heavy" ? 18 + Math.random() * 11 : 10 + Math.random() * 7,
+      spd: data.rainMode === "heavy" ? 8 + Math.random() * 5 : 4 + Math.random() * 3,
+      op: 0.2 + Math.random() * 0.28
+    }));
+  }
+  function refreshRainUI() {
+    const btn = document.getElementById("rainBtn");
+    const lbl = document.getElementById("weatherLabel");
+    if (data.rainActive && data.rainMode !== "off") {
+      rainCanvas.style.opacity = "1";
+      btn.textContent = data.rainMode === "heavy" ? "⛈️ مطر غزير: مفعل" : "💧 المطر: مفعل";
+      btn.classList.add("active");
+      lbl.textContent = data.rainMode === "heavy"
+        ? "🌧️ طقس اليوم (10 ديسمبر 2026): أمطار غزيرة نشطة"
+        : "🌧️ طقس اليوم (10 ديسمبر 2026): أمطار خفيفة — المطر نشط";
+    } else {
+      rainCanvas.style.opacity = "0";
+      btn.textContent = "💧 المطر: متوقف";
+      btn.classList.remove("active");
+      lbl.textContent = "⛅ طقس اليوم (10 ديسمبر 2026): ممطر — المطر متوقف";
+    }
+    buildRainDrops();
+  }
+  function toggleRain() {
+    if (!data.rainActive || data.rainMode === "off") { data.rainActive = true; if (data.rainMode === "off") data.rainMode = "light"; }
+    else data.rainActive = false;
+    saveData(); refreshRainUI();
+  }
+  function loopRain() {
+    rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+    if (data.rainActive && data.rainMode !== "off") {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      for (const d of rainDrops) {
+        rctx.beginPath();
+        rctx.strokeStyle = dark ? `rgba(125,211,252,${d.op})` : `rgba(15,76,92,${d.op})`;
+        rctx.lineWidth = 1.25;
+        rctx.moveTo(d.x, d.y);
+        rctx.lineTo(d.x - 1.3, d.y + d.len);
+        rctx.stroke();
+        d.y += d.spd; d.x -= 0.3;
+        if (d.y > rainCanvas.height) { d.y = -20; d.x = Math.random() * rainCanvas.width; }
+      }
+    }
+    requestAnimationFrame(loopRain);
+  }
+  window.addEventListener("resize", resizeCanvas);
+
+  function renderLogos() {
+    const bSrc = data.logos.baddelhaUpload || data.logos.baddelhaUrl;
+    const cSrc = data.logos.collegeUpload || data.logos.collegeUrl;
+    const bgSrc = data.logos.gateBgUpload || data.logos.gateBgUrl || DEFAULT_GATE_BG_SVG;
+
+    document.getElementById("rightLogoBox").innerHTML = `
+      ${bSrc ? `<img src="${esc(bSrc)}" alt="شعار بدّلها" onerror="this.style.display='none'" />` : DEFAULT_SVG_BADDELHA}
+      <div class="logo-label">منصة بدّلها</div>
+    `;
+    document.getElementById("leftLogoBox").innerHTML = `
+      ${cSrc ? `<img src="${esc(cSrc)}" alt="شعار الكلية" onerror="this.style.display='none'" />` : DEFAULT_SVG_COLLEGE}
+      <div class="logo-label">الكلية الجامعية<br/>للعلوم التطبيقية</div>
+    `;
+
+    const bgEl = document.getElementById("archGateBgEl");
+    if (bgEl) {
+      bgEl.style.backgroundImage = `url("${bgSrc.replace(/"/g, "%22")}")`;
+    }
+
+    const rightBadge = document.getElementById("gateRightBadge");
+    if (rightBadge) {
+      rightBadge.innerHTML = `
+        ${cSrc ? `<img src="${esc(cSrc)}" alt="شعار الكلية" onerror="this.style.display='none'" />` : `<div style="background:rgba(255,255,255,0.92);border-radius:10px;padding:4px">${DEFAULT_SVG_COLLEGE}</div>`}
+        <div>
+          <div style="font-size:0.84rem;font-weight:900">الكلية الجامعية للعلوم التطبيقية</div>
+          <div style="font-size:0.72rem;color:#cbd5e1">University College of Applied Sciences</div>
+        </div>
+      `;
+    }
+
+    const leftBadge = document.getElementById("gateLeftBadge");
+    if (leftBadge) {
+      leftBadge.innerHTML = `
+        ${bSrc ? `<img src="${esc(bSrc)}" alt="شعار منصة بدّلها" onerror="this.style.display='none'" />` : `<div style="background:rgba(255,255,255,0.92);border-radius:10px;padding:4px">${DEFAULT_SVG_BADDELHA}</div>`}
+        <div>
+          <div style="font-size:0.88rem;font-weight:900;color:#fbbf24">منصة بدّلها</div>
+          <div style="font-size:0.72rem;color:#e2e8f0">شعار المنصة الرسمي • لا مستحيل بالأمل</div>
+        </div>
+      `;
+    }
+  }
+
+  function handleLogoUpload(e, kind) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      if (kind === "baddelha") data.logos.baddelhaUpload = ev.target.result;
+      else if (kind === "college") data.logos.collegeUpload = ev.target.result;
+      else if (kind === "gateBg") data.logos.gateBgUpload = ev.target.result;
+      saveData(); renderLogos(); toast("تم تحديث الصورة بنجاح.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveLogoUrls() {
+    data.logos.baddelhaUrl = document.getElementById("logoBaddelhaUrl").value.trim();
+    data.logos.collegeUrl = document.getElementById("logoCollegeUrl").value.trim();
+    const bgInp = document.getElementById("logoGateBgUrl");
+    if (bgInp) data.logos.gateBgUrl = bgInp.value.trim();
+    if (data.logos.baddelhaUrl) data.logos.baddelhaUpload = "";
+    if (data.logos.collegeUrl) data.logos.collegeUpload = "";
+    if (data.logos.gateBgUrl) data.logos.gateBgUpload = "";
+    saveData(); renderLogos(); toast("تم حفظ روابط الصور والشعارات.");
+  }
+
+  function resetDefaultLogos() {
+    data.logos = { baddelhaUrl: "", baddelhaUpload: "", collegeUrl: "", collegeUpload: "", gateBgUrl: "", gateBgUpload: "" };
+    saveData(); renderLogos(); toast("تمت استعادة الصور والشعارات الافتراضية.");
+  }
+
+  function syncVisibility() {
+    const isAdmin = Boolean(adminSessionRole);
+    document.getElementById("mgrQuickLoginBtn").classList.toggle("hidden", isAdmin);
+
+    const maintWall = document.getElementById("maintenanceWall");
+    const normalSite = document.getElementById("normalSiteContainer");
+    document.getElementById("maintTitleText").textContent = data.maintTitle;
+    document.getElementById("maintMessageText").textContent = data.maintMessage;
+
+    if (data.maintenanceMode && !isAdmin) {
+      maintWall.classList.remove("hidden");
+      normalSite.classList.add("hidden");
+    } else {
+      maintWall.classList.add("hidden");
+      normalSite.classList.remove("hidden");
+    }
+
+    const p = data.customerPerms;
+    const anyDisabled = !(p.ordersEnabled && p.surplusEnabled && p.lookupEnabled);
+    document.getElementById("customerGateNotice").classList.toggle("hidden", !anyDisabled);
+    document.getElementById("customerGateMsg").textContent = p.noticeMsg;
+    document.getElementById("customerProductsCard").classList.toggle("hidden", !p.ordersEnabled);
+    document.getElementById("orderFormCard").classList.toggle("hidden", !p.ordersEnabled);
+    document.getElementById("surplusFormCard").classList.toggle("hidden", !p.surplusEnabled);
+    const emailAuto = Boolean(data.emailConfig && data.emailConfig.autoSendEnabled);
+    const ordEmailEl = document.getElementById("ordEmail");
+    const ordBadge = document.getElementById("ordEmailReqBadge");
+    if (ordEmailEl) ordEmailEl.required = emailAuto;
+    if (ordBadge) {
+      ordBadge.textContent = emailAuto ? "مطلوب — إرسال تلقائي مفعل" : "اختياري";
+      ordBadge.className = emailAuto ? "pill pill-warn" : "pill pill-info";
+      ordBadge.style.fontSize = "0.72rem";
+    }
+  }
+
+  function openPage(page) {
+    if (data.maintenanceMode && !adminSessionRole && page !== "manager") {
+      syncVisibility();
+      return;
+    }
+    ["customer", "about", "portal", "manager"].forEach(k => {
+      document.getElementById("page" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("hidden", page !== k);
+      document.getElementById("tab" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", page === k);
+    });
+  }
+
+  function openManagerLoginPage() {
+    document.getElementById("maintenanceWall").classList.add("hidden");
+    document.getElementById("normalSiteContainer").classList.remove("hidden");
+    ["customer", "about", "portal"].forEach(k => {
+      document.getElementById("page" + k.charAt(0).toUpperCase() + k.slice(1)).classList.add("hidden");
+      document.getElementById("tab" + k.charAt(0).toUpperCase() + k.slice(1)).classList.remove("active");
+    });
+    document.getElementById("pageManager").classList.remove("hidden");
+    document.getElementById("tabManager").classList.add("active");
+  }
+
+  const STAGE_LABELS = {
+    reception: "1. مسؤول استقبال الطلبات والتواصل",
+    wash: "2. مسؤول الغسيل والتعقيم والتجهيز",
+    inspect: "3. مسؤول الفحص وضبط الجودة",
+    finance: "4. مسؤول الشؤون المالية",
+    promo: "5. مسؤول الإعلانات والترويج",
+    delivery: "6. مسؤول التسليم وإدارة الفائض",
+    completed: "مكتمل ومسلّم"
+  };
+
+  function renderPipelineBadges(item) {
+    const order = ["reception", "wash", "inspect", "finance", "promo", "delivery", "completed"];
+    const curIdx = order.indexOf(item.stage);
+    return `<div class="pipeline-strip">` + order.map((st, idx) => {
+      let cls = "step-badge";
+      if (item.stage === "wash" && item.returnCount > 0 && st === "wash") cls += " returned";
+      else if (idx < curIdx || item.stage === "completed") cls += " done";
+      else if (idx === curIdx) cls += " current";
+      return `<span class="${cls}">${STAGE_LABELS[st]}</span>`;
+    }).join("") + `</div>`;
+  }
+
+  function renderHistoryLog(item) {
+    const list = item.history || [];
+    if (!list.length) return "";
+    return `<ul class="log-list">${list.map(h => `<li>• ${esc(h)}</li>`).join("")}</ul>`;
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("productsGrid");
+    if (!data.publishedProducts.length) {
+      grid.innerHTML = `<div class="ticket-box">لا توجد قطع منشورة حالياً. سيتم نشر القطع بعد اعتمادها من مسؤول الشؤون المالية ومسؤول الإعلانات والترويج.</div>`;
+      return;
+    }
+    grid.innerHTML = data.publishedProducts.map(p => `
+      <div class="item-card">
+        <img class="item-img" src="${p.img}" alt="${esc(p.title)}" onerror="this.style.display='none'" />
+        <div class="item-body">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="color:var(--primary)">${esc(p.title)}</strong>
+            <span class="pill pill-warn">${Number(p.sellPrice)} شيكل</span>
+          </div>
+          <div style="font-size:0.84rem;color:var(--muted)">${esc(p.category)} • ${esc(p.size)}</div>
+          <div style="font-size:0.82rem;color:var(--emerald);font-weight:700">📢 ${esc(p.promoCaption)}</div>
+          <button type="button" class="btn btn-primary" style="margin-top:auto;justify-content:center" onclick="pickProduct('${esc(p.title)} - ${esc(p.size)}', ${Number(p.sellPrice)})">
+            طلب شراء القطعة والدفع (${Number(p.sellPrice)} شيكل) ←
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function pickProduct(txt, price) {
+    const el = document.getElementById("ordDetails");
+    const amtEl = document.getElementById("ordAmount");
+    const typeEl = document.getElementById("ordType");
+    if (typeEl) { typeEl.value = "شراء رمزي"; syncOrderPaymentHint(); }
+    if (el) el.value = txt;
+    if (amtEl && !isNaN(price)) amtEl.value = price;
+    const card = document.getElementById("orderFormCard");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (el) el.focus();
+    toast("تم اختيار القطعة وسعرها (" + price + " شيكل) — أكمل البيانات للانتقال للدفع.");
+  }
+
+  function openIdeaModal() {
+    document.getElementById("ideaModal").classList.remove("hidden");
+  }
+
+  function closeIdeaModal() {
+    document.getElementById("ideaModal").classList.add("hidden");
+  }
+
+  function canMemberAccessStage(member, stageKey) {
+    if (!member) return false;
+    if (member.active === false && !member.isManager && !member.isDeputy) return false;
+    if (member.isManager || member.isDeputy) return true;
+    return member.stageKey === stageKey;
+  }
+
+  async function dispatchTicketEmail(wf, recipientEmail) {
+    const cfg = Object.assign({}, EMAILJS_DEFAULTS, data.emailConfig || {});
+    const cleanEmail = (recipientEmail || "").trim();
+    const subject = (cfg.subjectTemplate || EMAILJS_DEFAULTS.subjectTemplate)
+      .replace(/\{\{ticketId\}\}/g, wf.ticketId)
+      .replace(/\{\{customer\}\}/g, wf.customer)
+      .replace(/\{\{kind\}\}/g, wf.kind)
+      .replace(/\{\{area\}\}/g, wf.area)
+      .replace(/\{\{details\}\}/g, wf.details);
+
+    const body = (cfg.bodyTemplate || EMAILJS_DEFAULTS.bodyTemplate)
+      .replace(/\{\{ticketId\}\}/g, wf.ticketId)
+      .replace(/\{\{customer\}\}/g, wf.customer)
+      .replace(/\{\{kind\}\}/g, wf.kind)
+      .replace(/\{\{area\}\}/g, wf.area)
+      .replace(/\{\{details\}\}/g, wf.details);
+
+    if (!cfg.autoSendEnabled) {
+      return {
+        status: "disabled_backup_shown",
+        message: "الإرسال التلقائي متوقف — تم عرض التذكرة احتياطياً على الشاشة."
+      };
+    }
+    if (!cleanEmail) {
+      return {
+        status: "no_email_backup_shown",
+        message: "لم يُدخل بريد إلكتروني — تم عرض التذكرة احتياطياً على الشاشة."
+      };
+    }
+
+    let liveSent = false;
+    let detailMsg = "تم تسجيل التذكرة للبريد (" + cleanEmail + ") وعرضها احتياطياً على الشاشة.";
+
+    if (cfg.serviceId && cfg.templateId && cfg.publicKey) {
+      try {
+        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: cfg.serviceId,
+            template_id: cfg.templateId,
+            user_id: cfg.publicKey,
+            template_params: {
+              to_email: cleanEmail,
+              from_name: cfg.senderName || EMAILJS_DEFAULTS.senderName,
+              subject: subject,
+              message: body,
+              ticket_id: wf.ticketId,
+              customer_name: wf.customer,
+              area: wf.area,
+              details: wf.details
+            }
+          })
+        });
+        if (res.ok) {
+          liveSent = true;
+          detailMsg = "تم إرسال التذكرة تلقائياً عبر EmailJS إلى البريد (" + cleanEmail + ").";
+        } else {
+          detailMsg = "تم تسجيل التذكرة وعرضها احتياطياً على الشاشة (تحقق من إعدادات القالب في EmailJS).";
+        }
+      } catch (err) {
+        detailMsg = "تم تسجيل التذكرة وعرضها احتياطياً على الشاشة.";
+      }
+    }
+
+    data.emailLogs = data.emailLogs || [];
+    data.emailLogs.unshift({
+      id: "EML-" + Date.now(),
+      sentAt: new Date().toISOString().slice(0, 16).replace("T", " "),
+      ticketId: wf.ticketId,
+      toEmail: cleanEmail,
+      subject,
+      liveSent,
+      note: detailMsg
+    });
+    saveData();
+    return { status: liveSent ? "sent" : "queued_backup", message: detailMsg, subject, body };
+  }
+
+  function copyTicketText(ticketId, details, emailAddr) {
+    const txt = `منصة بدّلها | رقم التذكرة: ${ticketId} | التفاصيل: ${details}${emailAddr ? " | البريد: " + emailAddr : ""}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast("تم نسخ بيانات التذكرة: " + ticketId));
+    } else {
+      toast("رقم التذكرة: " + ticketId);
+    }
+  }
+
+  async function createOrderTicket(e) {
+    e.preventDefault();
+    const ticketId = "BDL-" + data.nextOrderNum++;
+    const customerEmail = (document.getElementById("ordEmail")?.value || "").trim();
+    const amountVal = Number(document.getElementById("ordAmount")?.value || 0);
+    const rawType = document.getElementById("ordType").value;
+    const isSwap = rawType.includes("تبديل");
+
+    const wf = {
+      id: "WF-" + Date.now(),
+      ticketId,
+      kind: isSwap ? "طلب (تبديل قطعة)" : "طلب (شراء رمزي)",
+      isSwap,
+      swapApproved: !isSwap,
+      customer: document.getElementById("ordName").value.trim(),
+      phone: document.getElementById("ordPhone").value.trim(),
+      email: customerEmail,
+      area: document.getElementById("ordArea").value.trim(),
+      details: document.getElementById("ordDetails").value.trim(),
+      stage: "reception",
+      paymentMethod: isSwap ? "بانتظار موافقة الإدارة على التبديل" : "بانتظار اختيار المحفظة والتحويل",
+      paymentTargetPhone: "",
+      paymentAmount: amountVal,
+      paymentReceiptImg: "",
+      paymentStatus: isSwap ? "بانتظار موافقة الإدارة على التبديل قبل الدفع" : "بانتظار التحويل ورفع الإشعار",
+      financeVerifiedPayment: false,
+      receptionDispatchNotice: "",
+      customerReplySent: false,
+      customerReplyText: "",
+      washOps: "غسل وتعقيم + كيّ + تغليف",
+      returnCount: 0,
+      returnReason: "",
+      washInspectionAlert: isSwap ? "بانتظار موافقة الإدارة على التبديل." : "بانتظار إحالة الطلب من مسؤول الاستقبال.",
+      costPrice: 0,
+      sellPrice: amountVal,
+      financeNote: "",
+      promoChannel: "الصفحة الرئيسية للزبائن",
+      promoAdNote: "",
+      deliveryMethod: "تسليم مباشر",
+      deliveryStatus: isSwap ? "طلب تبديل بانتظار موافقة الإدارة قبل الدفع" : "بانتظار إتمام الدفع واعتماد مسؤول الشؤون المالية",
+      history: [
+        isSwap
+          ? "تم تسجيل طلب التبديل " + ticketId + " — بانتظار موافقة الإدارة قبل إتاحة الدفع."
+          : "تم تسجيل طلب الشراء وإصدار التذكرة " + ticketId + " بمبلغ (" + amountVal + " شيكل) وتوجيه الزبون لواجهة الدفع."
+      ]
+    };
+    data.workflowItems.unshift(wf);
+    saveData();
+    pushPageNotification(
+      isSwap
+        ? `🔄 طلب تبديل جديد برقم تذكرة (${ticketId}) من (${wf.customer}) — بانتظار موافقة الإدارة قبل الدفع.`
+        : `🆕 طلب شراء جديد برقم تذكرة (${ticketId}) من (${wf.customer}) بمبلغ (${amountVal} شيكل).`,
+      isSwap
+    );
+    const mailInfo = await dispatchTicketEmail(wf, customerEmail);
+    e.target.reset();
+    syncOrderPaymentHint();
+    const box = document.getElementById("orderReceipt");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <strong style="color:var(--emerald)">✅ تم إصدار التذكرة: <span style="color:var(--primary)">${ticketId}</span> (${esc(wf.kind)} • المبلغ: ${amountVal} شيكل)</strong>
+        <div class="btn-group">
+          ${!isSwap
+            ? `<button type="button" class="btn btn-accent btn-sm" onclick="openPaymentGatewayForTicket('${wf.id}')">💳 فتح واجهة الدفع</button>`
+            : `<span class="pill pill-warn">⏳ بانتظار موافقة الإدارة قبل الدفع</span>`
+          }
+          <button type="button" class="btn btn-sm" onclick="copyTicketText('${esc(ticketId)}', '${esc(wf.details)}', '${esc(customerEmail)}')">📋 نسخ التذكرة</button>
+        </div>
+      </div>
+      <div style="font-size:0.83rem;color:var(--primary);font-weight:700;margin-top:4px">
+        ✉️ ${esc(mailInfo.message)}
+      </div>
+    `;
+    renderAll();
+    if (!isSwap) {
+      openPaymentGatewayForTicket(wf.id);
+      toast("تم إصدار التذكرة " + ticketId + " وتوجيهك لواجهة الدفع!");
+    } else {
+      toast("تم تسجيل طلب التبديل " + ticketId + " وهو بانتظار موافقة الإدارة قبل الدفع.");
+    }
+  }
+
+  async function createSurplusTicket(e) {
+    e.preventDefault();
+    const ticketId = "BDL-" + data.nextSurplusNum++;
+    const donorEmail = (document.getElementById("surEmail")?.value || "").trim();
+    const wf = {
+      id: "WF-" + Date.now(),
+      ticketId,
+      kind: "تسليم فائض",
+      isSwap: false,
+      swapApproved: true,
+      customer: document.getElementById("surName").value.trim(),
+      phone: document.getElementById("surPhone").value.trim(),
+      email: donorEmail,
+      area: document.getElementById("surArea").value.trim(),
+      details: document.getElementById("surItems").value.trim(),
+      stage: "reception",
+      paymentMethod: "تسليم فائض (مجاني)",
+      paymentTargetPhone: "-",
+      paymentAmount: 0,
+      paymentReceiptImg: "",
+      paymentStatus: "فائض بدون رسوم",
+      financeVerifiedPayment: true,
+      receptionDispatchNotice: "",
+      customerReplySent: false,
+      customerReplyText: "",
+      washOps: "فرز وغسل وتعقيم وتغليف",
+      returnCount: 0,
+      returnReason: "",
+      washInspectionAlert: "بانتظار إحالة الفائض من مسؤول الاستقبال.",
+      costPrice: 0,
+      sellPrice: 0,
+      financeNote: "",
+      promoChannel: "الصفحة الرئيسية للزبائن",
+      promoAdNote: "",
+      deliveryMethod: "استلام ميداني من المتبرع",
+      deliveryStatus: "بانتظار الرد والإحالة من مسؤول الاستقبال",
+      history: ["تم تسجيل الفائض وإصدار التذكرة " + ticketId + " وإحالتها لمسؤول الاستقبال."]
+    };
+    data.workflowItems.unshift(wf);
+    saveData();
+    pushPageNotification(`♻️ تسجيل فائض جديد برقم تذكرة (${ticketId}) من (${wf.customer}).`);
+    let mailMsg = "تم عرض التذكرة احتياطياً على الشاشة.";
+    if ((data.emailConfig || {}).autoSendEnabled && (data.emailConfig || {}).applyToSurplus !== false && donorEmail) {
+      const mInfo = await dispatchTicketEmail(wf, donorEmail);
+      mailMsg = mInfo.message;
+    }
+    e.target.reset();
+    const box = document.getElementById("surplusReceipt");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <strong style="color:var(--emerald)">✅ تم تسجيل تذكرة الفائض: <span style="color:var(--primary)">${ticketId}</span></strong>
+        <button type="button" class="btn btn-sm" onclick="copyTicketText('${esc(ticketId)}', '${esc(wf.details)}', '${esc(donorEmail)}')">📋 نسخ التذكرة</button>
+      </div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-top:4px">
+        احتفظ بالرقم <strong>${ticketId}</strong> لمتابعته في واجهة الفحص. <strong>${esc(mailMsg)}</strong>
+      </div>
+    `;
+    renderAll();
+    toast("تم إصدار تذكرة الفائض: " + ticketId);
+  }
+
+  function lookupTicket(e) {
+    e.preventDefault();
+    const res = document.getElementById("ticketLookupResult");
+    res.classList.remove("hidden");
+    if (!data.customerPerms.lookupEnabled) {
+      res.innerHTML = `<div class="ticket-box" style="border-color:var(--accent)">${esc(data.customerPerms.noticeMsg)}</div>`;
+      return;
+    }
+    const code = document.getElementById("ticketLookupInput").value.trim().toUpperCase();
+    const item = data.workflowItems.find(w => w.ticketId.toUpperCase() === code);
+    if (!item) {
+      res.innerHTML = `<div class="ticket-box" style="border-color:var(--rose)"><strong style="color:var(--rose)">لم يتم العثور على تذكرة بالرقم (${esc(code)}).</strong></div>`;
+      return;
+    }
+
+    const replyHtml = item.customerReplySent && item.customerReplyText
+      ? `<div class="alert-box" style="margin-top:10px">
+           <strong style="color:var(--emerald)">📩 رد مسؤول استقبال الطلبات والتواصل:</strong>
+           <div style="margin-top:4px">${esc(item.customerReplyText)}</div>
+         </div>`
+      : `<div class="ticket-box" style="border-color:var(--muted);margin-top:10px">
+           <strong style="color:var(--muted)">⏳ بانتظار رد مسؤول استقبال الطلبات والتواصل:</strong>
+           <div style="font-size:0.84rem;color:var(--muted)">لم يُصدر رد رسمي من مسؤول الاستقبال حتى الآن.</div>
+         </div>`;
+
+    const canPayNow = (!item.isSwap || item.swapApproved) && !item.financeVerifiedPayment && Number(item.paymentAmount) > 0;
+
+    res.innerHTML = `
+      <div class="customer-portal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <span class="pill pill-info">واجهة متابعة الزبون</span>
+            <strong style="font-size:1.05rem;color:var(--primary);margin-right:6px">تذكرة رقم: ${esc(item.ticketId)}</strong>
+          </div>
+          <span class="pill">${esc(STAGE_LABELS[item.stage] || item.stage)}</span>
+        </div>
+        <div style="font-size:0.88rem;margin-top:8px"><strong>الاسم:</strong> ${esc(item.customer)} • <strong>المنطقة:</strong> ${esc(item.area)} • <strong>النوع:</strong> ${esc(item.kind)}</div>
+        <div style="font-size:0.88rem"><strong>التفاصيل:</strong> ${esc(item.details)}</div>
+        <div style="font-size:0.88rem"><strong>حالة الدفع والتبديل:</strong> <span class="pill ${(item.financeVerifiedPayment || (!item.isSwap || item.swapApproved)) ? "" : "pill-warn"}">${esc(item.paymentStatus || "غير محدد")}</span></div>
+        <div style="font-size:0.88rem"><strong>الحالة الحالية:</strong> ${esc(item.deliveryStatus)}</div>
+        ${canPayNow ? `<div style="margin-top:8px"><button type="button" class="btn btn-accent btn-sm" onclick="openPaymentGatewayForTicket('${item.id}')">💳 إتمام التحويل / رفع إشعار التحويل</button></div>` : ""}
+        ${renderPipelineBadges(item)}
+        ${replyHtml}
+      </div>
+    `;
+  }
+
+  function renderAbout() {
+    document.getElementById("aboutTeamBody").innerHTML = data.members.map(m => `
+      <tr>
+        <td>${m.num}</td>
+        <td><strong>${esc(m.name)}</strong></td>
+        <td><span class="pill pill-info">${esc(m.studentId)}</span></td>
+        <td><strong>${esc(m.role)}</strong> ${m.active === false ? `<span class="pill pill-rose">موقوف</span>` : `<span class="pill">نشط</span>`}</td>
+        <td>${esc(m.task)}</td>
+      </tr>
+    `).join("");
+  }
+
+  function quickLoginStaff(studentId) {
+    document.getElementById("teamPassInput").value = studentId;
+    const found = data.members.find(m => m.studentId === studentId);
+    if (!found) { toast("الرقم الجامعي غير موجود."); return; }
+    if (found.active === false && !found.isManager && !found.isDeputy) {
+      toast("حساب هذا المسؤول موقوف حالياً من الإدارة.");
+      return;
+    }
+    loggedStaffMember = found.id;
+    document.getElementById("teamLoginCard").classList.add("hidden");
+    document.getElementById("teamWorkspace").classList.remove("hidden");
+    renderTeamWorkspace();
+    toast("مرحباً بك: " + found.name);
+  }
+
+  function loginTeamMember(e) {
+    e.preventDefault();
+    const p = document.getElementById("teamPassInput").value.trim();
+    quickLoginStaff(p);
+  }
+
+  function logoutTeamMember() {
+    loggedStaffMember = null;
+    document.getElementById("teamPassInput").value = "";
+    document.getElementById("teamWorkspace").classList.add("hidden");
+    document.getElementById("teamLoginCard").classList.remove("hidden");
+  }
+
+  function sendStaffFeedback(e, fromName, fromRole) {
+    e.preventDefault();
+    const type = document.getElementById("fbType").value;
+    const message = document.getElementById("fbMessage").value.trim();
+    if (!message) return;
+    data.staffFeedback.unshift({
+      id: "FB-" + Date.now(),
+      fromName,
+      fromRole,
+      type,
+      message,
+      createdAt: new Date().toISOString().slice(0, 10)
+    });
+    saveData();
+    pushPageNotification(`💬 ${type} من (${fromName}): ${message.slice(0, 80)}`);
+    e.target.reset();
+    renderAll();
+    toast("تم إرسال المقترح/الملاحظة إلى المدير العام ونائب قائد الفريق.");
+  }
+
+  function receptionSubmitOfficial(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "reception")) { toast("صلاحية غير مخولة لهذه المرحلة."); return; }
+    const item = data.workflowItems.find(x => x.id === wfId);
+    if (!item) return;
+    const replyTxt = document.getElementById("rep_" + wfId).value.trim();
+    const nextTarget = document.getElementById("repNext_" + wfId).value;
+    const handoffNote = document.getElementById("repNote_" + wfId).value.trim();
+    if (!replyTxt) { toast("اختر رداً جاهزاً أو اكتب الرد الرسمي للزبون أولاً."); return; }
+
+    item.customerReplyText = replyTxt;
+    item.customerReplySent = true;
+    item.stage = nextTarget;
+    item.deliveryStatus = "أُحيلت رسمياً من مسؤول الاستقبال إلى: " + STAGE_LABELS[nextTarget];
+    item.history = item.history || [];
+    item.history.push(`مسؤول الاستقبال: اعتمد الرد للزبون وأحال التذكرة رسمياً إلى (${STAGE_LABELS[nextTarget]})${handoffNote ? " — مذكرة: " + handoffNote : ""}.`);
+    saveData();
+    pushPageNotification(`📩 تم اعتماد رد الزبون للتذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
+    renderAll();
+    toast("تم اعتماد رد الزبون وإحالة التذكرة رسمياً إلى " + STAGE_LABELS[nextTarget]);
+  }
+
+  function washSubmitOfficial(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "wash")) { toast("صلاحية غير مخولة لهذه المرحلة."); return; }
+    const item = data.workflowItems.find(x => x.id === wfId);
+    if (!item) return;
+    const ops = document.getElementById("washOps_" + wfId).value;
+    const nextTarget = document.getElementById("washNext_" + wfId).value;
+    const memo = document.getElementById("washMemo_" + wfId).value.trim();
+
+    item.washOps = ops;
+    item.stage = nextTarget;
+    item.washInspectionAlert = `أحال مسؤول الغسيل والتعقيم التذكرة (${item.ticketId}) بعد تنفيذ (${ops})${memo ? " — " + memo : ""}.`;
+    item.deliveryStatus = "أُحيلت من مسؤول الغسيل والتعقيم إلى: " + STAGE_LABELS[nextTarget];
+    item.history = item.history || [];
+    item.history.push(`مسؤول الغسيل والتعقيم والتجهيز: نفّذ (${ops}) وأحالها رسمياً إلى (${STAGE_LABELS[nextTarget]})${memo ? " — مذكرة: " + memo : ""}.`);
+    saveData();
+    pushPageNotification(`🧼 تم تجهيز التذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
+    renderAll();
+    toast("تمت الإحالة الرسمية إلى " + STAGE_LABELS[nextTarget]);
+  }
+
+  function inspectSubmitOfficial(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "inspect")) { toast("صلاحية غير مخولة لهذه المرحلة."); return; }
+    const item = data.workflowItems.find(x => x.id === wfId);
+    if (!item) return;
+    const decision = document.getElementById("insDecision_" + wfId).value;
+    const memo = document.getElementById("insMemo_" + wfId).value.trim();
+
+    item.history = item.history || [];
+    if (decision === "return_wash") {
+      if (!memo) { toast("اختر سبباً جاهزاً أو اكتب سبب الإرجاع الرسمي لمسؤول الغسيل والتعقيم."); return; }
+      item.returnCount = (item.returnCount || 0) + 1;
+      item.returnReason = memo;
+      item.washInspectionAlert = `⚠️ إشعار إرجاع رسمي من مسؤول الفحص وضبط الجودة للتذكرة (${item.ticketId}): ${memo}`;
+      item.stage = "wash";
+      item.deliveryStatus = "مُرجعة رسمياً لمسؤول الغسيل والتعقيم لمعالجة الملاحظة";
+      item.history.push(`مسؤول الفحص وضبط الجودة: قرار إرجاع للغسيل والتعقيم (رقم ${item.returnCount}) — السبب: ${memo}`);
+      pushPageNotification(`↩️ إرجاع التذكرة (${item.ticketId}) من الفحص إلى الغسيل والتعقيم: ${memo}`);
+      toast("تم إرجاع التذكرة رسمياً لمسؤول الغسيل والتعقيم مع إشعاره بالسبب.");
+    } else {
+      item.returnReason = "";
+      const finalApproveNote = memo || READY_TEMPLATES.inspectApprove[0];
+      item.washInspectionAlert = `✅ إعلام اعتماد رسمي من مسؤول الفحص: اجتازت التذكرة (${item.ticketId}) الفحص بنجاح وأُحيلت لمسؤول الشؤون المالية.`;
+      item.stage = "finance";
+      item.deliveryStatus = "اجتازت الفحص — أُحيلت رسمياً لمسؤول الشؤون المالية";
+      item.history.push(`مسؤول الفحص وضبط الجودة: اعتماد اجتياز الفحص وإشعار الغسيل وإحالتها لمسؤول الشؤون المالية — ${finalApproveNote}`);
+      pushPageNotification(`✅ اجتازت التذكرة (${item.ticketId}) الفحص وأُحيلت لمسؤول الشؤون المالية.`);
+      toast("تم اعتماد الفحص وإشعار الغسيل وإحالتها لمسؤول الشؤون المالية.");
+    }
+    saveData();
+    renderAll();
+  }
+
+  function financeUpdateRow(wfId, shouldHandOff) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "finance")) { toast("صلاحية غير مخولة لمسؤول الشؤون المالية."); return; }
+    const item = data.workflowItems.find(x => x.id === wfId);
+    if (!item) return;
+    const newDetails = document.getElementById("finDet_" + wfId).value.trim();
+    const newCost = Number(document.getElementById("finCost_" + wfId).value || 0);
+    const newSell = Number(document.getElementById("finSell_" + wfId).value || 0);
+    const newNote = document.getElementById("finNote_" + wfId).value.trim();
+
+    if (newDetails) item.details = newDetails;
+    item.costPrice = newCost;
+    item.sellPrice = newSell;
+    item.paymentAmount = newSell;
+    item.financeNote = newNote;
+    item.history = item.history || [];
+
+    if (shouldHandOff) {
+      item.stage = "promo";
+      item.deliveryStatus = "اعتمدت مالياً بسعر (" + newSell + " شيكل) وأُحيلت لمسؤول الإعلانات والترويج";
+      item.history.push(`مسؤول الشؤون المالية: اعتمد التكلفة (${newCost}) وسعر البيع (${newSell}) وصافي الربح (${newSell - newCost}) وأحالها لمسؤول الإعلانات والترويج.`);
+      pushPageNotification(`💰 تم اعتماد السعر (${newSell} شيكل) للتذكرة (${item.ticketId}) وإحالتها لمسؤول الإعلانات والترويج.`);
+      toast("تم حفظ التعديل المالي وإحالة القطعة بالسعر المعتمد لمسؤول الإعلانات والترويج.");
+    } else {
+      item.history.push(`مسؤول الشؤون المالية: تحرير السجل المالي (تكلفة: ${newCost}، بيع: ${newSell}، صافي ربح: ${newSell - newCost}).`);
+      toast("تم حفظ التعديل في الجدول المالي.");
+    }
+    saveData();
+    renderAll();
+  }
+
+  function financeAddManualRow(e) {
+    e.preventDefault();
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "finance")) { toast("صلاحية غير مخولة لمسؤول الشؤون المالية."); return; }
+    const ticketId = "BDL-FIN-" + Math.floor(100 + Math.random() * 899);
+    const details = document.getElementById("newFinDetails").value.trim();
+    const cost = Number(document.getElementById("newFinCost").value || 0);
+    const sell = Number(document.getElementById("newFinSell").value || 0);
+    const note = document.getElementById("newFinNote").value.trim();
+    const targetStage = document.getElementById("newFinStage").value;
+
+    data.workflowItems.unshift({
+      id: "WF-" + Date.now(),
+      ticketId,
+      kind: "قيد مالي مباشر",
+      isSwap: false,
+      swapApproved: true,
+      customer: "إدخال مسؤول الشؤون المالية",
+      phone: "-",
+      area: "المخزن المركزي",
+      details,
+      stage: targetStage,
+      paymentMethod: "قيد مالي",
+      paymentAmount: sell,
+      financeVerifiedPayment: true,
+      customerReplySent: true,
+      customerReplyText: "قيد معتمد من مسؤول الشؤون المالية.",
+      washOps: "مجهز ومعتمد",
+      returnCount: 0,
+      returnReason: "",
+      washInspectionAlert: "معتمد مالياً.",
+      costPrice: cost,
+      sellPrice: sell,
+      financeNote: note,
+      promoChannel: "الصفحة الرئيسية للزبائن",
+      promoAdNote: note || "قطعة معتمدة بالسعر الرمزي.",
+      deliveryMethod: "تسليم مباشر",
+      deliveryStatus: "مُسجل في الجدول المالي — " + STAGE_LABELS[targetStage],
+      history: [`مسؤول الشؤون المالية: إضافة بند مالي جديد (${details}) بتكلفة ${cost} وسعر بيع ${sell}.`]
+    });
+    saveData();
+    pushPageNotification(`➕ أضاف مسؤول الشؤون المالية بنداً جديداً (${ticketId}: ${details}).`);
+    e.target.reset();
+    renderAll();
+    toast("تمت إضافة البند الجديد إلى الجدول المالي.");
+  }
+
+  function financeDeleteRow(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "finance")) { toast("صلاحية غير مخولة لمسؤول الشؤون المالية."); return; }
+    data.workflowItems = data.workflowItems.filter(w => w.id !== wfId);
+    saveData();
+    renderAll();
+    toast("تم حذف البند من الجدول المالي.");
+  }
+
+  function exportFinanceExcelAndSendToAdmin(actorName) {
+    const rows = data.workflowItems.map(w => {
+      const cost = Number(w.costPrice || 0);
+      const sell = Number(w.sellPrice || 0);
+      const profit = sell - cost;
+      return `<tr>
+        <td>${esc(w.ticketId)}</td>
+        <td>${esc(w.details)}</td>
+        <td>${cost}</td>
+        <td>${sell}</td>
+        <td>${profit}</td>
+        <td>${esc(w.paymentMethod || "-")}</td>
+        <td>${esc(w.financeNote || "")}</td>
+        <td>${esc(STAGE_LABELS[w.stage] || w.stage)}</td>
+      </tr>`;
+    }).join("");
+
+    const totalCost = data.workflowItems.reduce((s, w) => s + Number(w.costPrice || 0), 0);
+    const totalSell = data.workflowItems.reduce((s, w) => s + Number(w.sellPrice || 0), 0);
+    const totalProfit = totalSell - totalCost;
+
+    const xlsHtml = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="UTF-8" /></head>
+      <body>
+        <table border="1">
+          <tr><th>رقم التذكرة</th><th>القطعة/التفاصيل</th><th>تكلفة الشراء/التجهيز</th><th>سعر البيع</th><th>صافي المربح</th><th>طريقة الدفع</th><th>ملاحظة مالية</th><th>المرحلة</th></tr>
+          ${rows}
+          <tr><td colspan="2"><strong>الإجمالي</strong></td><td><strong>${totalCost}</strong></td><td><strong>${totalSell}</strong></td><td><strong>${totalProfit}</strong></td><td colspan="3"></td></tr>
+        </table>
+      </body></html>
+    `;
+
+    const blob = new Blob([xlsHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "baddelha_finances_" + new Date().toISOString().slice(0, 10) + ".xls";
+    a.click();
+    URL.revokeObjectURL(url);
+
+    data.financeSentLogs.unshift({
+      id: "FINLOG-" + Date.now(),
+      sentAt: new Date().toISOString().slice(0, 10),
+      by: actorName || "أحمد علي زياد حامد",
+      totalCost,
+      totalSell,
+      netProfit: totalProfit,
+      rowsCount: data.workflowItems.length,
+      note: "تم تصدير ملف Excel وإرساله إلى المدير العام ونائب قائد الفريق."
+    });
+    saveData();
+    pushPageNotification(`📊 تم تصدير الكشف المالي Excel وإرساله للإدارة (صافي الربح: ${totalProfit} شيكل).`);
+    renderAll();
+    toast("تم تصدير ملف Excel وإرسال الكشف المالي للمدير والنائب.");
+  }
+
+  function promoSubmitOfficial(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "promo")) { toast("صلاحية غير مخولة لمسؤول الإعلانات والترويج."); return; }
+    const item = data.workflowItems.find(x => x.id === wfId);
+    if (!item) return;
+    const title = document.getElementById("adTitle_" + wfId).value.trim() || item.details;
+    const cat = document.getElementById("adCat_" + wfId).value;
+    const size = document.getElementById("adSize_" + wfId).value.trim() || "مقاس قياسي";
+    const channel = document.getElementById("adChannel_" + wfId).value;
+    const caption = document.getElementById("adCap_" + wfId).value.trim() || READY_TEMPLATES.promoCaption[0];
+    const sellPrice = Number(item.sellPrice || 0);
+    const costPrice = Number(item.costPrice || 0);
+
+    data.publishedProducts.unshift({
+      id: "P-" + Date.now(),
+      wfId: item.id,
+      title,
+      category: cat,
+      size,
+      costPrice,
+      sellPrice,
+      profit: sellPrice - costPrice,
+      promoCaption: `[${channel}] ${caption}`,
+      img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=75"
+    });
+
+    item.promoChannel = channel;
+    item.promoAdNote = caption;
+    item.stage = "delivery";
+    item.deliveryStatus = "نُشرت في واجهة الزبائن بالسعر (" + sellPrice + " شيكل) وأُحيلت لمسؤول التسليم وإدارة الفائض";
+    item.history = item.history || [];
+    item.history.push(`مسؤول الإعلانات والترويج: نشر القطعة على (${channel}) بالسعر المعتمد (${sellPrice} شيكل) وأحالها لمسؤول التسليم وإدارة الفائض.`);
+    saveData();
+    pushPageNotification(`📢 تم نشر إعلان (${title}) بالسعر (${sellPrice} شيكل) وإحالة (${item.ticketId}) لمسؤول التسليم.`);
+    renderAll();
+    toast("تم نشر الإعلان بالسعر المعتمد وإحالة التذكرة لمسؤول التسليم وإدارة الفائض.");
+  }
+
+  function deliverySubmitOfficial(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "delivery")) { toast("صلاحية غير مخولة لمسؤول التسليم وإدارة الفائض."); return; }
+    const item = data.workflowItems.find(x => x.id === wfId);
+    if (!item) return;
+    const method = document.getElementById("delMethod_" + wfId).value;
+    const statusChoice = document.getElementById("delStatus_" + wfId).value;
+    const note = document.getElementById("delNote_" + wfId).value.trim();
+
+    item.deliveryMethod = method;
+    item.deliveryStatus = `${statusChoice} (${method})${note ? " — " + note : ""}`;
+    item.history = item.history || [];
+    if (statusChoice === "تم التسليم وإغلاق التذكرة نهائياً") {
+      item.stage = "completed";
+      item.history.push(`مسؤول التسليم وإدارة الفائض: تم التسليم النهائي عبر (${method}) وإغلاق التذكرة${note ? " — " + note : ""}.`);
+      pushPageNotification(`🏁 تم التسليم النهائي وإغلاق التذكرة (${item.ticketId}) عبر (${method}).`);
+      toast("تم التسليم وإغلاق التذكرة رسمياً.");
+    } else {
+      item.history.push(`مسؤول التسليم وإدارة الفائض: تحديث حالة التسليم إلى (${statusChoice}) عبر (${method}).`);
+      pushPageNotification(`🚚 تحديث حالة تسليم التذكرة (${item.ticketId}): ${statusChoice}.`);
+      toast("تم تحديث حالة التسليم.");
+    }
+    saveData();
+    renderAll();
+  }
+
+  function renderTeamWorkspace() {
+    const m = data.members.find(x => x.id === loggedStaffMember);
+    if (!m) return;
+
+    let stageSectionHtml = "";
+
+    if (m.stageKey === "reception") {
+      const items = data.workflowItems.filter(w => w.stage === "reception");
+      const paidApproved = items.filter(w => w.receptionDispatchNotice);
+      stageSectionHtml = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">واجهة مسؤول استقبال الطلبات والتواصل (الاستلام) — الرد والإحالة</span>
+            <span class="pill pill-info">${items.length} تذكرة بانتظار الإحالة</span>
+          </div>
+          ${paidApproved.map(w => `
+            <div class="alert-box">
+              <strong>🔔 إشعار رسمي من مسؤول الشؤون المالية:</strong>
+              <div style="margin-top:4px">${esc(w.receptionDispatchNotice)}</div>
+            </div>
+          `).join("")}
+          ${!items.length ? `<div class="ticket-box">لا توجد تذاكر جديدة لدى مسؤول الاستقبال حالياً.</div>` : items.map(w => `
+            <div class="task-banner">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
+                <div>
+                  ${w.isSwap ? `<span class="pill ${w.swapApproved ? "" : "pill-warn"}">${w.swapApproved ? "تبديل معتمد من الإدارة" : "تبديل بانتظار موافقة الإدارة"}</span>` : ""}
+                  <span class="pill ${w.financeVerifiedPayment ? "" : "pill-warn"}">${esc(w.paymentStatus || "بانتظار الدفع")}</span>
+                  <span class="pill pill-info">${esc(w.kind)} • ${esc(w.area)}</span>
+                </div>
+              </div>
+              <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)} • <strong>المبلغ:</strong> ${Number(w.paymentAmount || w.sellPrice || 0)} شيكل</div>
+              <div class="dispatch-panel">
+                <div class="form-group">
+                  <label>1. الرد الرسمي للزبون (اختر رسالة جاهزة أو عدّلها)</label>
+                  <div class="template-chips">
+                    ${READY_TEMPLATES.receptionReply.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('rep_${w.id}', '${esc(t)}')">+ رد جاهز: ${esc(t.slice(0, 34))}...</button>`).join("")}
+                  </div>
+                  <input type="text" id="rep_${w.id}" value="${esc(w.customerReplyText)}" placeholder="اختر رداً جاهزاً أو اكتب الرد الرسمي للزبون..." />
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>2. تحديد الجهة المستلمة للإحالة الرسمية</label>
+                    <select id="repNext_${w.id}">
+                      <option value="wash">إحالة إلى: مسؤول الغسيل والتعقيم والتجهيز</option>
+                      <option value="delivery">إحالة مباشرة إلى: مسؤول التسليم وإدارة الفائض</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>3. مذكرة الإحالة للمسؤول المستلم</label>
+                    <div class="template-chips">
+                      ${READY_TEMPLATES.receptionHandoff.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('repNote_${w.id}', '${esc(t)}')">+ مذكرة جاهزة</button>`).join("")}
+                    </div>
+                    <input type="text" id="repNote_${w.id}" placeholder="تعليمات رسمية للقسم المستلم..." />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="receptionSubmitOfficial('${w.id}')">اعتماد الرد للزبون وإصدار الإحالة الرسمية ←</button>
+              </div>
+              ${renderHistoryLog(w)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (m.stageKey === "wash") {
+      const items = data.workflowItems.filter(w => w.stage === "wash");
+      stageSectionHtml = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">واجهة مسؤول الغسيل والتعقيم والتجهيز — التنفيذ والإحالة للفحص</span>
+            <span class="pill pill-info">${items.length} تذكرة في الغسيل والتعقيم</span>
+          </div>
+          ${data.workflowItems.filter(w => w.washInspectionAlert).slice(0, 4).map(w => `
+            <div class="${w.returnReason ? "return-alert-box" : "alert-box"}">
+              <strong>تذكرة ${esc(w.ticketId)}:</strong> ${esc(w.washInspectionAlert)}
+            </div>
+          `).join("")}
+          ${!items.length ? `<div class="ticket-box">لا توجد قطع في مرحلة الغسيل والتعقيم حالياً.</div>` : items.map(w => `
+            <div class="task-banner">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)}</strong>
+                ${w.returnCount > 0 ? `<span class="pill pill-rose">مُرجعة من الفحص (${w.returnCount} مرة)</span>` : `<span class="pill pill-info">جاهزة للتجهيز</span>`}
+              </div>
+              <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)}</div>
+              ${w.returnReason ? `<div class="return-alert-box"><strong>سبب الإرجاع من الفحص:</strong> ${esc(w.returnReason)}</div>` : ""}
+              <div class="dispatch-panel">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>1. نوع المعالجة المنفذة</label>
+                    <select id="washOps_${w.id}">
+                      <option value="غسل وتعقيم + كيّ + تغليف كامل">غسل وتعقيم + كيّ + تغليف كامل</option>
+                      <option value="معالجة ملاحظة الفحص وإعادة التعقيم">معالجة ملاحظة الفحص وإعادة التعقيم</option>
+                      <option value="صيانة وتنظيف وتغليف">صيانة وتنظيف وتغليف</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>2. الإحالة الرسمية إلى</label>
+                    <select id="washNext_${w.id}">
+                      <option value="inspect">إحالة إلى: مسؤول الفحص وضبط الجودة</option>
+                      <option value="reception">إعادة لمسؤول الاستقبال للتوضيح من الزبون</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>3. مذكرة الإحالة لمسؤول الفحص وضبط الجودة</label>
+                  <div class="template-chips">
+                    ${READY_TEMPLATES.washMemo.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('washMemo_${w.id}', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                  </div>
+                  <input type="text" id="washMemo_${w.id}" placeholder="ملاحظة جاهزية القطعة للفحص..." />
+                </div>
+                <button type="button" class="btn btn-emerald" onclick="washSubmitOfficial('${w.id}')">إصدار إحالة رسمية إلى مسؤول الفحص وضبط الجودة ←</button>
+              </div>
+              ${renderHistoryLog(w)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (m.stageKey === "inspect") {
+      const items = data.workflowItems.filter(w => w.stage === "inspect");
+      stageSectionHtml = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">واجهة مسؤول الفحص وضبط الجودة — قرار الاعتماد أو الإرجاع الرسمي</span>
+            <span class="pill pill-info">${items.length} تذكرة بانتظار الفحص</span>
+          </div>
+          ${!items.length ? `<div class="ticket-box">لا توجد قطع بانتظار الفحص حالياً.</div>` : items.map(w => `
+            <div class="task-banner">
+              <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.details)})</strong>
+              <div style="font-size:0.84rem;color:var(--muted)">معالجة مسؤول الغسيل والتعقيم: ${esc(w.washOps)}</div>
+              <div class="dispatch-panel">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>1. القرار الرسمي للفحص</label>
+                    <select id="insDecision_${w.id}">
+                      <option value="approve_finance">✅ اعتماد اجتياز الفحص + إعلام الغسيل + إحالة لمسؤول الشؤون المالية</option>
+                      <option value="return_wash">↩️ إرجاع رسمي لمسؤول الغسيل والتعقيم والتجهيز (مع ذكر السبب)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>2. سبب الإرجاع أو مذكرة الاعتماد (رسائل جاهزة)</label>
+                    <div class="template-chips">
+                      <button type="button" class="chip-btn" onclick="applyReadyText('insMemo_${w.id}', '${esc(READY_TEMPLATES.inspectApprove[0])}')">+ اعتماد جاهز</button>
+                      ${READY_TEMPLATES.inspectReturn.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('insMemo_${w.id}', '${esc(t)}')">+ إرجاع جاهز</button>`).join("")}
+                    </div>
+                    <input type="text" id="insMemo_${w.id}" placeholder="اختر رسالة جاهزة أو اكتب سبب الإرجاع / الاعتماد..." />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="inspectSubmitOfficial('${w.id}')">تنفيذ القرار الرسمي وإرسال الإشعار ←</button>
+              </div>
+              ${renderHistoryLog(w)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (m.stageKey === "finance") {
+      const totalCost = data.workflowItems.reduce((s, w) => s + Number(w.costPrice || 0), 0);
+      const totalSell = data.workflowItems.reduce((s, w) => s + Number(w.sellPrice || 0), 0);
+      const netProfit = totalSell - totalCost;
+      const marginPct = totalSell > 0 ? ((netProfit / totalSell) * 100).toFixed(1) : "0.0";
+      const avgSell = data.workflowItems.length > 0 ? (totalSell / data.workflowItems.length).toFixed(1) : "0.0";
+      const pendingTransfers = data.workflowItems.filter(w => !w.financeVerifiedPayment && Number(w.paymentAmount) > 0 && (!w.isSwap || w.swapApproved));
+
+      stageSectionHtml = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">واجهة مسؤول الشؤون المالية — اعتماد التحويلات وأرقام الدفع والجدول المالي</span>
+            <button type="button" class="btn btn-emerald" onclick="exportFinanceExcelAndSendToAdmin('${esc(m.name)}')">📊 تصدير Excel وإرسال للمدير والنائب</button>
+          </div>
+
+          ${renderWalletNumbersEditorHtml()}
+
+          <div class="dispatch-panel" style="margin-bottom:14px;border-color:var(--emerald)">
+            <div class="card-head" style="margin-bottom:8px">
+              <span class="card-title" style="font-size:1rem">🧾 مراجعة إشعارات التحويل المرفوعة من الزبائن وإبلاغ مسؤول الاستلام</span>
+              <span class="pill pill-warn">${pendingTransfers.length} تحويل بانتظار الاعتماد</span>
+            </div>
+            ${!pendingTransfers.length ? `<div class="ticket-box">لا توجد إشعارات تحويل جديدة بانتظار الاعتماد حالياً.</div>` : pendingTransfers.map(w => `
+              <div class="task-banner">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>تذكرة ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
+                  <span class="pill pill-warn">${esc(w.paymentMethod || "محفظة")} • المبلغ: ${Number(w.paymentAmount)} شيكل</span>
+                </div>
+                <div style="font-size:0.88rem;margin:4px 0"><strong>الطلبية:</strong> ${esc(w.details)} • <strong>الرقم المحوّل إليه:</strong> ${esc(w.paymentTargetPhone || "-")}</div>
+                ${w.paymentReceiptImg ? `<img src="${w.paymentReceiptImg}" class="receipt-thumb" alt="إشعار التحويل" />` : `<div style="font-size:0.82rem;color:var(--muted)">لم تُرفع صورة الإشعار بعد من الزبون.</div>`}
+                <div style="margin-top:8px">
+                  <button type="button" class="btn btn-emerald btn-sm" onclick="financeApproveTransferToReception('${w.id}')">
+                    ✅ اعتماد التحويل وإبلاغ مسؤول الاستلام (تم التحويل — اشتغل بالطلبية) ←
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">عدد البنود المالية</div></div>
+            <div class="kpi-box"><div class="kpi-val">${totalCost} شيكل</div><div class="kpi-lbl">إجمالي التكلفة</div></div>
+            <div class="kpi-box"><div class="kpi-val">${totalSell} شيكل</div><div class="kpi-lbl">إجمالي المبيعات الرمزية</div></div>
+            <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald)">${netProfit} شيكل</div><div class="kpi-lbl">صافي المربح الكلي</div></div>
+            <div class="kpi-box"><div class="kpi-val" style="color:var(--teal)">${marginPct}%</div><div class="kpi-lbl">هامش صافي الربح</div></div>
+            <div class="kpi-box"><div class="kpi-val">${avgSell} شيكل</div><div class="kpi-lbl">متوسط سعر القطعة</div></div>
+          </div>
+
+          <div class="dispatch-panel" style="margin-bottom:14px">
+            <strong style="color:var(--primary)">➕ إضافة سجل مالي جديد للجدول</strong>
+            <form onsubmit="financeAddManualRow(event)" style="margin-top:8px">
+              <div class="grid-2">
+                <div class="form-group"><label>اسم القطعة / البيان</label><input type="text" id="newFinDetails" required placeholder="مثال: معطف شتوي رجالي" /></div>
+                <div class="form-group"><label>المرحلة المستهدفة</label>
+                  <select id="newFinStage">
+                    <option value="promo">إحالة مباشرة لمسؤول الإعلانات والترويج</option>
+                    <option value="finance">إبقاء لدى مسؤول الشؤون المالية</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>التكلفة (شيكل)</label><input type="number" id="newFinCost" required value="0" /></div>
+                <div class="form-group"><label>السعر الرمزي / البيع (شيكل)</label><input type="number" id="newFinSell" required value="0" /></div>
+              </div>
+              <div class="form-group">
+                <label>ملاحظة مالية</label>
+                <div class="template-chips">
+                  ${READY_TEMPLATES.financeNote.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('newFinNote', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                </div>
+                <input type="text" id="newFinNote" placeholder="ملاحظة حول التسعير أو الربح..." />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">إضافة إلى الجدول المالي</button>
+            </form>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>التذكرة</th>
+                  <th>القطعة / البيان (قابل للتحرير)</th>
+                  <th>التكلفة</th>
+                  <th>السعر</th>
+                  <th>صافي المربح</th>
+                  <th>ملاحظة مالية</th>
+                  <th>المرحلة</th>
+                  <th>إجراءات التحرير والإحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.workflowItems.map(w => {
+                  const c = Number(w.costPrice || 0);
+                  const s = Number(w.sellPrice || 0);
+                  const profit = s - c;
+                  return `<tr>
+                    <td><strong>${esc(w.ticketId)}</strong></td>
+                    <td><input type="text" class="tbl-input" id="finDet_${w.id}" value="${esc(w.details)}" /></td>
+                    <td><input type="number" class="tbl-input" id="finCost_${w.id}" value="${c}" /></td>
+                    <td><input type="number" class="tbl-input" id="finSell_${w.id}" value="${s}" /></td>
+                    <td><strong style="color:${profit >= 0 ? "var(--emerald)" : "var(--rose)"}">${profit} شيكل</strong></td>
+                    <td><input type="text" class="tbl-input" id="finNote_${w.id}" value="${esc(w.financeNote || "")}" placeholder="ملاحظة..." /></td>
+                    <td><span class="pill pill-info">${esc(STAGE_LABELS[w.stage] || w.stage)}</span></td>
+                    <td>
+                      <div class="btn-group">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="financeUpdateRow('${w.id}', false)">💾 حفظ التعديل</button>
+                        <button type="button" class="btn btn-emerald btn-sm" onclick="financeUpdateRow('${w.id}', true)">📤 اعتماد وإحالة للترويج ←</button>
+                        <button type="button" class="btn btn-rose btn-sm" onclick="financeDeleteRow('${w.id}')">حذف</button>
+                      </div>
+                    </td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (m.stageKey === "promo") {
+      const items = data.workflowItems.filter(w => w.stage === "promo");
+      stageSectionHtml = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">واجهة مسؤول الإعلانات والترويج — النشر بالسعر المعتمد من الشؤون المالية</span>
+            <span class="pill pill-info">${items.length} قطعة واردة من الشؤون المالية</span>
+          </div>
+          ${!items.length ? `<div class="ticket-box">لا توجد قطع محالة من مسؤول الشؤون المالية بانتظار النشر حالياً.</div>` : items.map(w => `
+            <div class="task-banner">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                <strong>تذكرة ${esc(w.ticketId)} — السعر المسلّم من المالية: <span class="pill pill-warn">${Number(w.sellPrice)} شيكل</span></strong>
+                <span class="pill">تكلفة: ${Number(w.costPrice)} • صافي ربح: ${Number(w.sellPrice) - Number(w.costPrice)} شيكل</span>
+              </div>
+              <div class="dispatch-panel">
+                <div class="grid-2">
+                  <div class="form-group"><label>1. اسم القطعة في الإعلان</label><input type="text" id="adTitle_${w.id}" value="${esc(w.details)}" /></div>
+                  <div class="form-group"><label>2. الفئة</label><select id="adCat_${w.id}"><option>ملابس أطفال</option><option>ملابس كبار</option><option>مستلزمات مدرسية</option><option>مستلزمات منزلية</option></select></div>
+                  <div class="form-group"><label>3. المقاس</label><input type="text" id="adSize_${w.id}" value="مقاس قياسي" /></div>
+                  <div class="form-group"><label>4. قناة النشر والترويج</label>
+                    <select id="adChannel_${w.id}">
+                      <option value="الصفحة الرئيسية للزبائن">الصفحة الرئيسية للزبائن</option>
+                      <option value="عرض ترويجي مميز للأسر">عرض ترويجي مميز للأسر</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>5. نص الإعلان والترويج (نصوص جاهزة)</label>
+                  <div class="template-chips">
+                    ${READY_TEMPLATES.promoCaption.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('adCap_${w.id}', '${esc(t)}')">+ إعلان جاهز</button>`).join("")}
+                  </div>
+                  <input type="text" id="adCap_${w.id}" value="${esc(w.promoAdNote || READY_TEMPLATES.promoCaption[0])}" />
+                </div>
+                <button type="button" class="btn btn-emerald" onclick="promoSubmitOfficial('${w.id}')">نشر الإعلان على الصفحة وإحالة التذكرة لمسؤول التسليم والفائض ←</button>
+              </div>
+              ${renderHistoryLog(w)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      const items = data.workflowItems.filter(w => w.stage === "delivery" || w.stage === "completed");
+      stageSectionHtml = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">واجهة مسؤول التسليم وإدارة الفائض — إتمام التسليم وإغلاق التذاكر</span>
+            <span class="pill pill-info">${items.length} تذكرة</span>
+          </div>
+          ${!items.length ? `<div class="ticket-box">لا توجد تذاكر في مرحلة التسليم حالياً.</div>` : items.map(w => `
+            <div class="task-banner">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
+                <span class="pill">${esc(STAGE_LABELS[w.stage] || w.stage)}</span>
+              </div>
+              <div style="font-size:0.88rem;margin:4px 0">${esc(w.details)} • <strong>الحالة:</strong> ${esc(w.deliveryStatus)}</div>
+              ${w.stage !== "completed" ? `
+                <div class="dispatch-panel">
+                  <div class="grid-2">
+                    <div class="form-group">
+                      <label>1. آلية التسليم / الاستلام</label>
+                      <select id="delMethod_${w.id}">
+                        <option value="تسليم مباشر للزبون">تسليم مباشر للزبون</option>
+                        <option value="استلام ميداني للفائض">استلام ميداني للفائض</option>
+                        <option value="تسليم في نقطة التوزيع">تسليم في نقطة التوزيع</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>2. الإجراء الرسمي</label>
+                      <select id="delStatus_${w.id}">
+                        <option value="تم التسليم وإغلاق التذكرة نهائياً">✅ تم التسليم وإغلاق التذكرة نهائياً</option>
+                        <option value="قيد التواصل لتحديد موعد التسليم">⏳ قيد التواصل لتحديد موعد التسليم</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>3. ملاحظة التسليم (رسائل جاهزة)</label>
+                    <div class="template-chips">
+                      ${READY_TEMPLATES.deliveryNote.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('delNote_${w.id}', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                    </div>
+                    <input type="text" id="delNote_${w.id}" placeholder="اسم المستلم أو ملاحظة الإغلاق..." />
+                  </div>
+                  <button type="button" class="btn btn-emerald" onclick="deliverySubmitOfficial('${w.id}')">تنفيذ إجراء التسليم الرسمي</button>
+                </div>
+              ` : ""}
+              ${renderHistoryLog(w)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    const suggestionsAndSwotHtml = `
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">تقديم مقترح أو ملاحظة وتحليل SWOT للفريق</span>
+          <button type="button" class="btn btn-teal btn-sm" onclick="toggleSwot('staff')">
+            ${swotVisibleState.staff ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
+          </button>
+        </div>
+        ${renderSwotBlock("staff")}
+        <form onsubmit="sendStaffFeedback(event, '${esc(m.name)}', '${esc(m.role)}')" style="margin-top:12px">
+          <div class="form-group">
+            <label>النوع</label>
+            <select id="fbType">
+              <option value="مقترح تطوير">مقترح تطوير</option>
+              <option value="ملاحظة تشغيل">ملاحظة تشغيل</option>
+              <option value="شكوى">شكوى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نص المقترح أو الملاحظة</label>
+            <textarea id="fbMessage" required placeholder="اكتب مقترحك أو ملاحظتك ليشاركها الفريق ويراجعها المدير والنائب..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-indigo">إرسال المقترح إلى الإدارة والفريق</button>
+        </form>
+        ${data.staffFeedback.length ? `
+          <div style="margin-top:14px">
+            <strong style="color:var(--primary)">💡 مقترحات وملاحظات الفريق المسجلة:</strong>
+            ${data.staffFeedback.map(f => `
+              <div class="task-banner" style="margin-top:8px;margin-bottom:6px">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>${esc(f.fromName)} <span style="color:var(--muted)">(${esc(f.fromRole)})</span></strong>
+                  <span class="pill pill-indigo">${esc(f.type)} • ${esc(f.createdAt)}</span>
+                </div>
+                <div style="font-size:0.88rem;margin-top:4px">${esc(f.message)}</div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+
+    document.getElementById("teamWorkspace").innerHTML = `
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-info">${esc(m.role)}</span>
+            <h2 class="card-title" style="margin-top:4px">${esc(m.name)} (${esc(m.studentId)})</h2>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-teal btn-sm" onclick="toggleSwot('staff')">📈 تحليل SWOT</button>
+            <button type="button" class="btn btn-rose" onclick="logoutTeamMember()">تسجيل الخروج</button>
+          </div>
+        </div>
+        <div class="task-banner">
+          <strong>📌 مسؤوليتك الرسمية المكلف بها في المنصة:</strong>
+          <div style="font-weight:800;margin-top:4px">${esc(m.task)}</div>
+          <div style="margin-top:6px;font-size:0.86rem;color:var(--accent)"><strong>تنبيه الصلاحية:</strong> ${esc(m.note)}</div>
+        </div>
+      </div>
+      ${stageSectionHtml}
+      ${suggestionsAndSwotHtml}
+    `;
+  }
+
+  function quickLoginAdmin(mode) {
+    if (mode === "deputy") {
+      adminSessionRole = "deputy";
+      syncVisibility();
+      renderManagerConsole();
+      toast("تم دخول نائب قائد الفريق (محمد طلعت صالح الدغمه) بكامل الصلاحيات الإدارية.");
+    }
+  }
+
+  function loginManagerOrDeputy(e) {
+    e.preventDefault();
+    const val = document.getElementById("managerPassInput").value.trim();
+    if (val === MANAGER_SECRET) {
+      adminSessionRole = "manager";
+    } else if (val === DEPUTY_ID) {
+      adminSessionRole = "deputy";
+    } else {
+      toast("بيانات الدخول غير صحيحة.");
+      return;
+    }
+    document.getElementById("managerPassInput").value = "";
+    syncVisibility();
+    renderManagerConsole();
+    toast(adminSessionRole === "deputy"
+      ? "تم دخول نائب قائد الفريق (محمد طلعت صالح الدغمه) بكامل صلاحيات المدير."
+      : "تم دخول المدير العام (محمد رائد وصفي حمد).");
+  }
+
+  function logoutAdmin() {
+    adminSessionRole = null;
+    syncVisibility();
+    renderManagerConsole();
+    toast("تم تسجيل الخروج من لوحة الإدارة.");
+  }
+
+  function mgrSendMemberNotification(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    pushPageNotification(`🔔 إشعار إداري للمسؤول (${m.name}): تم إرسال تنبيه من لوحة الإدارة.`, true);
+    toast("تم إرسال إشعار للمسؤول: " + m.name);
+  }
+
+  function mgrToggleMemberActive(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    if (m.isManager || m.isDeputy) {
+      toast("لا يمكن إيقاف حساب المدير العام أو نائب قائد الفريق.");
+      return;
+    }
+    m.active = m.active === false ? true : false;
+    saveData();
+    pushPageNotification(`👤 تم ${m.active ? "تفعيل" : "إيقاف"} حساب المسؤول: ${m.name}.`);
+    renderAll();
+    toast((m.active ? "تم تفعيل " : "تم إيقاف ") + m.name);
+  }
+
+  function mgrCycleMemberRole(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    const roles = [
+      "مسؤول استقبال الطلبات والتواصل (الاستلام)",
+      "مسؤول الغسيل والتعقيم والتجهيز",
+      "مسؤول الفحص وضبط الجودة",
+      "مسؤول الشؤون المالية",
+      "مسؤول الإعلانات والترويج",
+      "مسؤول التسليم وإدارة الفائض"
+    ];
+    const idx = roles.indexOf(m.role);
+    m.role = roles[(idx + 1) % roles.length];
+    saveData();
+    pushPageNotification(`🔄 تم تحديث صفة (${m.name}) إلى: ${m.role}.`);
+    renderAll();
+    toast("تم تحديث صفة " + m.name);
+  }
+
+  function renderManagerConsole() {
+    const loginCard = document.getElementById("managerLoginCard");
+    const consoleBox = document.getElementById("managerConsole");
+    if (!adminSessionRole) {
+      loginCard.classList.remove("hidden");
+      consoleBox.classList.add("hidden");
+      return;
+    }
+    loginCard.classList.add("hidden");
+    consoleBox.classList.remove("hidden");
+
+    const roleTitle = adminSessionRole === "deputy"
+      ? "نائب قائد الفريق — محمد طلعت صالح الدغمه (صلاحيات المدير كاملة)"
+      : "المدير العام — محمد رائد وصفي حمد";
+
+    const pendingSwaps = data.workflowItems.filter(w => w.isSwap && !w.swapApproved);
+    const totalCost = data.workflowItems.reduce((s, w) => s + Number(w.costPrice || 0), 0);
+    const totalSell = data.workflowItems.reduce((s, w) => s + Number(w.sellPrice || 0), 0);
+    const netProfit = totalSell - totalCost;
+    const eCfg = Object.assign({}, EMAILJS_DEFAULTS, data.emailConfig || {});
+
+    consoleBox.innerHTML = `
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-warn">${esc(roleTitle)}</span>
+            <h2 class="card-title" style="margin-top:4px">لوحة التحكم الإدارية وموافقات التبديل وتحليل SWOT</h2>
+          </div>
+          <div class="btn-group">
+            <span class="pill" id="mgrSyncPill">☁️ السحابة: ${cloudConnected ? "متصلة" : esc(cloudStatusDetail)} (${esc(cloudLastSyncTime)})</span>
+            <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
+            <button type="button" class="btn btn-teal" onclick="toggleSwot('manager')">
+              ${swotVisibleState.manager ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
+            </button>
+            <button type="button" class="btn btn-emerald" onclick="exportFinanceExcelAndSendToAdmin('${esc(roleTitle)}')">📊 تصدير Excel المالي</button>
+            <button type="button" class="btn" onclick="exportJsonBackup()">💾 نسخة احتياطية JSON</button>
+            <button type="button" class="btn btn-rose" onclick="logoutAdmin()">تسجيل خروج</button>
+          </div>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">
+          <strong>رابط قاعدة البيانات السحابية:</strong> <code>${esc(FIREBASE_DB_URL)}</code> — <strong>الحالة:</strong> ${esc(cloudStatusDetail)}
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">إجمالي التذاكر في السلسلة</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="color:var(--accent)">${pendingSwaps.length}</div><div class="kpi-lbl">طلبات تبديل بانتظار الموافقة</div></div>
+          <div class="kpi-box"><div class="kpi-val">${totalSell} شيكل</div><div class="kpi-lbl">إجمالي البيع</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald)">${netProfit} شيكل</div><div class="kpi-lbl">صافي المربح</div></div>
+        </div>
+        ${renderSwotBlock("manager")}
+      </div>
+
+      <div class="card" style="border-color:var(--accent)">
+        <div class="card-head">
+          <span class="card-title">🔄 اعتماد طلبات التبديل قبل إتاحة الدفع للزبون</span>
+          <span class="pill pill-warn">${pendingSwaps.length} طلب تبديل بانتظار الموافقة</span>
+        </div>
+        ${!pendingSwaps.length
+          ? `<div class="ticket-box">لا توجد طلبات تبديل معلقة بانتظار الموافقة حالياً.</div>`
+          : pendingSwaps.map(w => `
+            <div class="task-banner">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                <strong>تذكرة تبديل ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
+                <span class="pill pill-warn">المبلغ المحدد: ${Number(w.paymentAmount)} شيكل • ${esc(w.area)}</span>
+              </div>
+              <div style="font-size:0.88rem;margin:4px 0"><strong>تفاصيل التبديل:</strong> ${esc(w.details)}</div>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="adminApproveSwapRequest('${w.id}')">
+                ✅ الموافقة على طلب التبديل وإتاحة واجهة الدفع للزبون
+              </button>
+            </div>
+          `).join("")
+        }
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">💳 إدارة أرقام الدفع الإلكتروني على الأزرار (جوال بي، بال بي، بنك فلسطين، مالتشات)</span>
+          <span class="pill">صلاحية الإدارة ومسؤول الشؤون المالية</span>
+        </div>
+        ${renderWalletNumbersEditorHtml()}
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">✉️ إعدادات إرسال التذكرة تلقائياً بالبريد الإلكتروني (EmailJS)</span>
+          <span class="pill ${eCfg.autoSendEnabled ? "" : "pill-warn"}">${eCfg.autoSendEnabled ? "الإرسال التلقائي مفعل" : "الإرسال التلقائي متوقف"}</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>تفعيل الإرسال التلقائي للتذكرة بالبريد عند تسجيل الطلب</label>
+            <select id="cfgEmailEnabled">
+              <option value="true" ${eCfg.autoSendEnabled ? "selected" : ""}>مفعل — إرسال تلقائي لبريد الزبون</option>
+              <option value="false" ${!eCfg.autoSendEnabled ? "selected" : ""}>متوقف — عرض احتياطي على الشاشة فقط</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>تطبيق الإرسال التلقائي أيضاً على تذاكر الفائض</label>
+            <select id="cfgEmailSurplus">
+              <option value="true" ${eCfg.applyToSurplus !== false ? "selected" : ""}>نعم — يشمل الطلبات والفائض</option>
+              <option value="false" ${eCfg.applyToSurplus === false ? "selected" : ""}>الطلبات فقط</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>اسم المرسل الظاهر في الرسالة</label>
+            <input type="text" id="cfgEmailSender" value="${esc(eCfg.senderName)}" />
+          </div>
+          <div class="form-group">
+            <label>عنوان البريد / Subject Template</label>
+            <input type="text" id="cfgEmailSubject" value="${esc(eCfg.subjectTemplate)}" />
+          </div>
+          <div class="form-group">
+            <label>EmailJS Public Key</label>
+            <input type="text" id="cfgEmailPubKey" value="${esc(eCfg.publicKey)}" placeholder="2iqnfUvj6FxQvhr0A" />
+          </div>
+          <div class="form-group">
+            <label>EmailJS Service ID / Template ID</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" id="cfgEmailServiceId" value="${esc(eCfg.serviceId)}" placeholder="service_b3618gj" />
+              <input type="text" id="cfgEmailTemplateId" value="${esc(eCfg.templateId)}" placeholder="template_qma7ukl" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>قالب نص الرسالة (يدعم المتغيرات: {{ticketId}}، {{customer}}، {{kind}}، {{area}}، {{details}})</label>
+          <textarea id="cfgEmailBody">${esc(eCfg.bodyTemplate)}</textarea>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="saveEmailSettings()">💾 حفظ إعدادات وقالب البريد</button>
+          <button type="button" class="btn btn-teal btn-sm" onclick="testEmailTemplatePreview()">👁️ معاينة القالب</button>
+        </div>
+        <div id="emailTemplatePreviewBox" class="ticket-box hidden" style="margin-top:10px"></div>
+        ${(data.emailLogs && data.emailLogs.length) ? `
+          <div style="margin-top:12px">
+            <strong style="font-size:0.86rem;color:var(--primary)">سجل إرسال البريد الأخير:</strong>
+            <ul class="log-list">
+              ${data.emailLogs.slice(0, 5).map(l => `<li>• [${esc(l.sentAt)}] تذكرة ${esc(l.ticketId)} إلى ${esc(l.toEmail)} — ${esc(l.note)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">1. إيقاف المنصة للصيانة وتشغيل المنصة</span>
+          <span class="pill ${data.maintenanceMode ? "pill-warn" : ""}">${data.maintenanceMode ? "في وضع الصيانة" : "المنصة تعمل"}</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>عنوان شاشة الصيانة</label><input type="text" id="cfgMaintTitle" value="${esc(data.maintTitle)}" /></div>
+          <div class="form-group"><label>رسالة الصيانة</label><input type="text" id="cfgMaintMsg" value="${esc(data.maintMessage)}" /></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-rose" onclick="setPlatformMaintenance(true)">🛑 إيقاف المنصة للصيانة</button>
+          <button type="button" class="btn btn-emerald" onclick="setPlatformMaintenance(false)">✅ تشغيل المنصة</button>
+          <button type="button" class="btn btn-primary" onclick="saveMaintenanceTexts()">حفظ نص الصيانة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">2. صلاحيات الزبائن</span></div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>القطع وطلبات الشراء/التبديل</label>
+            <select id="permOrdersEnabled">
+              <option value="true" ${data.customerPerms.ordersEnabled ? "selected" : ""}>مفعل</option>
+              <option value="false" ${!data.customerPerms.ordersEnabled ? "selected" : ""}>موقوف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>تسليم المستلزمات الفائضة</label>
+            <select id="permSurplusEnabled">
+              <option value="true" ${data.customerPerms.surplusEnabled ? "selected" : ""}>مفعل</option>
+              <option value="false" ${!data.customerPerms.surplusEnabled ? "selected" : ""}>موقوف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>فحص حالة الطلب بالتذكرة</label>
+            <select id="permLookupEnabled">
+              <option value="true" ${data.customerPerms.lookupEnabled ? "selected" : ""}>مفعل</option>
+              <option value="false" ${!data.customerPerms.lookupEnabled ? "selected" : ""}>موقوف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رسالة التنويه للزبائن</label>
+            <input type="text" id="permNoticeMsg" value="${esc(data.customerPerms.noticeMsg)}" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="saveCustomerPermissions()">حفظ صلاحيات الزبائن</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">3. تغيير الشعارات وصورة بوابة الدخول</span></div>
+        <div class="grid-3">
+          <div class="item-card" style="padding:12px">
+            <strong>شعار «بدّلها» (زاوية اليسار)</strong>
+            <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoBaddelhaUrl" value="${esc(data.logos.baddelhaUrl || "")}" /></div>
+            <div class="form-group"><label>رفع صورة من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'baddelha')" /></div>
+          </div>
+          <div class="item-card" style="padding:12px">
+            <strong>شعار الكلية الجامعية للعلوم التطبيقية (زاوية اليمين)</strong>
+            <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoCollegeUrl" value="${esc(data.logos.collegeUrl || "")}" /></div>
+            <div class="form-group"><label>رفع صورة من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'college')" /></div>
+          </div>
+          <div class="item-card" style="padding:12px">
+            <strong>خلفية بوابة الدخول المقوّسة</strong>
+            <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoGateBgUrl" value="${esc(data.logos.gateBgUrl || "")}" /></div>
+            <div class="form-group"><label>رفع صورة بوابة الكلية من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'gateBg')" /></div>
+          </div>
+        </div>
+        <div class="btn-group" style="margin-top:10px">
+          <button type="button" class="btn btn-primary" onclick="saveLogoUrls()">اعتماد الروابط</button>
+          <button type="button" class="btn" onclick="resetDefaultLogos()">استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">4. مقترحات وملاحظات وشكاوى الفريق (للمدير والنائب)</span></div>
+        ${!data.staffFeedback.length ? `<div class="ticket-box">لا توجد مقترحات أو ملاحظات حالياً.</div>` : data.staffFeedback.map(f => `
+          <div class="task-banner">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+              <strong>${esc(f.fromName)} — <span style="color:var(--muted)">${esc(f.fromRole)}</span></strong>
+              <span class="pill ${f.type === "شكوى" ? "pill-rose" : "pill-info"}">${esc(f.type)} • ${esc(f.createdAt)}</span>
+            </div>
+            <p style="margin-top:6px;font-size:0.9rem">${esc(f.message)}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">5. سجل الكشوف المالية المرسلة للإدارة</span></div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>التاريخ</th><th>المرسل</th><th>إجمالي التكلفة</th><th>إجمالي البيع</th><th>صافي المربح</th><th>ملاحظة</th></tr></thead>
+            <tbody>
+              ${data.financeSentLogs.map(l => `
+                <tr>
+                  <td>${esc(l.sentAt)}</td>
+                  <td>${esc(l.by)}</td>
+                  <td>${l.totalCost} شيكل</td>
+                  <td>${l.totalSell} شيكل</td>
+                  <td><strong>${l.netProfit} شيكل</strong></td>
+                  <td>${esc(l.note)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">6. قائمة المسؤولين والأعضاء وأزرار التحكم وتعديل المهام</span>
+          <span class="pill pill-info">${data.members.length} أعضاء</span>
+        </div>
+        <div class="grid-2">
+          ${data.members.map(m => `
+            <div class="item-card" style="padding:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                <strong style="color:var(--primary)">${esc(m.name)} (${esc(m.studentId)})</strong>
+                <span class="${m.active === false ? "pill pill-rose" : "pill"}">${m.active === false ? "موقوف" : "نشط"}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px">الصفة: <strong>${esc(m.role)}</strong></div>
+              <div class="form-group" style="margin-top:6px"><label>المهام الرسمية</label><textarea id="mgr_task_${m.id}">${esc(m.task)}</textarea></div>
+              <div class="form-group"><label>ملاحظة</label><input type="text" id="mgr_note_${m.id}" value="${esc(m.note)}" /></div>
+              <div class="btn-group" style="margin-top:4px">
+                <button type="button" class="btn btn-primary btn-sm" onclick="mgrSaveMember('${m.id}')">💾 حفظ التعديل</button>
+                <button type="button" class="btn btn-teal btn-sm" onclick="mgrSendMemberNotification('${m.id}')">🔔 إرسال إشعار</button>
+                ${!(m.isManager || m.isDeputy) ? `<button type="button" class="btn btn-sm" onclick="mgrCycleMemberRole('${m.id}')">🔄 تغيير الصفة</button>` : ""}
+                ${!(m.isManager || m.isDeputy) ? `<button type="button" class="btn ${m.active === false ? "btn-emerald" : "btn-rose"} btn-sm" onclick="mgrToggleMemberActive('${m.id}')">${m.active === false ? "تفعيل" : "إيقاف"}</button>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function saveEmailSettings() {
+    data.emailConfig = {
+      autoSendEnabled: document.getElementById("cfgEmailEnabled").value === "true",
+      applyToSurplus: document.getElementById("cfgEmailSurplus").value === "true",
+      provider: "emailjs",
+      senderName: document.getElementById("cfgEmailSender").value.trim() || EMAILJS_DEFAULTS.senderName,
+      subjectTemplate: document.getElementById("cfgEmailSubject").value.trim() || EMAILJS_DEFAULTS.subjectTemplate,
+      publicKey: document.getElementById("cfgEmailPubKey").value.trim() || EMAILJS_DEFAULTS.publicKey,
+      serviceId: document.getElementById("cfgEmailServiceId").value.trim() || EMAILJS_DEFAULTS.serviceId,
+      templateId: document.getElementById("cfgEmailTemplateId").value.trim() || EMAILJS_DEFAULTS.templateId,
+      bodyTemplate: document.getElementById("cfgEmailBody").value.trim() || EMAILJS_DEFAULTS.bodyTemplate
+    };
+    saveData();
+    syncVisibility();
+    renderManagerConsole();
+    toast("تم حفظ إعدادات وقالب إرسال التذاكر بالبريد.");
+  }
+
+  function testEmailTemplatePreview() {
+    const subj = (document.getElementById("cfgEmailSubject").value || "")
+      .replace(/\{\{ticketId\}\}/g, "BDL-1001")
+      .replace(/\{\{customer\}\}/g, "أم محمد")
+      .replace(/\{\{kind\}\}/g, "طلب شراء رمزي")
+      .replace(/\{\{area\}\}/g, "دير البلح")
+      .replace(/\{\{details\}\}/g, "جاكيت شتوي أطفال");
+    const body = (document.getElementById("cfgEmailBody").value || "")
+      .replace(/\{\{ticketId\}\}/g, "BDL-1001")
+      .replace(/\{\{customer\}\}/g, "أم محمد")
+      .replace(/\{\{kind\}\}/g, "طلب شراء رمزي")
+      .replace(/\{\{area\}\}/g, "دير البلح")
+      .replace(/\{\{details\}\}/g, "جاكيت شتوي أطفال");
+    const box = document.getElementById("emailTemplatePreviewBox");
+    box.classList.remove("hidden");
+    box.innerHTML = `<strong>العنوان:</strong> ${esc(subj)}<div style="margin-top:4px;font-size:0.86rem">${esc(body)}</div>`;
+  }
+
+  function exportJsonBackup() {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "baddelha_backup_" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("تم تحميل نسخة احتياطية JSON لكافة بيانات المنصة.");
+  }
+
+  function mgrSaveMember(id) {
+    const m = data.members.find(x => x.id === id);
+    if (!m) return;
+    m.task = document.getElementById("mgr_task_" + id).value.trim();
+    m.note = document.getElementById("mgr_note_" + id).value.trim();
+    saveData();
+    pushPageNotification(`✏️ تم تحديث مهمة وملاحظة المسؤول (${m.name}).`);
+    renderAll();
+    toast("تم تحديث مهمة وملاحظة " + m.name);
+  }
+
+  function setPlatformMaintenance(flag) {
+    data.maintenanceMode = flag;
+    saveData();
+    syncVisibility();
+    renderManagerConsole();
+    pushPageNotification(flag ? "🛠️ تم تحويل المنصة إلى وضع الصيانة." : "✅ تم تشغيل المنصة وعودتها للعمل.");
+    toast(flag ? "تم إيقاف المنصة للصيانة." : "تم تشغيل المنصة.");
+  }
+
+  function saveMaintenanceTexts() {
+    data.maintTitle = document.getElementById("cfgMaintTitle").value.trim() || data.maintTitle;
+    data.maintMessage = document.getElementById("cfgMaintMsg").value.trim() || data.maintMessage;
+    saveData();
+    syncVisibility();
+    toast("تم حفظ نص الصيانة.");
+  }
+
+  function saveCustomerPermissions() {
+    data.customerPerms = {
+      ordersEnabled: document.getElementById("permOrdersEnabled").value === "true",
+      surplusEnabled: document.getElementById("permSurplusEnabled").value === "true",
+      lookupEnabled: document.getElementById("permLookupEnabled").value === "true",
+      noticeMsg: document.getElementById("permNoticeMsg").value.trim()
+    };
+    saveData();
+    syncVisibility();
+    toast("تم حفظ صلاحيات الزبائن.");
+  }
+
+  function renderAll() {
+    applyTheme();
+    refreshRainUI();
+    renderCloudStatusUI();
+    renderPageNotifications();
+    renderLogos();
+    renderCustomerGateState();
+    renderPaymentGateway();
+    renderProducts();
+    renderAbout();
+    syncVisibility();
+    if (loggedStaffMember) renderTeamWorkspace();
+    if (adminSessionRole) renderManagerConsole();
+  }
+
+  resizeCanvas();
+  renderAll();
+  loopRain();
+  pullLatestFromFirebase(true);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !isUserBusyOrEditing()) {
+      pullLatestFromFirebase(true);
+    }
+  });
+</script>
+</body>
+</html>
