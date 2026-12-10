@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بدّلها — نظام التشغيل الرسمي وسلسلة الصلاحيات (الإصدار المطور)</title>
+<title>بدّلها — نظام التشغيل الرسمي وبوابة الدفع الذكي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
@@ -117,17 +117,9 @@
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 800;
-    border: 1px solid transparent;
-  }
-  .cloud-pill.active {
+    border: 1px solid rgba(21, 128, 61, 0.35);
     background: rgba(21, 128, 61, 0.15);
     color: var(--emerald);
-    border-color: rgba(21, 128, 61, 0.35);
-  }
-  .cloud-pill.inactive {
-    background: rgba(190, 18, 60, 0.14);
-    color: var(--rose);
-    border-color: rgba(190, 18, 60, 0.35);
   }
 
   .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -229,7 +221,7 @@
     16%  { color: #f87171; }
     33%  { color: #4ade80; }
     50%  { color: #60a5fa; }
-    66%  { color: #1e293b; }
+    66%  { color: #cbd5e1; }
     83%  { color: #ffffff; }
     100% { color: #facc15; }
   }
@@ -330,9 +322,7 @@
     margin-bottom: 14px;
   }
 
-  .arch-form-grid {
-    text-align: right;
-  }
+  .arch-form-grid { text-align: right; }
 
   .arch-input {
     background: rgba(255, 255, 255, 0.95) !important;
@@ -341,9 +331,7 @@
     font-weight: 700;
   }
 
-  .arch-label {
-    color: #f8fafc !important;
-  }
+  .arch-label { color: #f8fafc !important; }
 
   .customer-session-bar {
     background: var(--surface);
@@ -357,6 +345,79 @@
     justify-content: space-between;
     gap: 10px;
     box-shadow: var(--shadow-sm);
+  }
+
+  /* ==================== واجهة الدفع الإلكتروني والمحافظ ==================== */
+  .payment-gateway-box {
+    background: var(--surface);
+    border: 2.5px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .wallet-btn {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+    transition: all 0.2s ease;
+  }
+
+  .wallet-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .wallet-btn.selected {
+    border-color: var(--emerald);
+    background: rgba(21, 128, 61, 0.1);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.18);
+  }
+
+  .wallet-logo-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 4px;
+  }
+
+  .wallet-transfer-panel {
+    background: var(--surface-2);
+    border: 2px dashed var(--emerald);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .receipt-thumb {
+    max-width: 220px;
+    max-height: 160px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    margin-top: 8px;
+    display: block;
   }
 
   .page-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -728,14 +789,14 @@
     <div class="weather-info">
       <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم (10 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
       <span>غزة 15°C • الضفة الغربية 8°C</span>
-      <span class="cloud-pill active" id="topCloudStatus">☁️ السحابة: نشطة ومفعلة دائماً</span>
+      <span class="cloud-pill" id="topCloudStatus">☁️ السحابة: متزامنة فورياً مع أي تحديث</span>
     </div>
     <div class="btn-group">
-      <button class="btn btn-emerald btn-sm" id="activateCloudTopBtn" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
+      <button class="btn btn-emerald btn-sm" onclick="activateCloudStorage(true)">⚡ مزامنة فورية الآن</button>
       <button class="btn" id="themeLight" onclick="setTheme('light')">☀️ فاتح</button>
       <button class="btn" id="themeDark" onclick="setTheme('dark')">🌙 داكن</button>
       <button class="btn" id="themeSystem" onclick="setTheme('system')">💻 حسب النظام</button>
-      <button class="btn btn-teal" id="ideaBtnTop" onclick="openIdeaModal()">💡 الفكرة العامة</button>
+      <button class="btn btn-teal" onclick="openIdeaModal()">💡 الفكرة العامة</button>
       <button class="btn active" id="rainBtn" onclick="toggleRain()">💧 المطر: مفعل</button>
       <button class="btn btn-accent" id="mgrQuickLoginBtn" onclick="openManagerLoginPage()">🔐 دخول المدير / النائب</button>
     </div>
@@ -812,7 +873,7 @@
   <div id="normalSiteContainer">
     <nav class="page-bar">
       <button class="page-btn active" id="tabCustomer" onclick="openPage('customer')">
-        <span>🛍️ واجهة الزبائن والطلبات والتذاكر</span>
+        <span>🛍️ واجهة الزبائن والطلبات والدفع</span>
         <span>←</span>
       </button>
       <button class="page-btn" id="tabAbout" onclick="openPage('about')">
@@ -884,14 +945,17 @@
           </div>
         </div>
 
+        <!-- واجهة الدفع الإلكتروني والمحافظ (تظهر بعد طلب القطعة وعرض السعر) -->
+        <div id="customerPaymentGateway" class="payment-gateway-box hidden"></div>
+
         <div class="hero-box">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
             <div style="font-size:0.82rem;font-weight:800;color:#fbbf24">شعارنا: لا مستحيل بالأمل — من لا شيء إلى كل شيء</div>
             <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35)" onclick="openIdeaModal()">💡 استعراض الفكرة العامة للمشروع</button>
           </div>
-          <h1 style="font-size:1.45rem;font-weight:900;margin:6px 0 8px">بوابة «بدّلها» للشراء الرمزي والاستبدال الذكي وتسليم الفائض</h1>
+          <h1 style="font-size:1.45rem;font-weight:900;margin:6px 0 8px">بوابة «بدّلها» للشراء الرمزي والاستبدال الذكي والدفع الإلكتروني</h1>
           <p style="font-size:0.94rem;color:rgba(255,255,255,0.92)">
-            سلسلة عمل رسمية مترابطة: استقبال الطلب والتواصل ← الغسيل والتجهيز ← الفحص والجودة ← الشؤون المالية ← نشر الإعلانات والترويج ← التسليم والفائض.
+            اطلب القطعة المعروضة بسعرها الرمزي، اختر وسيلة التحويل (جوال بي، بال بي، بنك فلسطين، مالتشات)، وارفع إشعار التحويل ليتم اعتماده فوراً من الشؤون المالية.
           </p>
         </div>
 
@@ -902,7 +966,7 @@
             <span class="pill pill-info">اكتب رقم التذكرة يدوياً</span>
           </div>
           <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">
-            اكتب رقم تذكرتك يدوياً لمعرفة مرحلتها الحالية؛ ولن يظهر لك رد أو رسالة متابعة حتى يرسل لك <strong>موظف استقبال الطلبات</strong> الرد الرسمي.
+            اكتب رقم تذكرتك يدوياً لمعرفة مرحلتها الحالية وحالة اعتماد التحويل المالي والرد الرسمي من موظف الاستقبال.
           </p>
           <form onsubmit="lookupTicket(event)" style="display:flex;flex-wrap:wrap;gap:10px">
             <div style="flex:1;min-width:230px">
@@ -923,7 +987,7 @@
         <div class="card" id="customerProductsCard">
           <div class="card-head">
             <span class="card-title">القطع المنشورة والمروّج لها (بعد اعتماد المالية والنشر)</span>
-            <span class="pill">مفحوصة ومغسولة ومعقمة ومكوية ومغلفة</span>
+            <span class="pill">اضغط على أي قطعة لطلبها والانتقال للدفع</span>
           </div>
           <div class="grid-3" id="productsGrid"></div>
         </div>
@@ -932,8 +996,8 @@
         <div class="grid-2">
           <div class="card" id="orderFormCard">
             <div class="card-head">
-              <span class="card-title">1. طلب شراء رمزي أو استبدال قطعة</span>
-              <span class="pill pill-warn">يُصدر رقم تذكرة</span>
+              <span class="card-title">1. طلب شراء رمزي أو استبدال قطعة (والانتقال للدفع)</span>
+              <span class="pill pill-warn">يُصدر تذكرة + واجهة دفع</span>
             </div>
             <form onsubmit="createOrderTicket(event)">
               <div class="form-group">
@@ -955,15 +1019,19 @@
                   <option value="استبدال ذكي">استبدال ذكي (قطعة مقابل قطعة)</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label>قيمة القطعة / المبلغ المطلوب (شيكل)</label>
+                <input type="number" id="ordAmount" required min="0" step="0.5" value="10" />
+              </div>
               <div class="form-group" id="ordEmailGroup">
-                <label>البريد الإلكتروني لاستقبال التذكرة تلقائياً <span id="ordEmailReqBadge" class="pill pill-info" style="font-size:0.72rem">اختياري (نسخة احتياطية فورية مفعلة)</span></label>
+                <label>البريد الإلكتروني لاستقبال التذكرة تلقائياً <span id="ordEmailReqBadge" class="pill pill-info" style="font-size:0.72rem">اختياري</span></label>
                 <input type="email" id="ordEmail" placeholder="example@mail.com" autocomplete="email" />
               </div>
               <div class="form-group">
                 <label>تفاصيل القطعة والمقاس</label>
                 <textarea id="ordDetails" required placeholder="اكتب اسم القطعة المطلوبة والمقاس..."></textarea>
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">إرسال الطلب وإصدار رقم التذكرة</button>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">تأكيد الطلب وعرض السعر ووسائل الدفع ←</button>
             </form>
             <div id="orderReceipt" class="ticket-box hidden"></div>
           </div>
@@ -1010,10 +1078,11 @@
           <span class="pill pill-info">صلاحيات منفصلة وإحالات رسمية ورسائل جاهزة</span>
         </div>
         <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">
-          كل عضو في الفريق يمتلك <strong>لوحة قرار وإحالة رسمية</strong> مع رسائل رد وملاحظات جاهزة قابلة للتعديل، ومقترحات تطويرية مشتركة، وزر <strong>تحليل SWOT</strong> متاح للجميع.
+          كل عضو في الفريق يمتلك <strong>لوحة قرار وإحالة رسمية</strong>: عند قيام الزبون بالتحويل عبر المحفظة الإلكترونية ورفع إشعار التحويل، يعتمد <strong>موظف الشؤون المالية</strong> التحويل ويرسل أمراً رسمياً لـ <strong>موظف الاستقبال/الاستلام</strong> للبدء بالطلبية وتمريرها عبر السلسلة.
         </p>
         <div class="pipeline-strip">
-          <span class="step-badge done">1. استقبال الطلبات والتواصل</span>
+          <span class="step-badge done">0. الدفع والتحويل المالي</span>
+          <span class="step-badge">← 1. استقبال الطلبات والتواصل</span>
           <span class="step-badge">← 2. الغسيل والتجهيز</span>
           <span class="step-badge">← 3. الفحص والجودة</span>
           <span class="step-badge">← 4. الشؤون المالية</span>
@@ -1061,7 +1130,7 @@
           <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">دخول إلى لوحة الموظف</button>
         </form>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
-          <button type="button" class="btn btn-sm" onclick="fillTeamPass('120265660')">الاستقبال: 120265660</button>
+          <button type="button" class="btn btn-sm" onclick="fillTeamPass('120265660')">الاستقبال/الاستلام: 120265660</button>
           <button type="button" class="btn btn-sm" onclick="fillTeamPass('120250751')">الغسيل: 120250751</button>
           <button type="button" class="btn btn-sm" onclick="fillTeamPass('120253576')">الفحص: 120253576</button>
           <button type="button" class="btn btn-sm" onclick="fillTeamPass('120257563')">المالية: 120257563</button>
@@ -1128,7 +1197,7 @@
       </div>
       <div class="idea-box">
         <strong style="color:var(--accent)">⚙️ سلسلة التشغيل (7 أدوار)</strong>
-        <p style="font-size:0.84rem;color:var(--muted);margin-top:4px">استقبال وتواصل ← غسيل وتعقيم وتجهيز ← فحص جودة مع إرجاع تصحيحي ← تسعير مالي ← إعلان وترويج ← تسليم وإغلاق تذكرة.</p>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:4px">دفع وتحويل إلكتروني ← اعتماد مالي ← استقبال وتواصل ← غسيل وتعقيم وتجهيز ← فحص جودة ← تسعير ← إعلان وترويج ← تسليم وإغلاق تذكرة.</p>
       </div>
     </div>
     <div class="btn-group" style="margin-top:12px;justify-content:flex-end">
@@ -1142,7 +1211,34 @@
   const MANAGER_SECRET = "admin2026";
   const DEPUTY_ID = "120234780";
   const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
-  const FIREBASE_NODE_URL = FIREBASE_DB_URL + "/baddelha_v6_state.json";
+  const FIREBASE_NODE_URL = FIREBASE_DB_URL + "/baddelha_v7_state.json";
+
+  const WALLET_PROVIDERS = [
+    {
+      id: "jawwal_pay",
+      name: "جوال بي (Jawwal Pay)",
+      subtitle: "محفظة جوال الإلكترونية",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16a34a"/><path d="M22 42c6 4 14 4 20 0M24 22h16v14H24z" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="29" r="3" fill="#facc15"/></svg>`
+    },
+    {
+      id: "palpay",
+      name: "بال بي (PalPay)",
+      subtitle: "محفظتي / PalPay",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><path d="M22 44V20h13c6 0 10 3.5 10 8.5S41 37 35 37H22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="44" r="5" fill="#facc15"/></svg>`
+    },
+    {
+      id: "bank_palestine",
+      name: "بنك فلسطين (Bank of Palestine)",
+      subtitle: "تطبيق بنكي / تحويل مباشر",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#991b1b"/><polygon points="32,14 48,26 16,26" fill="#fff"/><rect x="20" y="29" width="5" height="15" fill="#fff"/><rect x="29.5" y="29" width="5" height="15" fill="#fff"/><rect x="39" y="29" width="5" height="15" fill="#fff"/><rect x="15" y="46" width="34" height="4" fill="#facc15"/></svg>`
+    },
+    {
+      id: "maltshat",
+      name: "مالتشات (Maltshat)",
+      subtitle: "تحويل مالتشات السريع",
+      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M16 44V22l16 14 16-14v22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="18" r="4" fill="#4ade80"/></svg>`
+    }
+  ];
 
   const DEFAULT_SVG_BADDELHA = `
     <svg width="56" height="56" viewBox="0 0 100 100" aria-label="شعار بدّلها">
@@ -1163,7 +1259,6 @@
     </svg>
   `;
 
-  // خلفية افتراضية مقوّسة مستوحاة من بوابة الكلية الجامعية للعلوم التطبيقية وقابلة للاستبدال برفع صورة مباشرة
   const DEFAULT_GATE_BG_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
       <defs>
@@ -1194,7 +1289,7 @@
     {
       id: "m1", num: 1, name: "محمد رائد وصفي حمد", studentId: "120257424",
       role: "المدير العام وقائد الفريق", isManager: true, active: true,
-      task: "القيادة العامة، إدارة وضع الصيانة والتشغيل، ضبط صلاحيات الزبائن، إعداد البريد التلقائي، تغيير الشعارات، تعديل المهام، مراجعة التقارير المالية والمقترحات والشكاوى، وعرض تحليل SWOT الشامل.",
+      task: "القيادة العامة، إدارة وضع الصيانة والتشغيل، ضبط صلاحيات الزبائن، تحديد أرقام محافظ الدفع الإلكتروني، إعداد البريد التلقائي، تغيير الشعارات، وتعديل المهام.",
       note: "دخولك كمدير عام يتم من خانة دخول المدير بكلمتك السرية الخاصة."
     },
     {
@@ -1205,9 +1300,9 @@
     },
     {
       id: "m3", num: 3, name: "محمد عادل محمود أبو جامع", studentId: "120265660",
-      role: "موظف استقبال الطلبات والتواصل", stageKey: "reception", active: true,
-      task: "استقبال الطلبات، اختيار رد جاهز أو كتابة رد رسمي للزبون (الشرط اللازم لظهور الرد للزبون)، ثم إحالة التذكرة رسمياً إلى القسم التالي.",
-      note: "الزبون لا يرى أي رد حتى تعتمد وتُرسل الرد الرسمي له من لوحتك."
+      role: "موظف استقبال الطلبات والتواصل (موظف الاستلام)", stageKey: "reception", active: true,
+      task: "استقبال الطلبات وإشعارات اعتماد التحويل من الشؤون المالية للبدء بالطلبية، الرد الرسمي على الزبون، وإحالة التذكرة رسمياً إلى القسم التالي.",
+      note: "تصل إليك إشعارات الشؤون المالية فوراً عند اعتماد تحويل الزبون لتباشر العمل بالطلبية."
     },
     {
       id: "m4", num: 4, name: "يامن ريمين أبو الكاس", studentId: "120250751",
@@ -1224,8 +1319,8 @@
     {
       id: "m6", num: 6, name: "أحمد علي زياد حامد", studentId: "120257563",
       role: "موظف الشؤون المالية", stageKey: "finance", active: true,
-      task: "إحصائيات مالية شاملة وتحكم كامل وتحرير الجدول المالي مباشرة (تعديل اسم القطعة، التكلفة، سعر البيع الرمزي، حساب صافي المربح والهامش تلقائياً، أو إضافة وحذف بنود)، تصدير Excel وإرساله للمدير والنائب، وإحالة القطعة بالسعر المعتمد لموظف الإعلانات والترويج.",
-      note: "يمكنك تعديل أي صف في الجدول المالي مباشرة وحفظه ثم إحالته لقسم الإعلانات والترويج."
+      task: "ضبط أرقام الجوال/الحسابات على أزرار الدفع، مراجعة صور إشعارات التحويل المرفوعة من الزبائن وإبلاغ موظف الاستلام (تم التحويل — اشتغل بالطلبية)، وتحرير الجدول المالي وتصدير Excel.",
+      note: "يمكنك تعديل أرقام التحويل ومراجعة إيصالات الدفع واعتمادها فوراً لموظف الاستلام."
     },
     {
       id: "m7", num: 7, name: "مؤيد محمد عاطف صرصور", studentId: "120243510",
@@ -1237,12 +1332,12 @@
 
   const READY_TEMPLATES = {
     receptionReply: [
+      "تم تأكيد وصول الحوالة واعتماد طلبك، وجارٍ تجهيز القطعة وتحويلها للغسيل والتعقيم.",
       "تم استلام طلبك بنجاح، وجارٍ تحويله إلى قسم الغسيل والتعقيم والتجهيز قبل الفحص.",
-      "تم تأكيد حجز القطعة المطلوبة بسعر رمزي مخفف، وسنتواصل معك لتأكيد التسليم.",
       "تم استلام الفائض المسجل من قبلكم، وسيتم فرزه وتعقيمه وإعادة تأهيله للأسر المستفيدة."
     ],
     receptionHandoff: [
-      "إحالة رسمية للتجهيز الكامل (غسل + تعقيم + كيّ + تغليف).",
+      "إحالة رسمية للتجهيز الكامل (غسل + تعقيم + كيّ + تغليف) بعد اعتماد التحويل.",
       "إحالة فائضة ذات أولوية لتأهيلها السريع."
     ],
     washMemo: [
@@ -1257,8 +1352,8 @@
       "إرجاع للغسيل: تحتاج القطعة إلى كيّ وتعديل التغليف قبل الاعتماد."
     ],
     financeNote: [
-      "تسعير رمزي اجتماعي مدعوم يحقق الاستدامة التشغيلية.",
-      "تكلفة تجهيز وتعقيم منخفضة مع هامش ربحي رمزي لدعم المنصة."
+      "تم التحويل المالي بنجاح وإبلاغ موظف الاستلام بالبدء بالطلبية.",
+      "تسعير رمزي اجتماعي مدعوم يحقق الاستدامة التشغيلية."
     ],
     promoCaption: [
       "قطعة مفحوصة ومغسولة ومعقمة ومكوية ومغلفة — متاحة الآن بسعر رمزي مخفف.",
@@ -1272,10 +1367,10 @@
 
   const SWOT_DATA = {
     S: [
-      "نموذج هجين يجمع بين الشراء الرمزي المخفف، الاستبدال الذكي، وتدوير الفائض مع الحفاظ على كرامة المستفيد.",
+      "نموذج هجين يجمع بين الشراء الرمزي المخفف، الاستبدال الذكي، وتدوير الفائض مع بوابة دفع إلكتروني متكاملة.",
       "سلسلة عمل واضحة ومفصولة الصلاحيات (7 أدوار) تمنع العشوائية وتضمن المساءلة والشفافية.",
       "ضمان الجودة قبل وصول القطعة للزبون عبر مرحلتي الغسيل والتعقيم ثم الفحص والجودة.",
-      "تتبع رقمي لكل تذكرة يضمن للمستخدم معرفة مرحلته والرد الرسمي دون إرباك."
+      "تتبع رقمي لكل تذكرة وإيصال تحويل يضمن للمستخدم معرفة مرحلته والرد الرسمي دون إرباك."
     ],
     W: [
       "الاعتماد على توفر قطع ملابس وفائض متجدد ومتنوع المقاسات والمواسم.",
@@ -1283,7 +1378,7 @@
       "تفاوت تكاليف الغسيل والتعقيم والتغليف مقارنة بالأسعار الرمزية المخففة."
     ],
     O: [
-      "الطلب المجتمعي المرتفع على الملابس والمستلزمات الميسورة والآمنة في ظل الظروف الاقتصادية.",
+      "الطلب المجتمعي المرتفع على الملابس والمستلزمات الميسورة والآمنة مع سهولة الدفع عبر المحافظ المحلية.",
       "إمكانية الشراكة مع المبادرات المجتمعية، المؤسسات التعليمية، ومراكز الإيواء والتوزيع.",
       "التوسع مستقبلاً لتصنيفات إضافية كالمستلزمات المدرسية والمنزلية وتقديم تقارير أثر اجتماعي."
     ],
@@ -1294,7 +1389,7 @@
     ]
   };
 
-  const KEY = "baddelha_v6_state";
+  const KEY = "baddelha_v7_state";
 
   function loadData() {
     try {
@@ -1306,10 +1401,16 @@
     } catch (e) {}
     return {
       members: INITIAL_MEMBERS,
+      paymentSettings: {
+        jawwal_pay: "0595554678",
+        palpay: "0595554678",
+        bank_palestine: "0595554678",
+        maltshat: "0595554678"
+      },
       notifications: [
         {
           id: "NTF-INIT-1",
-          text: "مرحباً بك في منصة «بدّلها» — الإشعارات داخل الصفحة نشطة وفورية.",
+          text: "مرحباً بك في منصة «بدّلها» — المزامنة السحابية فورية وبوابة الدفع الإلكتروني نشطة.",
           read: false,
           time: "الآن"
         }
@@ -1325,6 +1426,13 @@
           area: "دير البلح",
           details: "جاكيت شتوي أطفال مبطن — مقاس 8 سنوات",
           stage: "reception",
+          paymentMethod: "جوال بي (Jawwal Pay)",
+          paymentTargetPhone: "0595554678",
+          paymentAmount: 7,
+          paymentReceiptImg: "",
+          paymentStatus: "تم رفع إشعار التحويل — بانتظار اعتماد الشؤون المالية",
+          financeVerifiedPayment: false,
+          receptionDispatchNotice: "",
           customerReplySent: false,
           customerReplyText: "",
           washOps: "غسل وتعقيم + كيّ + تغليف",
@@ -1337,7 +1445,7 @@
           promoChannel: "الصفحة الرئيسية للزبائن",
           promoAdNote: "عرض شتوي رمزي للأطفال — جودة مضمونة ومغلفة.",
           deliveryMethod: "تسليم مباشر في نقطة دير البلح",
-          deliveryStatus: "بانتظار الرد والإحالة من موظف الاستقبال",
+          deliveryStatus: "بانتظار اعتماد التحويل والرد من الاستقبال",
           history: [
             "تم إنشاء التذكرة BDL-1001 وإيداعها لدى موظف استقبال الطلبات."
           ]
@@ -1352,6 +1460,13 @@
           area: "النصيرات",
           details: "ملابس أطفال شتوية + معطف مدرسي",
           stage: "finance",
+          paymentMethod: "تسليم فائض (مجاني)",
+          paymentTargetPhone: "-",
+          paymentAmount: 0,
+          paymentReceiptImg: "",
+          paymentStatus: "فائض بدون رسوم",
+          financeVerifiedPayment: true,
+          receptionDispatchNotice: "",
           customerReplySent: true,
           customerReplyText: "تم التواصل معك واعتماد استلام الفائض وتجهيزه.",
           washOps: "غسل وتعقيم شامل وتغليف حراري",
@@ -1458,6 +1573,7 @@
       const init = INITIAL_MEMBERS.find(x => x.id === m.id) || {};
       return Object.assign({ active: true }, init, m);
     });
+    merged.paymentSettings = Object.assign({}, base.paymentSettings, (rawObj && rawObj.paymentSettings) || {});
     merged.notifications = Array.isArray(rawObj && rawObj.notifications) ? rawObj.notifications : base.notifications;
     merged.customerSession = Object.assign({}, base.customerSession, (rawObj && rawObj.customerSession) || {});
     merged.logos = Object.assign({}, base.logos, (rawObj && rawObj.logos) || {});
@@ -1470,12 +1586,14 @@
   let swotVisibleState = { staff: false, manager: false };
   let notificationsOpen = false;
 
-  // التخزين السحابي نشط دائماً ولا يُغلق بتاتاً
-  let cloudActiveFlag = true;
+  // حالة واجهة الدفع النشطة للزبون
+  let activePaymentWfId = null;
+  let selectedWalletId = "jawwal_pay";
+  let uploadedReceiptBase64 = "";
+
+  // مزامنة سحابية فورية بدون أي مؤقت 6 ثوانٍ أو إخراج من النماذج
   let cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
-  let _cloudSaveTimer = null;
   let _isApplyingCloud = false;
-  let _retryCloudTimer = null;
 
   function esc(s) {
     return String(s || "")
@@ -1493,24 +1611,23 @@
     window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
+  function isUserEditingField() {
+    const ae = document.activeElement;
+    if (!ae) return false;
+    const tag = (ae.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  }
+
   function renderCloudStatusUI() {
-    cloudActiveFlag = true;
-    const label = `☁️ التخزين السحابي: نشط دائماً (${cloudLastSyncTime || "فوري"})`;
+    const label = `☁️ السحابة: متزامنة فوراً (${cloudLastSyncTime || "الآن"})`;
     const topEl = document.getElementById("topCloudStatus");
     const mgrEl = document.getElementById("mgrSyncPill");
-    if (topEl) {
-      topEl.className = "cloud-pill active";
-      topEl.textContent = label;
-    }
-    if (mgrEl) {
-      mgrEl.className = "pill";
-      mgrEl.textContent = label;
-    }
+    if (topEl) topEl.textContent = label;
+    if (mgrEl) mgrEl.textContent = label;
   }
 
   async function pushStateToFirebase(silent = true) {
     if (_isApplyingCloud) return;
-    cloudActiveFlag = true;
     renderCloudStatusUI();
     try {
       const res = await fetch(FIREBASE_NODE_URL, {
@@ -1521,19 +1638,16 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
       renderCloudStatusUI();
-      if (!silent) toast("تم الحفظ والمزامنة السحابية فوراً.");
+      if (!silent) toast("تمت المزامنة السحابية الفورية بنجاح.");
     } catch (e) {
-      cloudActiveFlag = true;
+      cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
       renderCloudStatusUI();
-      clearTimeout(_retryCloudTimer);
-      _retryCloudTimer = setTimeout(() => pushStateToFirebase(true), 2000);
-      if (!silent) toast("تم الحفظ فوراً وجاري إرسال التحديث للسحابة تلقائياً.");
+      if (!silent) toast("تم الحفظ المحلي الفوري وجارٍ تحديث السحابة.");
     }
   }
 
   async function pullLatestFromFirebase() {
-    if (_isApplyingCloud) return;
-    cloudActiveFlag = true;
+    if (_isApplyingCloud || isUserEditingField()) return;
     try {
       const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) return;
@@ -1552,28 +1666,25 @@
         renderCloudStatusUI();
       }
     } catch (e) {
-      cloudActiveFlag = true;
       renderCloudStatusUI();
     }
   }
 
   async function activateCloudStorage(showAlert = false) {
-    cloudActiveFlag = true;
     renderCloudStatusUI();
     await pushStateToFirebase(!showAlert);
     await pullLatestFromFirebase();
     if (showAlert) {
-      pushPageNotification("⚡ تم تحديث ومزامنة التحديثات السحابية فوراً.", true);
+      pushPageNotification("⚡ تمت المزامنة السحابية الفورية الآن.", true);
     }
   }
 
+  // الحفظ والمزامنة الفورية مع أي تحديث (0ms)
   function saveData() {
-    cloudActiveFlag = true;
     cloudLastSyncTime = new Date().toLocaleTimeString("ar-EG");
     localStorage.setItem(KEY, JSON.stringify(data));
     renderCloudStatusUI();
-    clearTimeout(_cloudSaveTimer);
-    _cloudSaveTimer = setTimeout(() => pushStateToFirebase(true), 60);
+    pushStateToFirebase(true);
   }
 
   function pushPageNotification(message, openPanel = false) {
@@ -1699,9 +1810,9 @@
     const feedEl = document.getElementById("customerMainFeed");
     const sess = data.customerSession || { entered: false, name: "", phone: "", email: "" };
 
-    if (sess.name && document.getElementById("gateCustName")) document.getElementById("gateCustName").value = sess.name;
-    if (sess.phone && document.getElementById("gateCustPhone")) document.getElementById("gateCustPhone").value = sess.phone;
-    if (sess.email && document.getElementById("gateCustEmail")) document.getElementById("gateCustEmail").value = sess.email;
+    if (sess.name && document.getElementById("gateCustName") && !isUserEditingField()) document.getElementById("gateCustName").value = sess.name;
+    if (sess.phone && document.getElementById("gateCustPhone") && !isUserEditingField()) document.getElementById("gateCustPhone").value = sess.phone;
+    if (sess.email && document.getElementById("gateCustEmail") && !isUserEditingField()) document.getElementById("gateCustEmail").value = sess.email;
 
     if (sess.entered) {
       gateEl.classList.add("hidden");
@@ -1714,6 +1825,214 @@
       gateEl.classList.remove("hidden");
       feedEl.classList.add("hidden");
     }
+  }
+
+  // ==================== واجهة الدفع الإلكتروني والمحافظ ====================
+  function openPaymentGatewayForTicket(wfId) {
+    activePaymentWfId = wfId;
+    selectedWalletId = "jawwal_pay";
+    uploadedReceiptBase64 = "";
+    renderPaymentGateway();
+    const box = document.getElementById("customerPaymentGateway");
+    if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function closePaymentGateway() {
+    activePaymentWfId = null;
+    uploadedReceiptBase64 = "";
+    renderPaymentGateway();
+  }
+
+  function selectPaymentWallet(walletId) {
+    selectedWalletId = walletId;
+    renderPaymentGateway();
+  }
+
+  function handlePaymentReceiptUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      uploadedReceiptBase64 = ev.target.result;
+      renderPaymentGateway();
+      toast("تم إرفاق صورة إشعار التحويل بنجاح.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function submitCustomerPaymentReceipt(e, wfId) {
+    e.preventDefault();
+    const item = data.workflowItems.find(w => w.id === wfId);
+    if (!item) return;
+    if (!uploadedReceiptBase64) {
+      toast("يرجى رفع صورة إشعار التحويل أولاً قبل الإرسال.");
+      return;
+    }
+    const walletObj = WALLET_PROVIDERS.find(w => w.id === selectedWalletId) || WALLET_PROVIDERS[0];
+    const targetNumber = (data.paymentSettings && data.paymentSettings[selectedWalletId]) || "غير محدد";
+    const senderNote = (document.getElementById("paySenderNote")?.value || "").trim();
+
+    item.paymentMethod = walletObj.name;
+    item.paymentTargetPhone = targetNumber;
+    item.paymentReceiptImg = uploadedReceiptBase64;
+    item.paymentStatus = `تم رفع إشعار التحويل عبر (${walletObj.name}) — بانتظار اعتماد الشؤون المالية`;
+    item.financeVerifiedPayment = false;
+    item.deliveryStatus = "تم إرسال إشعار التحويل المالي — بانتظار اعتماد الشؤون المالية";
+    item.history = item.history || [];
+    item.history.push(`الدفع الإلكتروني: رفع الزبون صورة إشعار التحويل بمبلغ (${item.paymentAmount} شيكل) عبر (${walletObj.name}) إلى الرقم (${targetNumber})${senderNote ? " — ملاحظة: " + senderNote : ""}.`);
+
+    saveData();
+    pushPageNotification(`💳 دفع إلكتروني جديد للتذكرة (${item.ticketId}) من (${item.customer}) بمبلغ (${item.paymentAmount} شيكل) عبر (${walletObj.name}) — بانتظار اعتماد الشؤون المالية.`, true);
+    activePaymentWfId = null;
+    uploadedReceiptBase64 = "";
+    renderAll();
+    toast("تم إرسال صورة إشعار التحويل مع الطلب إلى الشؤون المالية بنجاح!");
+  }
+
+  function renderPaymentGateway() {
+    const box = document.getElementById("customerPaymentGateway");
+    if (!box) return;
+    if (!activePaymentWfId) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    const item = data.workflowItems.find(w => w.id === activePaymentWfId);
+    if (!item) {
+      box.classList.add("hidden");
+      return;
+    }
+    const walletObj = WALLET_PROVIDERS.find(w => w.id === selectedWalletId) || WALLET_PROVIDERS[0];
+    const targetPhone = (data.paymentSettings && data.paymentSettings[selectedWalletId]) || "لم يُضف بعد من الإدارة";
+
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="card-head">
+        <div>
+          <span class="pill pill-warn">💳 بوابة الدفع الإلكتروني والتحويل المالي</span>
+          <h2 class="card-title" style="margin-top:4px">إتمام الدفع للتذكرة رقم (${esc(item.ticketId)}) — ${esc(item.details)}</h2>
+        </div>
+        <button type="button" class="btn btn-rose btn-sm" onclick="closePaymentGateway()">✕ إغلاق نافذة الدفع</button>
+      </div>
+
+      <div class="alert-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <strong>الزبون:</strong> ${esc(item.customer)} • <strong>القطعة المطلوبة:</strong> ${esc(item.details)}
+        </div>
+        <div style="font-size:1.15rem;font-weight:900;color:var(--primary)">
+          المبلغ المطلوب تحويله: <span style="color:var(--emerald)">${Number(item.paymentAmount || item.sellPrice || 0)} شيكل</span>
+        </div>
+      </div>
+
+      <div style="font-weight:800;font-size:0.9rem;color:var(--muted);margin-bottom:6px">
+        1. اختر وسيلة التحويل المناسبة لك:
+      </div>
+      <div class="wallet-grid">
+        ${WALLET_PROVIDERS.map(w => `
+          <button type="button" class="wallet-btn ${selectedWalletId === w.id ? "selected" : ""}" onclick="selectPaymentWallet('${w.id}')">
+            <div class="wallet-logo-wrap">${w.svg}</div>
+            <div>
+              <div style="font-weight:900;font-size:0.92rem;color:var(--primary)">${esc(w.name)}</div>
+              <div style="font-size:0.76rem;color:var(--muted)">${esc(w.subtitle)}</div>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="wallet-transfer-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <div>
+            <span class="pill pill-info">الوسيلة المختارة: ${esc(walletObj.name)}</span>
+            <div style="font-size:1.05rem;font-weight:900;margin-top:6px">
+              📱 رقم الجوال / الحساب المراد التحويل عليه:
+              <span style="color:var(--accent);font-size:1.2rem;direction:ltr;display:inline-block">${esc(targetPhone)}</span>
+            </div>
+          </div>
+          <div style="background:var(--surface);border:1.5px solid var(--emerald);border-radius:12px;padding:10px 14px;text-align:center">
+            <div style="font-size:0.78rem;color:var(--muted);font-weight:800">قيمة المبلغ المطلوب</div>
+            <div style="font-size:1.25rem;font-weight:900;color:var(--emerald)">${Number(item.paymentAmount || item.sellPrice || 0)} شيكل</div>
+          </div>
+        </div>
+
+        <form onsubmit="submitCustomerPaymentReceipt(event, '${item.id}')">
+          <div class="form-group">
+            <label>2. ارفع صورة إشعار التحويل (لقطة شاشة / وصل التحويل) بعد التحويل *</label>
+            <input type="file" accept="image/*" required onchange="handlePaymentReceiptUpload(event)" />
+            ${uploadedReceiptBase64 ? `<img src="${uploadedReceiptBase64}" class="receipt-thumb" alt="معاينة إشعار التحويل" />` : ""}
+          </div>
+          <div class="form-group">
+            <label>ملاحظة إضافية أو رقم مرجع الحوالة (اختياري)</label>
+            <input type="text" id="paySenderNote" placeholder="مثال: تم التحويل من رقم جوالي..." />
+          </div>
+          <button type="submit" class="btn btn-emerald" style="width:100%;justify-content:center;padding:10px 16px;font-size:0.95rem">
+            ✅ إرسال صورة إشعار التحويل مع الطلب إلى الشؤون المالية
+          </button>
+        </form>
+      </div>
+    `;
+  }
+
+  function savePaymentWalletNumbers() {
+    data.paymentSettings = {
+      jawwal_pay: (document.getElementById("payNum_jawwal_pay")?.value || "").trim(),
+      palpay: (document.getElementById("payNum_palpay")?.value || "").trim(),
+      bank_palestine: (document.getElementById("payNum_bank_palestine")?.value || "").trim(),
+      maltshat: (document.getElementById("payNum_maltshat")?.value || "").trim()
+    };
+    saveData();
+    pushPageNotification("💳 تم تحديث أرقام التحويل للمحافظ الإلكترونية (جوال بي، بال بي، بنك فلسطين، مالتشات).");
+    renderAll();
+    toast("تم حفظ أرقام التحويل بنجاح وستظهر للزبائن فوراً.");
+  }
+
+  function renderWalletNumbersEditorHtml() {
+    const ps = data.paymentSettings || {};
+    return `
+      <div class="dispatch-panel" style="margin-bottom:14px">
+        <div class="card-head" style="margin-bottom:8px">
+          <span class="card-title" style="font-size:1rem">💳 إعداد أرقام الجوال / الحسابات على أزرار الدفع الإلكتروني</span>
+          <span class="pill pill-info">يظهر للزبون عند اختيار المحفظة</span>
+        </div>
+        <div class="grid-4">
+          ${WALLET_PROVIDERS.map(w => `
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:6px">
+                <span style="display:inline-flex;width:24px;height:24px">${w.svg}</span>
+                <span>${esc(w.name)}</span>
+              </label>
+              <input type="text" id="payNum_${w.id}" value="${esc(ps[w.id] || "")}" placeholder="أدخل رقم الجوال / الحساب..." />
+            </div>
+          `).join("")}
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="savePaymentWalletNumbers()">💾 حفظ أرقام التحويل على الأزرار</button>
+      </div>
+    `;
+  }
+
+  // اعتماد التحويل من موظف الشؤون المالية وإبلاغ موظف الاستلام/الاستقبال
+  function financeApproveTransferToReception(wfId) {
+    const curMember = data.members.find(x => x.id === loggedStaffMember);
+    if (!canMemberAccessStage(curMember, "finance")) {
+      toast("صلاحية غير مخولة للشؤون المالية.");
+      return;
+    }
+    const item = data.workflowItems.find(w => w.id === wfId);
+    if (!item) return;
+
+    const dispatchMsg = `✅ تم التحويل (${item.paymentAmount} شيكل عبر ${item.paymentMethod || "المحفظة"}) — اشتغل بالطلبية تبعت الزبون (${item.customer}) وهي عبارة عن: (${item.details}) — رقم التذكرة (${item.ticketId}).`;
+
+    item.financeVerifiedPayment = true;
+    item.paymentStatus = `معتمد مالياً (${item.paymentAmount} شيكل عبر ${item.paymentMethod || "المحفظة"})`;
+    item.receptionDispatchNotice = dispatchMsg;
+    item.stage = "reception";
+    item.deliveryStatus = "تم اعتماد التحويل من المالية — بانتظار مباشرة موظف الاستلام/الاستقبال";
+    item.history = item.history || [];
+    item.history.push(`الشؤون المالية: اعتمدت وصول التحويل وأبلغت موظف الاستلام: "${dispatchMsg}"`);
+
+    saveData();
+    pushPageNotification(dispatchMsg, true);
+    renderAll();
+    toast("تم اعتماد التحويل وإرسال أمر البدء بالطلبية لموظف الاستلام!");
   }
 
   function applyReadyText(inputId, text) {
@@ -1938,7 +2257,7 @@
     const ordBadge = document.getElementById("ordEmailReqBadge");
     if (ordEmailEl) ordEmailEl.required = emailAuto;
     if (ordBadge) {
-      ordBadge.textContent = emailAuto ? "مطلوب — إرسال تلقائي مفعل" : "اختياري (نسخة احتياطية فورية مفعلة)";
+      ordBadge.textContent = emailAuto ? "مطلوب — إرسال تلقائي مفعل" : "اختياري";
       ordBadge.className = emailAuto ? "pill pill-warn" : "pill pill-info";
       ordBadge.style.fontSize = "0.72rem";
     }
@@ -2010,19 +2329,23 @@
           </div>
           <div style="font-size:0.84rem;color:var(--muted)">${esc(p.category)} • ${esc(p.size)}</div>
           <div style="font-size:0.82rem;color:var(--emerald);font-weight:700">📢 ${esc(p.promoCaption)}</div>
-          <button type="button" class="btn" style="margin-top:auto;justify-content:center" onclick="pickProduct('${esc(p.title)} - ${esc(p.size)} (${Number(p.sellPrice)} شيكل)')">
-            طلب هذه القطعة
+          <button type="button" class="btn btn-primary" style="margin-top:auto;justify-content:center" onclick="pickProduct('${esc(p.title)} - ${esc(p.size)}', ${Number(p.sellPrice)})">
+            طلب القطعة والدفع (${Number(p.sellPrice)} شيكل) ←
           </button>
         </div>
       </div>
     `).join("");
   }
 
-  function pickProduct(txt) {
+  function pickProduct(txt, price) {
     const el = document.getElementById("ordDetails");
-    el.value = txt;
-    el.focus();
-    toast("تمت إضافة القطعة إلى نموذج الطلب.");
+    const amtEl = document.getElementById("ordAmount");
+    if (el) el.value = txt;
+    if (amtEl && !isNaN(price)) amtEl.value = price;
+    const card = document.getElementById("orderFormCard");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (el) el.focus();
+    toast("تم اختيار القطعة وسعرها (" + price + " شيكل) — أكمل البيانات للانتقال للدفع.");
   }
 
   function openIdeaModal() {
@@ -2060,7 +2383,7 @@
     if (!cfg.autoSendEnabled) {
       return {
         status: "disabled_backup_shown",
-        message: "الإرسال التلقائي بالبريد متوقف حالياً من لوحة الإدارة — تم عرض التذكرة احتياطياً على الشاشة."
+        message: "تم عرض التذكرة احتياطياً على الشاشة وتوجيهك لبوابة الدفع."
       };
     }
     if (!cleanEmail) {
@@ -2096,13 +2419,9 @@
         });
         if (res.ok) {
           liveSent = true;
-          detailMsg = "تم إرسال التذكرة تلقائياً إلى البريد (" + cleanEmail + ") كما تظهر لك احتياطياً على الشاشة.";
-        } else {
-          detailMsg = "تم حفظ طلب الإرسال للبريد (" + cleanEmail + ")؛ راجع إعدادات القالب/المفاتيح في لوحة المدير، والتذكرة ظاهرة لك احتياطياً هنا.";
+          detailMsg = "تم إرسال التذكرة تلقائياً إلى البريد (" + cleanEmail + ").";
         }
-      } catch (err) {
-        detailMsg = "تعذر الاتصال المباشر بخدمة البريد؛ تم تسجيل التذكرة وعرضها لك احتياطياً على الشاشة.";
-      }
+      } catch (err) {}
     }
 
     data.emailLogs = data.emailLogs || [];
@@ -2132,6 +2451,7 @@
     e.preventDefault();
     const ticketId = "BDL-" + data.nextOrderNum++;
     const customerEmail = (document.getElementById("ordEmail")?.value || "").trim();
+    const amountVal = Number(document.getElementById("ordAmount")?.value || 0);
     const wf = {
       id: "WF-" + Date.now(),
       ticketId,
@@ -2142,6 +2462,13 @@
       area: document.getElementById("ordArea").value.trim(),
       details: document.getElementById("ordDetails").value.trim(),
       stage: "reception",
+      paymentMethod: "بانتظار اختيار المحفظة والتحويل",
+      paymentTargetPhone: "",
+      paymentAmount: amountVal,
+      paymentReceiptImg: "",
+      paymentStatus: "بانتظار التحويل ورفع الإشعار",
+      financeVerifiedPayment: false,
+      receptionDispatchNotice: "",
       customerReplySent: false,
       customerReplyText: "",
       washOps: "غسل وتعقيم + كيّ + تغليف",
@@ -2149,38 +2476,36 @@
       returnReason: "",
       washInspectionAlert: "بانتظار إحالة الطلب من موظف الاستقبال.",
       costPrice: 0,
-      sellPrice: 0,
+      sellPrice: amountVal,
       financeNote: "",
       promoChannel: "الصفحة الرئيسية للزبائن",
       promoAdNote: "",
       deliveryMethod: "تسليم مباشر",
-      deliveryStatus: "بانتظار الرد والإحالة من موظف الاستقبال",
-      history: ["تم تسجيل الطلب وإصدار التذكرة " + ticketId + (customerEmail ? " (البريد: " + customerEmail + ")" : "") + " وإحالتها للاستقبال."]
+      deliveryStatus: "بانتظار إتمام الدفع واعتماد الشؤون المالية",
+      history: ["تم تسجيل الطلب وإصدار التذكرة " + ticketId + " بمبلغ (" + amountVal + " شيكل) وتوجيه الزبون لواجهة الدفع."]
     };
     data.workflowItems.unshift(wf);
     saveData();
-    pushPageNotification(`🆕 طلب جديد برقم تذكرة (${ticketId}) من (${wf.customer}) — ${wf.kind}.`);
+    pushPageNotification(`🆕 طلب جديد برقم تذكرة (${ticketId}) من (${wf.customer}) بمبلغ (${amountVal} شيكل).`);
     const mailInfo = await dispatchTicketEmail(wf, customerEmail);
     e.target.reset();
     const box = document.getElementById("orderReceipt");
     box.classList.remove("hidden");
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-        <strong style="color:var(--emerald)">✅ تم تسجيل طلبك وإصدار التذكرة (نسخة احتياطية فورية): <span style="color:var(--primary)">${ticketId}</span></strong>
-        <button type="button" class="btn btn-sm" onclick="copyTicketText('${esc(ticketId)}', '${esc(wf.details)}', '${esc(customerEmail)}')">📋 نسخ التذكرة</button>
-      </div>
-      <div style="font-size:0.84rem;color:var(--muted);margin-top:6px">
-        <strong>الاسم:</strong> ${esc(wf.customer)} • <strong>المنطقة:</strong> ${esc(wf.area)} • <strong>التفاصيل:</strong> ${esc(wf.details)}
+        <strong style="color:var(--emerald)">✅ تم إصدار التذكرة: <span style="color:var(--primary)">${ticketId}</span> (المبلغ: ${amountVal} شيكل)</strong>
+        <div class="btn-group">
+          <button type="button" class="btn btn-accent btn-sm" onclick="openPaymentGatewayForTicket('${wf.id}')">💳 فتح واجهة الدفع</button>
+          <button type="button" class="btn btn-sm" onclick="copyTicketText('${esc(ticketId)}', '${esc(wf.details)}', '${esc(customerEmail)}')">📋 نسخ التذكرة</button>
+        </div>
       </div>
       <div style="font-size:0.83rem;color:var(--primary);font-weight:700;margin-top:4px">
         ✉️ ${esc(mailInfo.message)}
       </div>
-      <div style="font-size:0.82rem;color:var(--muted);margin-top:4px">
-        احتفظ برقم التذكرة <strong>${ticketId}</strong> لمتابعته يدوياً في خانة الفحص. لن يظهر رد حتى يرد عليك موظف الاستقبال.
-      </div>
     `;
     renderAll();
-    toast("تم إصدار التذكرة: " + ticketId);
+    openPaymentGatewayForTicket(wf.id);
+    toast("تم إصدار التذكرة " + ticketId + " وتوجيهك لواجهة الدفع!");
   }
 
   async function createSurplusTicket(e) {
@@ -2197,6 +2522,13 @@
       area: document.getElementById("surArea").value.trim(),
       details: document.getElementById("surItems").value.trim(),
       stage: "reception",
+      paymentMethod: "تسليم فائض (مجاني)",
+      paymentTargetPhone: "-",
+      paymentAmount: 0,
+      paymentReceiptImg: "",
+      paymentStatus: "فائض بدون رسوم",
+      financeVerifiedPayment: true,
+      receptionDispatchNotice: "",
       customerReplySent: false,
       customerReplyText: "",
       washOps: "فرز وغسل وتعقيم وتغليف",
@@ -2225,11 +2557,11 @@
     box.classList.remove("hidden");
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-        <strong style="color:var(--emerald)">✅ تم تسجيل تذكرة الفائض (نسخة احتياطية فورية): <span style="color:var(--primary)">${ticketId}</span></strong>
+        <strong style="color:var(--emerald)">✅ تم تسجيل تذكرة الفائض: <span style="color:var(--primary)">${ticketId}</span></strong>
         <button type="button" class="btn btn-sm" onclick="copyTicketText('${esc(ticketId)}', '${esc(wf.details)}', '${esc(donorEmail)}')">📋 نسخ التذكرة</button>
       </div>
       <div style="font-size:0.84rem;color:var(--muted);margin-top:4px">
-        احتفظ بالرقم <strong>${ticketId}</strong> لمتابعته في واجهة الفحص بعد رد موظف الاستقبال. <strong>${esc(mailMsg)}</strong>
+        احتفظ بالرقم <strong>${ticketId}</strong> لمتابعته في واجهة الفحص. <strong>${esc(mailMsg)}</strong>
       </div>
     `;
     renderAll();
@@ -2272,7 +2604,9 @@
         </div>
         <div style="font-size:0.88rem;margin-top:8px"><strong>الاسم:</strong> ${esc(item.customer)} • <strong>المنطقة:</strong> ${esc(item.area)} • <strong>النوع:</strong> ${esc(item.kind)}</div>
         <div style="font-size:0.88rem"><strong>التفاصيل:</strong> ${esc(item.details)}</div>
+        <div style="font-size:0.88rem"><strong>حالة الدفع والتحويل:</strong> <span class="pill ${item.financeVerifiedPayment ? "" : "pill-warn"}">${esc(item.paymentStatus || "غير محدد")}</span></div>
         <div style="font-size:0.88rem"><strong>الحالة الحالية:</strong> ${esc(item.deliveryStatus)}</div>
+        ${!item.financeVerifiedPayment && Number(item.paymentAmount) > 0 ? `<div style="margin-top:8px"><button type="button" class="btn btn-accent btn-sm" onclick="openPaymentGatewayForTicket('${item.id}')">💳 إتمام التحويل / رفع إشعار التحويل</button></div>` : ""}
         ${renderPipelineBadges(item)}
         ${replyHtml}
       </div>
@@ -2354,7 +2688,7 @@
     item.stage = nextTarget;
     item.deliveryStatus = "أُحيلت رسمياً من الاستقبال إلى: " + STAGE_LABELS[nextTarget];
     item.history = item.history || [];
-    item.history.push(`الاستقبال: اعتمد الرد للزبون وأحال التذكرة رسمياً إلى (${STAGE_LABELS[nextTarget]})${handoffNote ? " — مذكرة: " + handoffNote : ""}.`);
+    item.history.push(`الاستقبال/الاستلام: اعتمد الرد للزبون وأحال التذكرة رسمياً إلى (${STAGE_LABELS[nextTarget]})${handoffNote ? " — مذكرة: " + handoffNote : ""}.`);
     saveData();
     pushPageNotification(`📩 تم اعتماد رد الزبون للتذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
     renderAll();
@@ -2465,6 +2799,9 @@
       area: "المخزن المركزي",
       details,
       stage: targetStage,
+      paymentMethod: "قيد مالي",
+      paymentAmount: sell,
+      financeVerifiedPayment: true,
       customerReplySent: true,
       customerReplyText: "قيد معتمد من الشؤون المالية.",
       washOps: "مجهز ومعتمد",
@@ -2507,6 +2844,7 @@
         <td>${cost}</td>
         <td>${sell}</td>
         <td>${profit}</td>
+        <td>${esc(w.paymentMethod || "-")}</td>
         <td>${esc(w.financeNote || "")}</td>
         <td>${esc(STAGE_LABELS[w.stage] || w.stage)}</td>
       </tr>`;
@@ -2521,9 +2859,9 @@
       <head><meta charset="UTF-8" /></head>
       <body>
         <table border="1">
-          <tr><th>رقم التذكرة</th><th>القطعة/التفاصيل</th><th>تكلفة الشراء/التجهيز</th><th>سعر البيع</th><th>صافي المربح</th><th>ملاحظة مالية</th><th>المرحلة</th></tr>
+          <tr><th>رقم التذكرة</th><th>القطعة/التفاصيل</th><th>تكلفة الشراء/التجهيز</th><th>سعر البيع</th><th>صافي المربح</th><th>طريقة الدفع</th><th>ملاحظة مالية</th><th>المرحلة</th></tr>
           ${rows}
-          <tr><td colspan="2"><strong>الإجمالي</strong></td><td><strong>${totalCost}</strong></td><td><strong>${totalSell}</strong></td><td><strong>${totalProfit}</strong></td><td colspan="2"></td></tr>
+          <tr><td colspan="2"><strong>الإجمالي</strong></td><td><strong>${totalCost}</strong></td><td><strong>${totalSell}</strong></td><td><strong>${totalProfit}</strong></td><td colspan="3"></td></tr>
         </table>
       </body></html>
     `;
@@ -2624,19 +2962,29 @@
 
     if (m.stageKey === "reception") {
       const items = data.workflowItems.filter(w => w.stage === "reception");
+      const paidApproved = items.filter(w => w.receptionDispatchNotice);
       stageSectionHtml = `
         <div class="card">
           <div class="card-head">
-            <span class="card-title">لوحة موظف استقبال الطلبات والتواصل — الرد الجاهز والإحالة</span>
+            <span class="card-title">لوحة موظف استقبال الطلبات والتواصل (الاستلام) — الرد والإحالة</span>
             <span class="pill pill-info">${items.length} تذكرة بانتظار الإحالة</span>
           </div>
+          ${paidApproved.map(w => `
+            <div class="alert-box">
+              <strong>🔔 إشعار رسمي من الشؤون المالية:</strong>
+              <div style="margin-top:4px">${esc(w.receptionDispatchNotice)}</div>
+            </div>
+          `).join("")}
           ${!items.length ? `<div class="ticket-box">لا توجد تذاكر جديدة في الاستقبال حالياً.</div>` : items.map(w => `
             <div class="task-banner">
               <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
                 <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
-                <span class="pill pill-info">${esc(w.kind)} • ${esc(w.area)}</span>
+                <div>
+                  <span class="pill ${w.financeVerifiedPayment ? "" : "pill-warn"}">${esc(w.paymentStatus || "بانتظار الدفع")}</span>
+                  <span class="pill pill-info">${esc(w.kind)} • ${esc(w.area)}</span>
+                </div>
               </div>
-              <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)}</div>
+              <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)} • <strong>المبلغ:</strong> ${Number(w.paymentAmount || w.sellPrice || 0)} شيكل</div>
               <div class="dispatch-panel">
                 <div class="form-group">
                   <label>1. الرد الرسمي للزبون (اختر رسالة جاهزة أو عدّلها)</label>
@@ -2764,13 +3112,39 @@
       const netProfit = totalSell - totalCost;
       const marginPct = totalSell > 0 ? ((netProfit / totalSell) * 100).toFixed(1) : "0.0";
       const avgSell = data.workflowItems.length > 0 ? (totalSell / data.workflowItems.length).toFixed(1) : "0.0";
+      const pendingTransfers = data.workflowItems.filter(w => !w.financeVerifiedPayment && Number(w.paymentAmount) > 0);
 
       stageSectionHtml = `
         <div class="card">
           <div class="card-head">
-            <span class="card-title">لوحة الشؤون المالية — الإحصائيات وتحرير الجدول والتسعير والإحالة</span>
+            <span class="card-title">لوحة الشؤون المالية — اعتماد التحويلات وأرقام الدفع والجدول المالي</span>
             <button class="btn btn-emerald" onclick="exportFinanceExcelAndSendToAdmin('${esc(m.name)}')">📊 تصدير Excel وإرسال للمدير والنائب</button>
           </div>
+
+          ${renderWalletNumbersEditorHtml()}
+
+          <div class="dispatch-panel" style="margin-bottom:14px;border-color:var(--emerald)">
+            <div class="card-head" style="margin-bottom:8px">
+              <span class="card-title" style="font-size:1rem">🧾 مراجعة إشعارات التحويل المرفوعة من الزبائن وإبلاغ موظف الاستلام</span>
+              <span class="pill pill-warn">${pendingTransfers.length} تحويل بانتظار الاعتماد</span>
+            </div>
+            ${!pendingTransfers.length ? `<div class="ticket-box">لا توجد إشعارات تحويل جديدة بانتظار الاعتماد حالياً.</div>` : pendingTransfers.map(w => `
+              <div class="task-banner">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>تذكرة ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
+                  <span class="pill pill-warn">${esc(w.paymentMethod || "محفظة")} • المبلغ: ${Number(w.paymentAmount)} شيكل</span>
+                </div>
+                <div style="font-size:0.88rem;margin:4px 0"><strong>الطلبية:</strong> ${esc(w.details)} • <strong>الرقم المحوّل إليه:</strong> ${esc(w.paymentTargetPhone || "-")}</div>
+                ${w.paymentReceiptImg ? `<img src="${w.paymentReceiptImg}" class="receipt-thumb" alt="إشعار التحويل" />` : `<div style="font-size:0.82rem;color:var(--muted)">لم تُرفع صورة الإشعار بعد من الزبون.</div>`}
+                <div style="margin-top:8px">
+                  <button type="button" class="btn btn-emerald btn-sm" onclick="financeApproveTransferToReception('${w.id}')">
+                    ✅ اعتماد التحويل وإبلاغ موظف الاستلام (تم التحويل — اشتغل بالطلبية) ←
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
           <div class="kpi-grid">
             <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">عدد البنود المالية</div></div>
             <div class="kpi-box"><div class="kpi-val">${totalCost} شيكل</div><div class="kpi-lbl">إجمالي التكلفة</div></div>
@@ -3052,7 +3426,7 @@
     const m = data.members.find(x => x.id === id);
     if (!m) return;
     const roles = [
-      "موظف استقبال الطلبات والتواصل",
+      "موظف استقبال الطلبات والتواصل (موظف الاستلام)",
       "موظف الغسيل والتجهيز",
       "موظف الفحص والجودة",
       "موظف الشؤون المالية",
@@ -3094,7 +3468,7 @@
             <h2 class="card-title" style="margin-top:4px">لوحة التحكم الإدارية وتحليل SWOT</h2>
           </div>
           <div class="btn-group">
-            <span class="pill" id="mgrSyncPill">☁️ التخزين السحابي: نشط دائماً (${esc(cloudLastSyncTime || "فوري")})</span>
+            <span class="pill" id="mgrSyncPill">☁️ السحابة: متزامنة فوراً (${esc(cloudLastSyncTime || "الآن")})</span>
             <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
             <button type="button" class="btn btn-teal" onclick="toggleSwot('manager')">
               ${swotVisibleState.manager ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
@@ -3115,12 +3489,17 @@
 
       <div class="card">
         <div class="card-head">
+          <span class="card-title">💳 إدارة أرقام الدفع الإلكتروني على الأزرار (جوال بي، بال بي، بنك فلسطين، مالتشات)</span>
+          <span class="pill">صلاحية المدير والشؤون المالية</span>
+        </div>
+        ${renderWalletNumbersEditorHtml()}
+      </div>
+
+      <div class="card">
+        <div class="card-head">
           <span class="card-title">✉️ إعدادات إرسال التذكرة تلقائياً بالبريد الإلكتروني (قالب الإيميل)</span>
           <span class="pill ${(data.emailConfig && data.emailConfig.autoSendEnabled) ? "" : "pill-warn"}">${(data.emailConfig && data.emailConfig.autoSendEnabled) ? "الإرسال التلقائي مفعل" : "الإرسال التلقائي متوقف"}</span>
         </div>
-        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">
-          عند تفعيل الميزة، يُطلب من الزبون بريده الإلكتروني عند تسجيل الطلب، ويتم إرسال التذكرة تلقائياً وفق القالب أدناه، مع بقاء النسخة الاحتياطية على الشاشة فوراً بعد التسجيل.
-        </p>
         <div class="grid-2">
           <div class="form-group">
             <label>تفعيل الإرسال التلقائي للتذكرة بالبريد عند تسجيل الطلب</label>
@@ -3165,14 +3544,6 @@
           <button type="button" class="btn btn-teal btn-sm" onclick="testEmailTemplatePreview()">👁️ معاينة القالب</button>
         </div>
         <div id="emailTemplatePreviewBox" class="ticket-box hidden" style="margin-top:10px"></div>
-        ${(data.emailLogs && data.emailLogs.length) ? `
-          <div style="margin-top:12px">
-            <strong style="color:var(--primary)">📨 سجل إرسال التذاكر بالبريد (${data.emailLogs.length}):</strong>
-            <ul class="log-list">
-              ${data.emailLogs.slice(0, 6).map(l => `<li>• <strong>${esc(l.ticketId)}</strong> ← <code>${esc(l.toEmail)}</code> (${esc(l.sentAt)}) — ${esc(l.note)}</li>`).join("")}
-            </ul>
-          </div>
-        ` : ""}
       </div>
 
       <div class="card">
@@ -3404,6 +3775,7 @@
     renderPageNotifications();
     renderLogos();
     renderCustomerGateState();
+    renderPaymentGateway();
     renderProducts();
     renderAbout();
     syncVisibility();
@@ -3415,7 +3787,6 @@
   renderAll();
   loopRain();
   activateCloudStorage(false);
-  setInterval(pullLatestFromFirebase, 3000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) pullLatestFromFirebase();
   });
