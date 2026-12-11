@@ -27,6 +27,9 @@
     --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
     --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     --hero-bg: linear-gradient(120deg, #0f4c5c 0%, #16324f 65%, #1e293b 100%);
+    --db-header-bg: linear-gradient(180deg, #1d6fa5 0%, #0f4c75 100%);
+    --db-field-bg: #e8f1f8;
+    --db-border: #7fb3d5;
   }
 
   [data-theme="dark"] {
@@ -47,6 +50,9 @@
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
     --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
     --hero-bg: linear-gradient(120deg, #0c2d48 0%, #0f172a 65%, #111827 100%);
+    --db-header-bg: linear-gradient(180deg, #0c3b5e 0%, #09243a 100%);
+    --db-field-bg: #16243d;
+    --db-border: #2a4a73;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -173,6 +179,162 @@
   .btn-teal { background: var(--teal); color: #fff; border: none; }
   .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
 
+  /* Database Form Style (inspired by the attached reference) */
+  .db-window {
+    background: var(--surface);
+    border: 2px solid var(--db-border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .db-titlebar {
+    background: var(--db-header-bg);
+    color: #ffffff;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .db-titlebar h3 {
+    font-size: 1.12rem;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+  }
+
+  .db-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .db-btn {
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+    transition: all 0.15s ease;
+  }
+
+  .db-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .db-btn.active {
+    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+    border-color: #fde68a;
+    color: #0f172a;
+  }
+  .db-btn-green {
+    background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+    border-color: #86efac;
+  }
+  .db-btn-red {
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+    border-color: #fca5a5;
+  }
+
+  .db-body {
+    padding: 14px 16px;
+    background: var(--surface);
+  }
+
+  .db-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .db-field-row {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    align-items: center;
+    background: var(--db-field-bg);
+    border: 1.5px solid var(--db-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .db-field-lbl {
+    background: rgba(15, 76, 117, 0.12);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 900;
+    padding: 8px 10px;
+    border-left: 1.5px solid var(--db-border);
+    text-align: center;
+  }
+
+  .db-field-val {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .db-field-row input, .db-field-row select {
+    border: none;
+    background: transparent;
+    padding: 7px 10px;
+    border-radius: 0;
+    font-weight: 800;
+  }
+
+  .db-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--db-field-bg);
+    border-bottom: 1.5px solid var(--db-border);
+  }
+
+  .db-nav-btn {
+    background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
+    color: #fff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: all 0.16s ease;
+  }
+
+  .db-nav-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .db-nav-btn.active {
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    border-color: #fef08a;
+    color: #0f172a;
+  }
+
+  /* Public Admin Announcement Banner */
+  .public-notice-banner {
+    background: linear-gradient(120deg, rgba(192, 86, 33, 0.14) 0%, rgba(15, 76, 92, 0.14) 100%);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
   .mast-header {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -184,7 +346,7 @@
 
   .mast-grid {
     display: grid;
-    grid-template-columns: 165px 1fr 165px;
+    grid-template-columns: 175px 1fr 175px;
     gap: 16px;
     align-items: center;
   }
@@ -203,10 +365,10 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 120px;
+    min-height: 125px;
   }
 
-  .logo-box img { max-width: 72px; max-height: 72px; object-fit: contain; border-radius: 8px; }
+  .logo-box img { max-width: 92px; max-height: 82px; object-fit: contain; border-radius: 8px; }
   .logo-label { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-align: center; line-height: 1.3; }
   .mast-center { text-align: center; }
   .mast-uni { font-size: 1.42rem; font-weight: 900; color: var(--primary); }
@@ -260,7 +422,7 @@
 
   .arch-gate-bg {
     position: relative;
-    min-height: 520px;
+    min-height: 540px;
     background-size: cover;
     background-position: center;
     display: flex;
@@ -272,7 +434,7 @@
   .arch-gate-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(6, 15, 28, 0.72) 0%, rgba(10, 24, 42, 0.64) 50%, rgba(6, 15, 28, 0.84) 100%);
+    background: linear-gradient(180deg, rgba(6, 15, 28, 0.62) 0%, rgba(10, 24, 42, 0.54) 50%, rgba(6, 15, 28, 0.78) 100%);
     z-index: 0;
   }
 
@@ -291,7 +453,7 @@
   }
 
   .arch-corner-badge {
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(6px);
     border: 2px solid #facc15;
     animation: multiCycleBorder 6s linear infinite;
@@ -301,15 +463,15 @@
     align-items: center;
     gap: 10px;
     color: #ffffff;
-    max-width: 340px;
+    max-width: 350px;
   }
 
   .arch-corner-badge img {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     object-fit: contain;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.92);
+    background: #ffffff;
     padding: 3px;
   }
 
@@ -347,13 +509,23 @@
   .arch-form-grid { text-align: right; }
 
   .arch-input {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     color: #0f172a !important;
     border: 2px solid rgba(250, 204, 21, 0.85) !important;
     font-weight: 700;
   }
 
   .arch-label { color: #f8fafc !important; }
+
+  .welcome-banner-hero {
+    background: linear-gradient(120deg, #064e3b 0%, #0f4c5c 55%, #1e3a8a 100%);
+    color: #ffffff;
+    border: 2px solid #4ade80;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
 
   .customer-session-bar {
     background: var(--surface);
@@ -380,7 +552,7 @@
 
   .wallet-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
     gap: 12px;
     margin: 14px 0;
   }
@@ -409,7 +581,7 @@
   }
 
   .wallet-logo-wrap {
-    width: 48px;
+    width: 62px;
     height: 48px;
     border-radius: 12px;
     display: flex;
@@ -419,6 +591,13 @@
     background: #ffffff;
     border: 1px solid var(--border);
     padding: 4px;
+    overflow: hidden;
+  }
+
+  .wallet-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .wallet-transfer-panel {
@@ -645,23 +824,10 @@
     font-size: 0.88rem;
   }
 
-  .page-notif-banner {
-    background: rgba(15, 76, 92, 0.08);
-    border: 1.5px solid var(--primary);
-    border-radius: 14px;
-    padding: 11px 16px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
   .notif-feed {
     display: grid;
     gap: 8px;
-    max-height: 250px;
+    max-height: 280px;
     overflow-y: auto;
     margin-top: 8px;
   }
@@ -830,12 +996,11 @@
   <!-- Top Bar -->
   <div class="utility-bar">
     <div class="weather-info">
-      <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم (10 ديسمبر 2026): أمطار خفيفة — المطر نشط</span>
+      <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم: أمطار خفيفة — المطر نشط</span>
       <span>غزة 15°C • الضفة الغربية 8°C</span>
       <span class="cloud-pill" id="topCloudStatus"><span class="net-dot"></span><span>الشبكة: متصل</span></span>
     </div>
     <div class="btn-group">
-      <button type="button" class="btn btn-emerald btn-sm" onclick="activateCloudStorage(true)">⚡ مزامنة فورية الآن</button>
       <button type="button" class="btn" id="themeLight" onclick="setTheme('light')">☀️ فاتح</button>
       <button type="button" class="btn" id="themeDark" onclick="setTheme('dark')">🌙 داكن</button>
       <button type="button" class="btn" id="themeSystem" onclick="setTheme('system')">💻 حسب النظام</button>
@@ -868,33 +1033,14 @@
     </div>
   </header>
 
-  <!-- إشعارات داخل الصفحة -->
-  <div id="pageNotifBanner" class="page-notif-banner">
-    <div style="flex:1;min-width:240px">
-      <span class="pill pill-info">🔔 إشعارات داخل الصفحة (<span id="unreadNotifCount">0</span> جديد)</span>
-      <strong id="latestNotifText" style="margin-right:8px;font-size:0.9rem">جاري تحميل الإشعارات...</strong>
+  <!-- إشعارات وإعلانات المدير العامة على الواجهة الرئيسية (تحديثات / صيانة بالساعة) -->
+  <div id="publicAdminNoticeBanner" class="public-notice-banner hidden">
+    <div style="flex:1;min-width:250px">
+      <span class="pill pill-warn" id="pubNoticeBadge">📢 تنويه إداري وتحديث على الصفحة</span>
+      <strong id="pubNoticeTitle" style="margin-right:8px;font-size:0.95rem;color:var(--primary)"></strong>
+      <div id="pubNoticeBody" style="font-size:0.88rem;color:var(--text);margin-top:3px"></div>
     </div>
-    <div class="btn-group">
-      <button type="button" class="btn btn-sm" onclick="toggleNotificationsPanel()">📋 عرض / إخفاء قائمة الإشعارات</button>
-      <button type="button" class="btn btn-emerald btn-sm" onclick="markAllNotificationsRead()">✓ تحديد الكل كمقروء</button>
-    </div>
-  </div>
-
-  <div id="pageNotificationsCard" class="card hidden">
-    <div class="card-head">
-      <span class="card-title">🔔 مركز الإشعارات داخل الصفحة</span>
-      <div class="btn-group">
-        <button type="button" class="btn btn-sm" onclick="markAllNotificationsRead()">تحديد الكل كمقروء</button>
-        <button type="button" class="btn btn-rose btn-sm" onclick="clearAllNotifications()">مسح الإشعارات</button>
-      </div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <div style="flex:1;min-width:220px">
-        <input type="text" id="customPageNotifInput" placeholder="اكتب إشعاراً يظهر مباشرة داخل الصفحة..." />
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="sendCustomPageNotification()">إرسال إشعار داخل الصفحة</button>
-    </div>
-    <div id="pageNotificationsList" class="notif-feed"></div>
+    <div id="pubNoticeHoursTag" class="pill pill-info hidden" style="font-size:0.82rem;padding:5px 12px"></div>
   </div>
 
   <!-- Maintenance Wall -->
@@ -906,7 +1052,6 @@
         نعمل حالياً على إجراء صيانة وتحديثات دورية لضمان أفضل خدمة لأسرنا الكريمة.
       </p>
       <div class="btn-group" style="justify-content:center">
-        <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة سحابية فورية</button>
         <button type="button" class="btn btn-accent" onclick="openManagerLoginPage()">🔐 دخول المدير العام أو النائب لتشغيل المنصة</button>
       </div>
     </div>
@@ -973,31 +1118,19 @@
         </div>
       </div>
 
-      <!-- سجل دخول الزبائن عند المدور -->
-      <div class="card" id="customerLoginLogCard">
-        <div class="card-head">
-          <span class="card-title">🧾 سجل دخول الزبائن</span>
-          <span class="pill pill-info" id="customerLoginCountBadge">0 سجل</span>
-        </div>
-        <div style="overflow-x:auto">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>الاسم الكامل</th>
-                <th>رقم الجوال</th>
-                <th>البريد الإلكتروني</th>
-                <th>اليوم</th>
-                <th>التاريخ</th>
-                <th>الوقت</th>
-              </tr>
-            </thead>
-            <tbody id="customerLoginLogBody"></tbody>
-          </table>
-        </div>
-      </div>
-
       <div id="customerMainFeed" class="hidden">
+        <!-- رسالة ترحيب قوية جداً للزبون فور دخوله -->
+        <div id="customerStrongWelcomeBanner" class="welcome-banner-hero">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+            <span class="pill" style="background:rgba(255,255,255,0.18);color:#fde047">🌟 أهلاً ومرحباً بك في منصة «بدّلها» الذكية</span>
+            <span style="font-size:0.82rem;color:#bbf7d0;font-weight:800">لا مستحيل بالأمل — من لا شيء إلى كل شيء</span>
+          </div>
+          <h2 id="welcomeCustHeadline" style="font-size:1.38rem;font-weight:900;margin:8px 0 6px;color:#ffffff"></h2>
+          <p style="font-size:0.94rem;color:rgba(255,255,255,0.94);line-height:1.8">
+            يسعدنا ويشرفنا انضمامك إلى عائلة <strong>منصة «بدّلها»</strong> التابعة لطلبة الكلية الجامعية للعلوم التطبيقية! هنا تجد قطعاً مغسولة ومعقمة ومفحوصة بعناية فائقة بأسعار رمزية مخففة تحفظ كرامة الأسرة وتدعم التكافل المجتمعي. يمكنك تصفح القطع المنشورة، طلب الشراء أو التبديل، أو فحص حالة تذكرتك في أي لحظة بكل سهولة وأمان.
+          </p>
+        </div>
+
         <div id="customerSessionBar" class="customer-session-bar">
           <div>
             <span class="pill">👤 زبون مسجل الدخول</span>
@@ -1010,32 +1143,30 @@
 
         <div id="customerPaymentGateway" class="payment-gateway-box hidden"></div>
 
-        <div class="hero-box">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-            <div style="font-size:0.82rem;font-weight:800;color:#fbbf24">شعارنا: لا مستحيل بالأمل — من لا شيء إلى كل شيء</div>
-            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35)" onclick="openIdeaModal()">💡 استعراض الفكرة العامة للمشروع</button>
-          </div>
-          <h1 style="font-size:1.45rem;font-weight:900;margin:6px 0 8px">بوابة «بدّلها» للشراء الرمزي والاستبدال الذكي والدفع الإلكتروني</h1>
-          <p style="font-size:0.94rem;color:rgba(255,255,255,0.92)">
-            الشراء الرمزي متاح مباشرة للانتقال إلى الدفع الإلكتروني، بينما طلب التبديل يخضع أولاً لموافقة الإدارة قبل إتاحة الدفع.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">🔎 واجهة فحص حالة الطلب للزبون برقم التذكرة</span>
-            <span class="pill pill-info">اكتب رقم التذكرة يدوياً</span>
-          </div>
-          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">
-            اكتب رقم تذكرتك يدوياً لمعرفة مرحلتها الحالية، وحالة موافقة الإدارة على التبديل، وحالة اعتماد التحويل المالي.
-          </p>
-          <form onsubmit="lookupTicket(event)" style="display:flex;flex-wrap:wrap;gap:10px">
-            <div style="flex:1;min-width:230px">
-              <input type="text" id="ticketLookupInput" required autocomplete="off" placeholder="اكتب رقم التذكرة هنا..." />
+        <!-- خانة فحص حالة الطلب عند الزبائن بنفس نمط نظام قاعدة البيانات -->
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🔎 فحص حالة الطلب والاستعلام بالتذكرة — واجهة الزبائن</h3>
+            <div class="db-action-bar">
+              <button type="button" class="db-btn db-btn-green" onclick="lookupTicket()">🔍 فحص الحالة الآن</button>
+              <button type="button" class="db-btn db-btn-red" onclick="clearCustomerLookup()">🧹 مسح</button>
             </div>
-            <button type="submit" class="btn btn-primary">دخول واجهة متابعة التذكرة</button>
-          </form>
-          <div id="ticketLookupResult" class="hidden"></div>
+          </div>
+          <div class="db-body">
+            <form onsubmit="lookupTicket(event)">
+              <div class="db-fields-grid">
+                <div class="db-field-row">
+                  <div class="db-field-lbl">رقم التذكرة</div>
+                  <input type="text" id="ticketLookupInput" required autocomplete="off" placeholder="أدخل رقم التذكرة مثل BDL-1001..." />
+                </div>
+                <div class="db-field-row">
+                  <div class="db-field-lbl">حالة الاستعلام</div>
+                  <div class="db-field-val" id="custLookupQuickStatus">أدخل رقم التذكرة واضغط «فحص الحالة الآن»</div>
+                </div>
+              </div>
+            </form>
+            <div id="ticketLookupResult" class="hidden"></div>
+          </div>
         </div>
 
         <div id="customerGateNotice" class="card hidden" style="border-color:var(--accent)">
@@ -1223,30 +1354,6 @@
       </div>
 
       <div id="teamWorkspace" class="hidden"></div>
-
-      <!-- سجل دخول الموظفين بالوقت والتاريخ واليوم -->
-      <div class="card" id="staffLoginLogCard">
-        <div class="card-head">
-          <span class="card-title">🕒 سجل دخول الموظفين والمسؤولين (الوقت والتاريخ واليوم)</span>
-          <span class="pill pill-info" id="staffLoginCountBadge">0 سجل</span>
-        </div>
-        <div style="overflow-x:auto">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>الاسم</th>
-                <th>الرقم الجامعي</th>
-                <th>الصفة</th>
-                <th>اليوم</th>
-                <th>التاريخ</th>
-                <th>الوقت</th>
-              </tr>
-            </thead>
-            <tbody id="staffLoginLogBody"></tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== PAGE 4: MANAGER & DEPUTY LOGIN + ADMIN CONSOLE ==================== -->
@@ -1342,83 +1449,137 @@
     bodyTemplate: "مرحباً {{customer}}، تم تسجيل طلبك بنجاح برقم تذكرة: {{ticketId}} (النوع: {{kind}}، المنطقة: {{area}}، التفاصيل: {{details}})."
   };
 
+  /* شعار منصة بدّلها المرفق */
+  const EMBEDDED_LOGO_BADDELHA = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#14b8a6"/>
+          <stop offset="55%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+      </defs>
+      <rect width="260" height="220" rx="22" fill="#f8fafc"/>
+      <circle cx="130" cy="64" r="44" fill="url(#bgGrad)" opacity="0.16"/>
+      <path d="M96,68 C92,42 118,22 146,30 L154,20 L166,44 L138,44 L144,36 C122,30 102,46 105,66 Z" fill="url(#bgGrad)"/>
+      <path d="M164,60 C168,86 142,106 114,98 L106,108 L94,84 L122,84 L116,92 C138,98 158,82 155,62 Z" fill="#0f4c5c"/>
+      <polygon points="116,58 130,50 144,58 144,74 130,82 116,74" fill="#38bdf8" stroke="#0f4c5c" stroke-width="2.5"/>
+      <polygon points="130,24 132.5,30 139,30 133.5,34 135.5,40 130,36 124.5,40 126.5,34 121,30 127.5,30" fill="#38bdf8"/>
+      <text x="130" y="144" text-anchor="middle" font-family="Cairo, Tajawal, sans-serif" font-size="42" font-weight="900" fill="#0f5c78">بدّلها</text>
+      <text x="130" y="172" text-anchor="middle" font-family="Cairo, Tajawal, sans-serif" font-size="14" font-weight="800" fill="#1e293b">منصة التبادل الذكي للمستلزمات</text>
+      <text x="130" y="194" text-anchor="middle" font-family="Cairo, Tajawal, sans-serif" font-size="13" font-weight="900" fill="#0284c7">لا مستحيل بالأمل ✦</text>
+    </svg>
+  `);
+
+  /* شعار الكلية الجامعية للعلوم التطبيقية المرفق */
+  const EMBEDDED_LOGO_COLLEGE = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+      <defs>
+        <linearGradient id="ucasGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0353a4"/>
+          <stop offset="55%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#4ea832"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" rx="22" fill="#f8fafc"/>
+      <path d="M98,26 L74,48 C96,74 106,108 92,158 C78,136 74,108 86,84 C62,110 62,148 92,184 C124,142 126,76 98,26 Z" fill="url(#ucasGrad)"/>
+      <circle cx="114" cy="40" r="10" fill="#8c8c8c"/>
+      <circle cx="122" cy="60" r="10" fill="#8c8c8c"/>
+    </svg>
+  `);
+
+  /* خلفية بوابة الكلية المقوّسة المرفقة */
+  const EMBEDDED_GATE_BG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+      <defs>
+        <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b9d6f2"/>
+          <stop offset="65%" stop-color="#e0f2fe"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <linearGradient id="limestone" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ede0c8"/>
+          <stop offset="50%" stop-color="#dfd0b2"/>
+          <stop offset="100%" stop-color="#cbb894"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#skyDay)"/>
+      <rect x="850" y="95" width="270" height="480" fill="#d6ccc2" stroke="#b0a69b" stroke-width="2"/>
+      <rect x="275" y="15" width="585" height="635" fill="url(#limestone)" stroke="#bca882" stroke-width="3"/>
+      <text x="545" y="62" text-anchor="middle" font-family="Cairo, Tajawal, sans-serif" font-size="25" font-weight="900" fill="#3b332b">الكلية الجامعية للعلوم التطبيقية</text>
+      <text x="545" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#3b332b">University College of Applied Sciences</text>
+      <text x="545" y="118" text-anchor="middle" font-family="Cairo, Tajawal, sans-serif" font-size="16" font-weight="800" fill="#574b3f">كلية مجتمع العلوم المهنية والتطبيقية</text>
+      <path d="M808,36 L794,52 C808,68 814,90 805,120 C796,106 794,88 801,74 C786,90 786,114 805,136 C824,110 825,68 808,36 Z" fill="#0353a4"/>
+      <path d="M350,650 L350,310 Q568,145 785,310 L785,650 Z" fill="#1e293b" opacity="0.82"/>
+      <path d="M336,650 L336,302 Q568,130 799,302 L799,650" fill="none" stroke="#a38f6d" stroke-width="10"/>
+      <rect x="530" y="385" width="245" height="240" fill="#1f2421" stroke="#475569" stroke-width="4"/>
+      <rect x="115" y="210" width="160" height="440" fill="url(#limestone)" stroke="#bca882" stroke-width="2"/>
+      <path d="M148,650 L148,370 Q195,295 242,370 L242,650 Z" fill="#1e293b" opacity="0.78"/>
+      <rect x="860" y="210" width="170" height="440" fill="url(#limestone)" stroke="#bca882" stroke-width="2"/>
+      <path d="M895,650 L895,370 Q945,295 995,370 L995,650 Z" fill="#1e293b" opacity="0.78"/>
+      <circle cx="95" cy="365" r="95" fill="#2d6a4f"/>
+      <circle cx="1075" cy="380" r="110" fill="#2d6a4f"/>
+      <rect x="0" y="640" width="1200" height="60" fill="#64748b"/>
+    </svg>
+  `);
+
+  /* صور وسائل الدفع الرسمية الأربعة */
   const WALLET_PROVIDERS = [
     {
-      id: "jawwal_pay",
-      name: "جوال بي (Jawwal Pay)",
-      subtitle: "محفظة جوال الإلكترونية",
-      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16a34a"/><path d="M22 42c6 4 14 4 20 0M24 22h16v14H24z" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="29" r="3" fill="#facc15"/></svg>`
+      id: "bank_palestine",
+      name: "بنك فلسطين (Bank of Palestine)",
+      subtitle: "التطبيق البنكي / تحويل مباشر",
+      svg: `<svg viewBox="0 0 120 76" width="58" height="42">
+        <rect width="120" height="76" rx="10" fill="#ffffff"/>
+        <rect x="8" y="8" width="104" height="60" rx="8" fill="#881337"/>
+        <polygon points="60,15 92,31 28,31" fill="#ffffff"/>
+        <rect x="35" y="34" width="7" height="20" fill="#ffffff"/>
+        <rect x="49" y="34" width="7" height="20" fill="#ffffff"/>
+        <rect x="64" y="34" width="7" height="20" fill="#ffffff"/>
+        <rect x="78" y="34" width="7" height="20" fill="#ffffff"/>
+        <rect x="26" y="56" width="68" height="5" rx="2" fill="#facc15"/>
+      </svg>`
     },
     {
       id: "palpay",
       name: "بال بي (PalPay)",
-      subtitle: "محفظتي / PalPay",
-      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><path d="M22 44V20h13c6 0 10 3.5 10 8.5S41 37 35 37H22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="44" r="5" fill="#facc15"/></svg>`
+      subtitle: "محفظتي / PalPay الرسمية",
+      svg: `<svg viewBox="0 0 120 76" width="58" height="42">
+        <rect width="120" height="76" rx="10" fill="#0077b6"/>
+        <path d="M32 56V20h20c10 0 16 5 16 13s-6 13-16 13H32" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="84" cy="48" r="10" fill="#ffb703"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#ffffff">PalPay</text>
+      </svg>`
     },
     {
-      id: "bank_palestine",
-      name: "بنك فلسطين (Bank of Palestine)",
-      subtitle: "تطبيق بنكي / تحويل مباشر",
-      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#991b1b"/><polygon points="32,14 48,26 16,26" fill="#fff"/><rect x="20" y="29" width="5" height="15" fill="#fff"/><rect x="29.5" y="29" width="5" height="15" fill="#fff"/><rect x="39" y="29" width="5" height="15" fill="#fff"/><rect x="15" y="46" width="34" height="4" fill="#facc15"/></svg>`
+      id: "jawwal_pay",
+      name: "جوال بي (Jawwal Pay)",
+      subtitle: "محفظة جوال الإلكترونية الرسمية",
+      svg: `<svg viewBox="0 0 120 76" width="58" height="42">
+        <rect width="120" height="76" rx="10" fill="#15803d"/>
+        <circle cx="60" cy="30" r="14" fill="none" stroke="#ffffff" stroke-width="5"/>
+        <path d="M44 46c8 6 24 6 32 0" stroke="#facc15" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text x="60" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#ffffff">Jawwal Pay</text>
+      </svg>`
     },
     {
       id: "maltshat",
       name: "مالتشات (Maltshat)",
-      subtitle: "تحويل مالتشات السريع",
-      svg: `<svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M16 44V22l16 14 16-14v22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="18" r="4" fill="#4ade80"/></svg>`
+      subtitle: "بوابة مالتشات للتحويل السريع",
+      svg: `<svg viewBox="0 0 120 76" width="58" height="42">
+        <rect width="120" height="76" rx="10" fill="#3730a3"/>
+        <path d="M28 52V22l32 22 32-22v30" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="60" cy="18" r="5" fill="#4ade80"/>
+        <text x="60" y="69" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#a5f3fc">Maltshat</text>
+      </svg>`
     }
   ];
-
-  const DEFAULT_SVG_BADDELHA = `
-    <svg width="56" height="56" viewBox="0 0 100 100" aria-label="شعار بدّلها">
-      <circle cx="50" cy="50" r="42" fill="none" stroke="#0f4c5c" stroke-width="7" stroke-dasharray="145 35"/>
-      <polygon points="84,33 94,51 72,49" fill="#0f4c5c"/>
-      <polygon points="16,67 6,49 28,51" fill="#15803d"/>
-      <rect x="28" y="34" width="44" height="32" rx="8" fill="#0f172a"/>
-      <line x1="37" y1="45" x2="63" y2="45" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-      <line x1="40" y1="56" x2="60" y2="56" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-  `;
-
-  const DEFAULT_SVG_COLLEGE = `
-    <svg width="56" height="56" viewBox="0 0 100 100" aria-label="شعار الكلية الجامعية للعلوم التطبيقية">
-      <path d="M22,56 C22,26 52,14 78,24 C62,32 54,44 56,58 C38,54 28,54 22,56 Z" fill="#0f4c5c"/>
-      <path d="M34,66 C48,62 64,66 76,58 C72,78 54,88 38,82 C33,79 31,72 34,66 Z" fill="#15803d"/>
-      <circle cx="76" cy="40" r="8" fill="#c05621"/>
-    </svg>
-  `;
-
-  const DEFAULT_GATE_BG_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1e3a5f"/>
-          <stop offset="55%" stop-color="#335c67"/>
-          <stop offset="100%" stop-color="#1d2d44"/>
-        </linearGradient>
-        <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#e7d7b5"/>
-          <stop offset="100%" stop-color="#cbb282"/>
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="700" fill="url(#sky)"/>
-      <rect x="260" y="90" width="680" height="610" fill="url(#stone)" opacity="0.92"/>
-      <path d="M360,700 L360,340 Q600,140 840,340 L840,700 Z" fill="#0f172a" opacity="0.72"/>
-      <path d="M345,700 L345,332 Q600,122 855,332 L855,700" fill="none" stroke="#facc15" stroke-width="8"/>
-      <rect x="110" y="250" width="150" height="450" fill="url(#stone)" opacity="0.82"/>
-      <path d="M145,700 L145,420 Q185,350 225,420 L225,700 Z" fill="#0f172a" opacity="0.65"/>
-      <rect x="940" y="250" width="150" height="450" fill="url(#stone)" opacity="0.82"/>
-      <path d="M975,700 L975,420 Q1015,350 1055,420 L1055,700 Z" fill="#0f172a" opacity="0.65"/>
-      <circle cx="130" cy="480" r="85" fill="#15803d" opacity="0.65"/>
-      <circle cx="1070" cy="470" r="95" fill="#15803d" opacity="0.65"/>
-    </svg>
-  `);
 
   const INITIAL_MEMBERS = [
     {
       id: "m1", num: 1, name: "محمد رائد وصفي حمد", studentId: "120257424",
       role: "المدير العام وقائد الفريق", isManager: true, active: true,
-      task: "القيادة العامة، اعتماد طلبات التبديل قبل الدفع، إدارة وضع الصيانة والتشغيل، ضبط صلاحيات الزبائن، تحديد أرقام الدفع الإلكتروني، تغيير الشعارات، وتعديل المهام.",
+      task: "القيادة العامة، اعتماد طلبات التبديل قبل الدفع، إدارة الإعلانات العامة والصيانة بالساعات، ضبط صلاحيات الزبائن، تحديد أرقام الدفع الإلكتروني، وتعديل المهام.",
       note: "دخولك كمدير عام يتم من بوابة الإدارة بكلمة السر الإدارية."
     },
     {
@@ -1430,7 +1591,7 @@
     {
       id: "m3", num: 3, name: "محمد عادل محمود أبو جامع", studentId: "120265660",
       role: "مسؤول استقبال الطلبات والتواصل (الاستلام)", stageKey: "reception", active: true,
-      task: "مسؤول استقبال الطلبات وإشعارات اعتماد التحويل من مسؤول الشؤون المالية للبدء بالطلبية، والرد الرسمي على الزبون، وإحالة التذكرة لمسؤول الغسيل والتعقيم والتجهيز.",
+      task: "مسؤول استقبال الطلبات وإشعارات اعتماد التحويل من مسؤول الشؤون المالية، متابعة سجل دخول الزبائن، والرد الرسمي على الزبون، وإحالة التذكرة لمسؤول الغسيل والتعقيم والتجهيز.",
       note: "تصل إليك إشعارات الشؤون المالية فوراً عند اعتماد تحويل الزبون لتباشر العمل بالطلبية."
     },
     {
@@ -1518,7 +1679,7 @@
     ]
   };
 
-  const KEY = "baddelha_v7_state";
+  const KEY = "baddelha_v8_state";
 
   function getNowStampParts() {
     const now = new Date();
@@ -1531,7 +1692,7 @@
 
   function loadData() {
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(KEY) || localStorage.getItem("baddelha_v7_state");
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.members) return parsed;
@@ -1540,15 +1701,22 @@
     return {
       members: INITIAL_MEMBERS,
       paymentSettings: {
-        jawwal_pay: "0595554678",
-        palpay: "0595554678",
         bank_palestine: "0595554678",
+        palpay: "0595554678",
+        jawwal_pay: "0595554678",
         maltshat: "0595554678"
+      },
+      publicAnnouncement: {
+        enabled: true,
+        type: "تحديث وملاحظة إدارية",
+        title: "أهلاً بكم في الإصدار المحدّث من منصة «بدّلها»",
+        message: "جميع الخدمات تعمل بكفاءة عالية. في حال جدولة أي أعمال صيانة دورية سيتم الإعلان هنا بالوقت والساعة.",
+        timeWindow: ""
       },
       notifications: [
         {
           id: "NTF-INIT-1",
-          text: "مرحباً بك في منصة «بدّلها» — التخزين السحابي والمزامنة الفورية مفعّلان.",
+          text: "تم تشغيل نظام الإدارة الداخلي والتخزين السحابي التلقائي بنجاح.",
           read: false,
           time: "الآن"
         }
@@ -1568,7 +1736,7 @@
           area: "دير البلح",
           details: "جاكيت شتوي أطفال مبطن — مقاس 8 سنوات",
           stage: "reception",
-          paymentMethod: "جوال بي (Jawwal Pay)",
+          paymentMethod: "بنك فلسطين (Bank of Palestine)",
           paymentTargetPhone: "0595554678",
           paymentAmount: 7,
           paymentReceiptImg: "",
@@ -1646,7 +1814,7 @@
       financeSentLogs: [
         {
           id: "FINLOG-1",
-          sentAt: "2026-12-10",
+          sentAt: "2026-12-11",
           by: "أحمد علي زياد حامد",
           totalCost: 8,
           totalSell: 15,
@@ -1664,7 +1832,7 @@
           fromRole: "مسؤول الفحص وضبط الجودة",
           type: "مقترح تطوير",
           message: "اعتماد قائمة أسباب إرجاع جاهزة ومحددة لتسريع معالجة القطع لدى مسؤول الغسيل والتعقيم والتجهيز.",
-          createdAt: "2026-12-10"
+          createdAt: "2026-12-11"
         }
       ],
       nextOrderNum: 1003,
@@ -1706,6 +1874,7 @@
       return Object.assign({ active: true }, init, m);
     });
     merged.paymentSettings = Object.assign({}, base.paymentSettings, (rawObj && rawObj.paymentSettings) || {});
+    merged.publicAnnouncement = Object.assign({}, base.publicAnnouncement, (rawObj && rawObj.publicAnnouncement) || {});
     merged.emailConfig = Object.assign({}, EMAILJS_DEFAULTS, (rawObj && rawObj.emailConfig) || {});
     if (!merged.emailConfig.publicKey) merged.emailConfig.publicKey = EMAILJS_DEFAULTS.publicKey;
     if (!merged.emailConfig.serviceId) merged.emailConfig.serviceId = EMAILJS_DEFAULTS.serviceId;
@@ -1721,11 +1890,15 @@
   let data = normalizeLoadedData(loadData());
   let loggedStaffMember = null;
   let adminSessionRole = null;
-  let swotVisibleState = { staff: false, manager: false };
-  let notificationsOpen = false;
+
+  /* Active sub-tabs for database-style buttons inside Staff & Manager portals */
+  let staffActiveTab = "tasks";
+  let managerActiveTab = "swaps";
+  let staffTicketLookupCode = "";
+  let mgrTicketLookupCode = "";
 
   let activePaymentWfId = null;
-  let selectedWalletId = "jawwal_pay";
+  let selectedWalletId = "bank_palestine";
   let uploadedReceiptBase64 = "";
 
   let cloudConnected = true;
@@ -1795,7 +1968,7 @@
     });
   }
 
-  async function pushStateToFirebase(silent = true) {
+  async function pushStateToFirebase() {
     if (_isApplyingCloud) return false;
     try {
       const res = await fetch(FIREBASE_NODE_URL, {
@@ -1806,18 +1979,16 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       cloudConnected = true;
       renderCloudStatusUI();
-      if (!silent) toast("تم الحفظ والمزامنة الفورية مع السحابة بنجاح.");
       return true;
     } catch (e) {
       cloudConnected = false;
       renderCloudStatusUI();
-      if (!silent) toast("تعذر الاتصال بالسحابة — البيانات محفوظة محلياً.");
       return false;
     }
   }
 
-  async function pullLatestFromFirebase(silent = true, forceRender = false) {
-    if (_isApplyingCloud || (!forceRender && isUserBusyOrEditing())) return false;
+  async function pullLatestFromFirebase() {
+    if (_isApplyingCloud || isUserBusyOrEditing()) return false;
     try {
       const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1836,37 +2007,141 @@
           _isApplyingCloud = false;
         }
       } else {
-        await pushStateToFirebase(true);
+        await pushStateToFirebase();
       }
       return true;
     } catch (e) {
       cloudConnected = false;
       renderCloudStatusUI();
-      if (!silent) toast("تعذر جلب البيانات من السحابة.");
       return false;
-    }
-  }
-
-  async function activateCloudStorage(showAlert = false) {
-    renderCloudStatusUI();
-    const ok = await pushStateToFirebase(!showAlert);
-    await pullLatestFromFirebase(!showAlert, true);
-    if (showAlert) {
-      pushPageNotification(
-        ok
-          ? "⚡ تم الحفظ والمزامنة الفورية مع التخزين السحابي بنجاح."
-          : "⚠️ تم الحفظ محلياً — الشبكة غير متصلة بالسحابة حالياً.",
-        true
-      );
     }
   }
 
   function saveData() {
     localStorage.setItem(KEY, JSON.stringify(data));
     renderCloudStatusUI();
-    pushStateToFirebase(true);
+    pushStateToFirebase();
   }
 
+  /* Public Announcement Banner (only shows manager's page updates / scheduled maintenance hours) */
+  function renderPublicAdminBanner() {
+    const banner = document.getElementById("publicAdminNoticeBanner");
+    if (!banner) return;
+    const ann = data.publicAnnouncement || {};
+    if (!ann.enabled || (!ann.title && !ann.message)) {
+      banner.classList.add("hidden");
+      return;
+    }
+    banner.classList.remove("hidden");
+    document.getElementById("pubNoticeBadge").textContent = "📢 " + (ann.type || "إشعار إداري");
+    document.getElementById("pubNoticeTitle").textContent = ann.title || "";
+    document.getElementById("pubNoticeBody").textContent = ann.message || "";
+    const hoursEl = document.getElementById("pubNoticeHoursTag");
+    if (ann.timeWindow && ann.timeWindow.trim()) {
+      hoursEl.classList.remove("hidden");
+      hoursEl.textContent = "🕒 التوقيت: " + ann.timeWindow.trim();
+    } else {
+      hoursEl.classList.add("hidden");
+    }
+  }
+
+  function savePublicAnnouncement() {
+    data.publicAnnouncement = {
+      enabled: document.getElementById("pubAnnEnabled").value === "true",
+      type: document.getElementById("pubAnnType").value,
+      title: document.getElementById("pubAnnTitle").value.trim(),
+      message: document.getElementById("pubAnnMessage").value.trim(),
+      timeWindow: document.getElementById("pubAnnTimeWindow").value.trim()
+    };
+    saveData();
+    renderPublicAdminBanner();
+    toast("تم حفظ ونشر التنويه الإداري على الواجهة الرئيسية.");
+  }
+
+  function clearPublicAnnouncement() {
+    data.publicAnnouncement = {
+      enabled: false,
+      type: "تحديث وملاحظة إدارية",
+      title: "",
+      message: "",
+      timeWindow: ""
+    };
+    saveData();
+    renderPublicAdminBanner();
+    if (adminSessionRole) renderManagerConsole();
+    toast("تم مسح الإشعار من الواجهة الرئيسية.");
+  }
+
+  /* Internal Notifications (ONLY visible inside Staff & Manager Portals) */
+  function pushInternalNotification(message) {
+    data.notifications = data.notifications || [];
+    data.notifications.unshift({
+      id: "NTF-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      text: message,
+      read: false,
+      time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+    });
+    saveData();
+  }
+
+  function markInternalNotifRead(id) {
+    const item = (data.notifications || []).find(n => n.id === id);
+    if (item) {
+      item.read = true;
+      saveData();
+      if (loggedStaffMember) renderTeamWorkspace();
+      if (adminSessionRole) renderManagerConsole();
+    }
+  }
+
+  function markAllInternalNotifsRead() {
+    (data.notifications || []).forEach(n => { n.read = true; });
+    saveData();
+    if (loggedStaffMember) renderTeamWorkspace();
+    if (adminSessionRole) renderManagerConsole();
+    toast("تم تحديد جميع الإشعارات الداخلية كمقروءة.");
+  }
+
+  function clearAllInternalNotifs() {
+    data.notifications = [];
+    saveData();
+    if (loggedStaffMember) renderTeamWorkspace();
+    if (adminSessionRole) renderManagerConsole();
+    toast("تم مسح سجل الإشعارات الداخلية.");
+  }
+
+  function renderInternalNotificationsPanelHtml() {
+    const list = data.notifications || [];
+    const unread = list.filter(n => !n.read).length;
+    return `
+      <div class="db-window">
+        <div class="db-titlebar">
+          <h3>🔔 الإشعارات الداخلية للموظفين والإدارة (${unread} جديد)</h3>
+          <div class="db-action-bar">
+            <button type="button" class="db-btn db-btn-green" onclick="markAllInternalNotifsRead()">✓ تحديد الكل كمقروء</button>
+            <button type="button" class="db-btn db-btn-red" onclick="clearAllInternalNotifs()">🗑️ مسح الإشعارات</button>
+          </div>
+        </div>
+        <div class="db-body">
+          ${!list.length ? `<div class="ticket-box">لا توجد إشعارات داخلية حالياً.</div>` : `
+            <div class="notif-feed">
+              ${list.map(n => `
+                <div class="notif-row ${n.read ? "" : "unread"}">
+                  <div>
+                    <strong style="font-size:0.88rem">${esc(n.text)}</strong>
+                    <div style="font-size:0.76rem;color:var(--muted)">${esc(n.time)} • ${n.read ? "مقروء" : "جديد"}</div>
+                  </div>
+                  ${!n.read ? `<button type="button" class="btn btn-sm" onclick="markInternalNotifRead('${n.id}')">تمت القراءة</button>` : `<span class="pill">مقروء</span>`}
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  /* Login Logs (Customers: Manager + Receptionist ONLY; Staff: Manager ONLY) */
   function recordCustomerLogin(name, phone, email) {
     const stamp = getNowStampParts();
     data.customerLoginLogs = data.customerLoginLogs || [];
@@ -1896,131 +2171,112 @@
     saveData();
   }
 
-  function renderLoginLogs() {
+  function clearCustomerLoginLogs() {
+    data.customerLoginLogs = [];
+    saveData();
+    if (loggedStaffMember) renderTeamWorkspace();
+    if (adminSessionRole) renderManagerConsole();
+    toast("تم مسح سجل دخول الزبائن بنجاح.");
+  }
+
+  function clearStaffLoginLogs() {
+    data.staffLoginLogs = [];
+    saveData();
+    if (adminSessionRole) renderManagerConsole();
+    toast("تم مسح سجل دخول الموظفين بنجاح.");
+  }
+
+  function renderCustomerLoginTableHtml() {
     const custLogs = data.customerLoginLogs || [];
-    const staffLogs = data.staffLoginLogs || [];
-
-    const cBadge = document.getElementById("customerLoginCountBadge");
-    const cBody = document.getElementById("customerLoginLogBody");
-    if (cBadge) cBadge.textContent = custLogs.length + " سجل";
-    if (cBody) {
-      cBody.innerHTML = !custLogs.length
-        ? `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد تسجيلات دخول للزبائن حتى الآن.</td></tr>`
-        : custLogs.map((r, i) => `
-            <tr>
-              <td>${i + 1}</td>
-              <td><strong>${esc(r.name)}</strong></td>
-              <td>${esc(r.phone)}</td>
-              <td>${esc(r.email)}</td>
-              <td>${esc(r.day)}</td>
-              <td>${esc(r.date)}</td>
-              <td>${esc(r.time)}</td>
-            </tr>
-          `).join("");
-    }
-
-    const sBadge = document.getElementById("staffLoginCountBadge");
-    const sBody = document.getElementById("staffLoginLogBody");
-    if (sBadge) sBadge.textContent = staffLogs.length + " سجل";
-    if (sBody) {
-      sBody.innerHTML = !staffLogs.length
-        ? `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد تسجيلات دخول للموظفين حتى الآن.</td></tr>`
-        : staffLogs.map((r, i) => `
-            <tr>
-              <td>${i + 1}</td>
-              <td><strong>${esc(r.name)}</strong></td>
-              <td><span class="pill pill-info">${esc(r.studentId)}</span></td>
-              <td>${esc(r.role)}</td>
-              <td>${esc(r.day)}</td>
-              <td>${esc(r.date)}</td>
-              <td>${esc(r.time)}</td>
-            </tr>
-          `).join("");
-    }
-  }
-
-  function pushPageNotification(message, openPanel = false) {
-    data.notifications = data.notifications || [];
-    data.notifications.unshift({
-      id: "NTF-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-      text: message,
-      read: false,
-      time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
-    });
-    if (openPanel) notificationsOpen = true;
-    saveData();
-    renderPageNotifications();
-  }
-
-  function toggleNotificationsPanel() {
-    notificationsOpen = !notificationsOpen;
-    renderPageNotifications();
-  }
-
-  function sendCustomPageNotification() {
-    const inp = document.getElementById("customPageNotifInput");
-    const txt = (inp && inp.value || "").trim();
-    if (!txt) { toast("اكتب نص الإشعار أولاً."); return; }
-    inp.value = "";
-    pushPageNotification(txt, true);
-    toast("تم نشر الإشعار داخل الصفحة.");
-  }
-
-  function markNotificationRead(id) {
-    const item = (data.notifications || []).find(n => n.id === id);
-    if (item) {
-      item.read = true;
-      saveData();
-      renderPageNotifications();
-    }
-  }
-
-  function markAllNotificationsRead() {
-    (data.notifications || []).forEach(n => { n.read = true; });
-    saveData();
-    renderPageNotifications();
-    toast("تم تحديد جميع الإشعارات كمقروءة.");
-  }
-
-  function clearAllNotifications() {
-    data.notifications = [];
-    saveData();
-    renderPageNotifications();
-    toast("تم مسح جميع الإشعارات.");
-  }
-
-  function renderPageNotifications() {
-    const list = data.notifications || [];
-    const unread = list.filter(n => !n.read).length;
-    const countEl = document.getElementById("unreadNotifCount");
-    const latestEl = document.getElementById("latestNotifText");
-    const cardEl = document.getElementById("pageNotificationsCard");
-    const listEl = document.getElementById("pageNotificationsList");
-
-    if (countEl) countEl.textContent = unread;
-    if (latestEl) {
-      latestEl.textContent = list.length ? list[0].text : "لا توجد إشعارات حالياً داخل الصفحة.";
-    }
-    if (cardEl) {
-      cardEl.classList.toggle("hidden", !notificationsOpen);
-    }
-    if (listEl) {
-      if (!list.length) {
-        listEl.innerHTML = `<div class="ticket-box">لا توجد إشعارات مسجلة حالياً.</div>`;
-      } else {
-        listEl.innerHTML = list.map(n => `
-          <div class="notif-row ${n.read ? "" : "unread"}">
-            <div>
-              <strong style="font-size:0.88rem">${esc(n.text)}</strong>
-              <div style="font-size:0.76rem;color:var(--muted)">${esc(n.time)} • ${n.read ? "مقروء" : "جديد"}</div>
-            </div>
-            ${!n.read ? `<button type="button" class="btn btn-sm" onclick="markNotificationRead('${n.id}')">تمت القراءة</button>` : `<span class="pill">مقروء</span>`}
+    return `
+      <div class="db-window">
+        <div class="db-titlebar">
+          <h3>🧾 سجل دخول الزبائن (${custLogs.length} سجل)</h3>
+          <div class="db-action-bar">
+            <button type="button" class="db-btn db-btn-red" onclick="clearCustomerLoginLogs()">🗑️ مسح السجل</button>
           </div>
-        `).join("");
-      }
-    }
+        </div>
+        <div class="db-body" style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم الكامل</th>
+                <th>رقم الجوال</th>
+                <th>البريد الإلكتروني</th>
+                <th>اليوم</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${!custLogs.length
+                ? `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد تسجيلات دخول للزبائن حتى الآن.</td></tr>`
+                : custLogs.map((r, i) => `
+                    <tr>
+                      <td>${i + 1}</td>
+                      <td><strong>${esc(r.name)}</strong></td>
+                      <td>${esc(r.phone)}</td>
+                      <td>${esc(r.email)}</td>
+                      <td>${esc(r.day)}</td>
+                      <td>${esc(r.date)}</td>
+                      <td>${esc(r.time)}</td>
+                    </tr>
+                  `).join("")
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
   }
 
+  function renderStaffLoginTableHtml() {
+    const staffLogs = data.staffLoginLogs || [];
+    return `
+      <div class="db-window">
+        <div class="db-titlebar">
+          <h3>🕒 سجل دخول الموظفين بالوقت والتاريخ واليوم (${staffLogs.length} سجل)</h3>
+          <div class="db-action-bar">
+            <button type="button" class="db-btn db-btn-red" onclick="clearStaffLoginLogs()">🗑️ مسح السجل</button>
+          </div>
+        </div>
+        <div class="db-body" style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>الرقم الجامعي</th>
+                <th>الصفة</th>
+                <th>اليوم</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${!staffLogs.length
+                ? `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد تسجيلات دخول للموظفين حتى الآن.</td></tr>`
+                : staffLogs.map((r, i) => `
+                    <tr>
+                      <td>${i + 1}</td>
+                      <td><strong>${esc(r.name)}</strong></td>
+                      <td><span class="pill pill-info">${esc(r.studentId)}</span></td>
+                      <td>${esc(r.role)}</td>
+                      <td>${esc(r.day)}</td>
+                      <td>${esc(r.date)}</td>
+                      <td>${esc(r.time)}</td>
+                    </tr>
+                  `).join("")
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /* Customer Gate & Strong Welcome Message */
   function enterCustomerFeed(e) {
     e.preventDefault();
     const name = document.getElementById("gateCustName").value.trim();
@@ -2047,10 +2303,9 @@
     if (surEmail && !surEmail.value) surEmail.value = email;
 
     saveData();
-    pushPageNotification(`🚪 دخول زبون إلى صفحة الإعلانات: (${name}) — ${phone} — ${email}.`);
+    pushInternalNotification(`🚪 دخول زبون جديد: (${name}) — جوال: ${phone} — بريد: ${email}.`);
     renderCustomerGateState();
-    renderLoginLogs();
-    toast("أهلاً بك " + name + " في صفحة الإعلانات والمنشورات.");
+    toast("أهلاً وسهلاً بك يا " + name + " في منصة «بدّلها»!");
   }
 
   function editCustomerSession() {
@@ -2071,6 +2326,10 @@
     if (sess.entered) {
       gateEl.classList.add("hidden");
       feedEl.classList.remove("hidden");
+      const welcomeHeadline = document.getElementById("welcomeCustHeadline");
+      if (welcomeHeadline) {
+        welcomeHeadline.textContent = `أهلاً وسهلاً بك يا (${sess.name}) في بوابتك الرسمية للتبادل الذكي والشراء الرمزي!`;
+      }
       const sumEl = document.getElementById("activeCustSummary");
       if (sumEl) {
         sumEl.textContent = `${sess.name} • جوال: ${sess.phone} • بريد: ${sess.email}`;
@@ -2096,6 +2355,7 @@
     }
   }
 
+  /* Payment Gateway */
   function openPaymentGatewayForTicket(wfId) {
     const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
@@ -2104,7 +2364,7 @@
       return;
     }
     activePaymentWfId = wfId;
-    selectedWalletId = "jawwal_pay";
+    selectedWalletId = "bank_palestine";
     uploadedReceiptBase64 = "";
     renderPaymentGateway();
     const box = document.getElementById("customerPaymentGateway");
@@ -2162,7 +2422,7 @@
     activePaymentWfId = null;
     uploadedReceiptBase64 = "";
     saveData();
-    pushPageNotification(`💳 دفع إلكتروني جديد للتذكرة (${item.ticketId}) من (${item.customer}) بمبلغ (${item.paymentAmount} شيكل) عبر (${walletObj.name}).`, true);
+    pushInternalNotification(`💳 دفع إلكتروني جديد للتذكرة (${item.ticketId}) من (${item.customer}) بمبلغ (${item.paymentAmount} شيكل) عبر (${walletObj.name}).`);
     renderAll();
     toast("تم إرسال صورة إشعار التحويل مع الطلب إلى مسؤول الشؤون المالية بنجاح!");
   }
@@ -2204,7 +2464,7 @@
       </div>
 
       <div style="font-weight:800;font-size:0.9rem;color:var(--muted);margin-bottom:6px">
-        1. اختر وسيلة التحويل المناسبة لك:
+        1. اختر وسيلة التحويل الرسمية المناسبة لك:
       </div>
       <div class="wallet-grid">
         ${WALLET_PROVIDERS.map(w => `
@@ -2261,20 +2521,20 @@
     item.history = item.history || [];
     item.history.push(`الإدارة (${adminSessionRole === "deputy" ? "نائب القائد" : "المدير العام"}): وافقت على طلب التبديل وأتاحت واجهة الدفع للزبون.`);
     saveData();
-    pushPageNotification(`✅ تمت موافقة الإدارة على طلب التبديل (${item.ticketId}) للزبون (${item.customer}) — أصبح الدفع متاحاً.`, true);
+    pushInternalNotification(`✅ تمت موافقة الإدارة على طلب التبديل (${item.ticketId}) للزبون (${item.customer}) — أصبح الدفع متاحاً.`);
     renderAll();
     toast("تمت الموافقة على طلب التبديل وأصبح الدفع متاحاً للزبون.");
   }
 
   function savePaymentWalletNumbers() {
     data.paymentSettings = {
-      jawwal_pay: (document.getElementById("payNum_jawwal_pay")?.value || "").trim(),
-      palpay: (document.getElementById("payNum_palpay")?.value || "").trim(),
       bank_palestine: (document.getElementById("payNum_bank_palestine")?.value || "").trim(),
+      palpay: (document.getElementById("payNum_palpay")?.value || "").trim(),
+      jawwal_pay: (document.getElementById("payNum_jawwal_pay")?.value || "").trim(),
       maltshat: (document.getElementById("payNum_maltshat")?.value || "").trim()
     };
     saveData();
-    pushPageNotification("💳 تم تحديث أرقام التحويل للمحافظ الإلكترونية (جوال بي، بال بي، بنك فلسطين، مالتشات).");
+    pushInternalNotification("💳 تم تحديث أرقام التحويل للمحافظ الإلكترونية (بنك فلسطين، بال بي، جوال بي، مالتشات).");
     renderAll();
     toast("تم حفظ أرقام التحويل بنجاح وستظهر للزبائن فوراً.");
   }
@@ -2291,7 +2551,7 @@
           ${WALLET_PROVIDERS.map(w => `
             <div class="form-group">
               <label style="display:flex;align-items:center;gap:6px">
-                <span style="display:inline-flex;width:24px;height:24px">${w.svg}</span>
+                <span style="display:inline-flex;width:30px;height:22px">${w.svg}</span>
                 <span>${esc(w.name)}</span>
               </label>
               <input type="text" id="payNum_${w.id}" value="${esc(ps[w.id] || "")}" placeholder="أدخل رقم الجوال / الحساب..." />
@@ -2323,7 +2583,7 @@
     item.history.push(`مسؤول الشؤون المالية: اعتمد وصول التحويل وأبلغ مسؤول الاستلام: "${dispatchMsg}"`);
 
     saveData();
-    pushPageNotification(dispatchMsg, true);
+    pushInternalNotification(dispatchMsg);
     renderAll();
     toast("تم اعتماد التحويل وإرسال أمر البدء بالطلبية لمسؤول الاستلام!");
   }
@@ -2336,9 +2596,7 @@
     toast("تم إدراج النص الجاهز — يمكنك تعديله أو اعتماده مباشرة.");
   }
 
-  function renderSwotBlock(contextKey) {
-    const isOpen = Boolean(swotVisibleState[contextKey]);
-    if (!isOpen) return "";
+  function renderSwotBlock() {
     return `
       <div class="swot-box">
         <div class="card-head" style="margin-bottom:10px">
@@ -2373,12 +2631,6 @@
         </div>
       </div>
     `;
-  }
-
-  function toggleSwot(contextKey) {
-    swotVisibleState[contextKey] = !swotVisibleState[contextKey];
-    if (contextKey === "staff") renderTeamWorkspace();
-    if (contextKey === "manager") renderManagerConsole();
   }
 
   function applyTheme() {
@@ -2416,13 +2668,13 @@
       btn.textContent = data.rainMode === "heavy" ? "⛈️ مطر غزير: مفعل" : "💧 المطر: مفعل";
       btn.classList.add("active");
       lbl.textContent = data.rainMode === "heavy"
-        ? "🌧️ طقس اليوم (10 ديسمبر 2026): أمطار غزيرة نشطة"
-        : "🌧️ طقس اليوم (10 ديسمبر 2026): أمطار خفيفة — المطر نشط";
+        ? "🌧️ طقس اليوم: أمطار غزيرة نشطة"
+        : "🌧️ طقس اليوم: أمطار خفيفة — المطر نشط";
     } else {
       rainCanvas.style.opacity = "0";
       btn.textContent = "💧 المطر: متوقف";
       btn.classList.remove("active");
-      lbl.textContent = "⛅ طقس اليوم (10 ديسمبر 2026): ممطر — المطر متوقف";
+      lbl.textContent = "⛅ طقس اليوم: ممطر — المطر متوقف";
     }
     buildRainDrops();
   }
@@ -2451,16 +2703,16 @@
   window.addEventListener("resize", resizeCanvas);
 
   function renderLogos() {
-    const bSrc = data.logos.baddelhaUpload || data.logos.baddelhaUrl;
-    const cSrc = data.logos.collegeUpload || data.logos.collegeUrl;
-    const bgSrc = data.logos.gateBgUpload || data.logos.gateBgUrl || DEFAULT_GATE_BG_SVG;
+    const bSrc = data.logos.baddelhaUpload || data.logos.baddelhaUrl || EMBEDDED_LOGO_BADDELHA;
+    const cSrc = data.logos.collegeUpload || data.logos.collegeUrl || EMBEDDED_LOGO_COLLEGE;
+    const bgSrc = data.logos.gateBgUpload || data.logos.gateBgUrl || EMBEDDED_GATE_BG;
 
     document.getElementById("rightLogoBox").innerHTML = `
-      ${bSrc ? `<img src="${esc(bSrc)}" alt="شعار بدّلها" onerror="this.style.display='none'" />` : DEFAULT_SVG_BADDELHA}
+      <img src="${esc(bSrc)}" alt="شعار بدّلها" />
       <div class="logo-label">منصة بدّلها</div>
     `;
     document.getElementById("leftLogoBox").innerHTML = `
-      ${cSrc ? `<img src="${esc(cSrc)}" alt="شعار الكلية" onerror="this.style.display='none'" />` : DEFAULT_SVG_COLLEGE}
+      <img src="${esc(cSrc)}" alt="شعار الكلية" />
       <div class="logo-label">الكلية الجامعية<br/>للعلوم التطبيقية</div>
     `;
 
@@ -2472,7 +2724,7 @@
     const rightBadge = document.getElementById("gateRightBadge");
     if (rightBadge) {
       rightBadge.innerHTML = `
-        ${cSrc ? `<img src="${esc(cSrc)}" alt="شعار الكلية" onerror="this.style.display='none'" />` : `<div style="background:rgba(255,255,255,0.92);border-radius:10px;padding:4px">${DEFAULT_SVG_COLLEGE}</div>`}
+        <img src="${esc(cSrc)}" alt="شعار الكلية" />
         <div>
           <div style="font-size:0.84rem;font-weight:900">الكلية الجامعية للعلوم التطبيقية</div>
           <div style="font-size:0.72rem;color:#cbd5e1">University College of Applied Sciences</div>
@@ -2483,7 +2735,7 @@
     const leftBadge = document.getElementById("gateLeftBadge");
     if (leftBadge) {
       leftBadge.innerHTML = `
-        ${bSrc ? `<img src="${esc(bSrc)}" alt="شعار منصة بدّلها" onerror="this.style.display='none'" />` : `<div style="background:rgba(255,255,255,0.92);border-radius:10px;padding:4px">${DEFAULT_SVG_BADDELHA}</div>`}
+        <img src="${esc(bSrc)}" alt="شعار منصة بدّلها" />
         <div>
           <div style="font-size:0.88rem;font-weight:900;color:#fbbf24">منصة بدّلها</div>
           <div style="font-size:0.72rem;color:#e2e8f0">شعار المنصة الرسمي • لا مستحيل بالأمل</div>
@@ -2518,7 +2770,7 @@
 
   function resetDefaultLogos() {
     data.logos = { baddelhaUrl: "", baddelhaUpload: "", collegeUrl: "", collegeUpload: "", gateBgUrl: "", gateBgUpload: "" };
-    saveData(); renderLogos(); toast("تمت استعادة الصور والشعارات الافتراضية.");
+    saveData(); renderLogos(); toast("تمت استعادة الصور والشعارات الرسمية المرفقة.");
   }
 
   function syncVisibility() {
@@ -2794,11 +3046,10 @@
     };
     data.workflowItems.unshift(wf);
     saveData();
-    pushPageNotification(
+    pushInternalNotification(
       isSwap
         ? `🔄 طلب تبديل جديد برقم تذكرة (${ticketId}) من (${wf.customer}) — بانتظار موافقة الإدارة قبل الدفع.`
-        : `🆕 طلب شراء جديد برقم تذكرة (${ticketId}) من (${wf.customer}) بمبلغ (${amountVal} شيكل).`,
-      isSwap
+        : `🆕 طلب شراء جديد برقم تذكرة (${ticketId}) من (${wf.customer}) بمبلغ (${amountVal} شيكل).`
     );
     const mailInfo = await dispatchTicketEmail(wf, customerEmail);
     e.target.reset();
@@ -2869,7 +3120,7 @@
     };
     data.workflowItems.unshift(wf);
     saveData();
-    pushPageNotification(`♻️ تسجيل فائض جديد برقم تذكرة (${ticketId}) من (${wf.customer}).`);
+    pushInternalNotification(`♻️ تسجيل فائض جديد برقم تذكرة (${ticketId}) من (${wf.customer}).`);
     let mailMsg = "تم عرض التذكرة احتياطياً على الشاشة.";
     if ((data.emailConfig || {}).autoSendEnabled && (data.emailConfig || {}).applyToSurplus !== false && donorEmail) {
       const mInfo = await dispatchTicketEmail(wf, donorEmail);
@@ -2891,21 +3142,17 @@
     toast("تم إصدار تذكرة الفائض: " + ticketId);
   }
 
-  function lookupTicket(e) {
-    e.preventDefault();
+  /* Customer Ticket Lookup (Database Style) */
+  function clearCustomerLookup() {
+    const inp = document.getElementById("ticketLookupInput");
     const res = document.getElementById("ticketLookupResult");
-    res.classList.remove("hidden");
-    if (!data.customerPerms.lookupEnabled) {
-      res.innerHTML = `<div class="ticket-box" style="border-color:var(--accent)">${esc(data.customerPerms.noticeMsg)}</div>`;
-      return;
-    }
-    const code = document.getElementById("ticketLookupInput").value.trim().toUpperCase();
-    const item = data.workflowItems.find(w => w.ticketId.toUpperCase() === code);
-    if (!item) {
-      res.innerHTML = `<div class="ticket-box" style="border-color:var(--rose)"><strong style="color:var(--rose)">لم يتم العثور على تذكرة بالرقم (${esc(code)}).</strong></div>`;
-      return;
-    }
+    const st = document.getElementById("custLookupQuickStatus");
+    if (inp) inp.value = "";
+    if (res) { res.classList.add("hidden"); res.innerHTML = ""; }
+    if (st) st.textContent = "أدخل رقم التذكرة واضغط «فحص الحالة الآن»";
+  }
 
+  function renderTicketResultCardHtml(item, allowPayButton) {
     const replyHtml = item.customerReplySent && item.customerReplyText
       ? `<div class="alert-box" style="margin-top:10px">
            <strong style="color:var(--emerald)">📩 رد مسؤول استقبال الطلبات والتواصل:</strong>
@@ -2916,24 +3163,137 @@
            <div style="font-size:0.84rem;color:var(--muted)">لم يُصدر رد رسمي من مسؤول الاستقبال حتى الآن.</div>
          </div>`;
 
-    const canPayNow = (!item.isSwap || item.swapApproved) && !item.financeVerifiedPayment && Number(item.paymentAmount) > 0;
+    const canPayNow = allowPayButton && (!item.isSwap || item.swapApproved) && !item.financeVerifiedPayment && Number(item.paymentAmount) > 0;
 
-    res.innerHTML = `
+    return `
       <div class="customer-portal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
-            <span class="pill pill-info">واجهة متابعة الزبون</span>
+            <span class="pill pill-info">نتيجة فحص التذكرة</span>
             <strong style="font-size:1.05rem;color:var(--primary);margin-right:6px">تذكرة رقم: ${esc(item.ticketId)}</strong>
           </div>
           <span class="pill">${esc(STAGE_LABELS[item.stage] || item.stage)}</span>
         </div>
-        <div style="font-size:0.88rem;margin-top:8px"><strong>الاسم:</strong> ${esc(item.customer)} • <strong>المنطقة:</strong> ${esc(item.area)} • <strong>النوع:</strong> ${esc(item.kind)}</div>
+        <div class="db-fields-grid" style="margin-top:10px">
+          <div class="db-field-row"><div class="db-field-lbl">الاسم</div><div class="db-field-val">${esc(item.customer)}</div></div>
+          <div class="db-field-row"><div class="db-field-lbl">المنطقة</div><div class="db-field-val">${esc(item.area)}</div></div>
+          <div class="db-field-row"><div class="db-field-lbl">النوع</div><div class="db-field-val">${esc(item.kind)}</div></div>
+          <div class="db-field-row"><div class="db-field-lbl">المبلغ</div><div class="db-field-val">${Number(item.paymentAmount || item.sellPrice || 0)} شيكل</div></div>
+        </div>
         <div style="font-size:0.88rem"><strong>التفاصيل:</strong> ${esc(item.details)}</div>
         <div style="font-size:0.88rem"><strong>حالة الدفع والتبديل:</strong> <span class="pill ${(item.financeVerifiedPayment || (!item.isSwap || item.swapApproved)) ? "" : "pill-warn"}">${esc(item.paymentStatus || "غير محدد")}</span></div>
-        <div style="font-size:0.88rem"><strong>الحالة الحالية:</strong> ${esc(item.deliveryStatus)}</div>
+        <div style="font-size:0.88rem"><strong>النتيجة / الحالة الحالية:</strong> ${esc(item.deliveryStatus)}</div>
         ${canPayNow ? `<div style="margin-top:8px"><button type="button" class="btn btn-accent btn-sm" onclick="openPaymentGatewayForTicket('${item.id}')">💳 إتمام التحويل / رفع إشعار التحويل</button></div>` : ""}
         ${renderPipelineBadges(item)}
         ${replyHtml}
+        ${renderHistoryLog(item)}
+      </div>
+    `;
+  }
+
+  function lookupTicket(e) {
+    if (e) e.preventDefault();
+    const res = document.getElementById("ticketLookupResult");
+    const st = document.getElementById("custLookupQuickStatus");
+    res.classList.remove("hidden");
+    if (!data.customerPerms.lookupEnabled) {
+      res.innerHTML = `<div class="ticket-box" style="border-color:var(--accent)">${esc(data.customerPerms.noticeMsg)}</div>`;
+      return;
+    }
+    const code = document.getElementById("ticketLookupInput").value.trim().toUpperCase();
+    if (!code) { toast("أدخل رقم التذكرة أولاً."); return; }
+    const item = data.workflowItems.find(w => w.ticketId.toUpperCase() === code);
+    if (!item) {
+      if (st) st.textContent = "غير موجودة";
+      res.innerHTML = `<div class="ticket-box" style="border-color:var(--rose)"><strong style="color:var(--rose)">لم يتم العثور على تذكرة بالرقم (${esc(code)}).</strong></div>`;
+      return;
+    }
+    if (st) st.textContent = STAGE_LABELS[item.stage] || item.stage;
+    res.innerHTML = renderTicketResultCardHtml(item, true);
+  }
+
+  /* Staff & Manager Ticket Lookup with Ticket Hint Chips */
+  function setStaffLookupCode(code) {
+    staffTicketLookupCode = code;
+    renderTeamWorkspace();
+  }
+
+  function runStaffTicketLookup(e) {
+    if (e) e.preventDefault();
+    const inp = document.getElementById("staffTicketSearchInput");
+    if (inp) staffTicketLookupCode = inp.value.trim().toUpperCase();
+    renderTeamWorkspace();
+  }
+
+  function clearStaffTicketLookup() {
+    staffTicketLookupCode = "";
+    renderTeamWorkspace();
+  }
+
+  function setMgrLookupCode(code) {
+    mgrTicketLookupCode = code;
+    renderManagerConsole();
+  }
+
+  function runMgrTicketLookup(e) {
+    if (e) e.preventDefault();
+    const inp = document.getElementById("mgrTicketSearchInput");
+    if (inp) mgrTicketLookupCode = inp.value.trim().toUpperCase();
+    renderManagerConsole();
+  }
+
+  function clearMgrTicketLookup() {
+    mgrTicketLookupCode = "";
+    renderManagerConsole();
+  }
+
+  function renderInternalTicketLookupWindow(isManagerMode) {
+    const currentCode = (isManagerMode ? mgrTicketLookupCode : staffTicketLookupCode).trim().toUpperCase();
+    const matchedItem = currentCode ? data.workflowItems.find(w => w.ticketId.toUpperCase() === currentCode) : null;
+    const inputId = isManagerMode ? "mgrTicketSearchInput" : "staffTicketSearchInput";
+    const submitFn = isManagerMode ? "runMgrTicketLookup(event)" : "runStaffTicketLookup(event)";
+    const clearFn = isManagerMode ? "clearMgrTicketLookup()" : "clearStaffTicketLookup()";
+    const hintFn = isManagerMode ? "setMgrLookupCode" : "setStaffLookupCode";
+
+    return `
+      <div class="db-window">
+        <div class="db-titlebar">
+          <h3>🔎 فحص حالة الطلب والتذاكر ونتيجة التسليم (تلميح بأرقام التذاكر)</h3>
+          <div class="db-action-bar">
+            <button type="button" class="db-btn db-btn-green" onclick="${submitFn}">🔍 فحص النتيجة</button>
+            <button type="button" class="db-btn db-btn-red" onclick="${clearFn}">🧹 مسح</button>
+          </div>
+        </div>
+        <div class="db-body">
+          <div style="margin-bottom:8px">
+            <span style="font-size:0.8rem;font-weight:800;color:var(--primary)">أرقام التذاكر المتاحة في النظام (اضغط على رقم التذكرة كـ تلميح لفحص نتيجتها):</span>
+            <div class="template-chips">
+              ${data.workflowItems.map(w => `
+                <button type="button" class="chip-btn" onclick="${hintFn}('${esc(w.ticketId)}')">
+                  🎫 ${esc(w.ticketId)} (${esc(w.customer)}) — ${w.stage === "completed" ? "✅ مسلّمة" : esc(STAGE_LABELS[w.stage] || w.stage)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <form onsubmit="${submitFn}">
+            <div class="db-fields-grid">
+              <div class="db-field-row">
+                <div class="db-field-lbl">رقم التذكرة</div>
+                <input type="text" id="${inputId}" value="${esc(currentCode)}" placeholder="أدخل أو اختر رقم التذكرة..." />
+              </div>
+              <div class="db-field-row">
+                <div class="db-field-lbl">النتيجة السريعة</div>
+                <div class="db-field-val">${matchedItem ? esc(matchedItem.deliveryStatus) : "اختر تذكرة من التلميحات أو اكتب رقمها"}</div>
+              </div>
+            </div>
+          </form>
+          ${currentCode
+            ? (matchedItem
+                ? renderTicketResultCardHtml(matchedItem, false)
+                : `<div class="ticket-box" style="border-color:var(--rose)"><strong style="color:var(--rose)">لا توجد تذكرة بالرقم (${esc(currentCode)}).</strong></div>`)
+            : ""
+          }
+        </div>
       </div>
     `;
   }
@@ -2959,11 +3319,11 @@
       return;
     }
     loggedStaffMember = found.id;
+    staffActiveTab = "tasks";
     recordStaffLogin(found);
     document.getElementById("teamLoginCard").classList.add("hidden");
     document.getElementById("teamWorkspace").classList.remove("hidden");
     renderTeamWorkspace();
-    renderLoginLogs();
     toast("مرحباً بك: " + found.name);
   }
 
@@ -2980,6 +3340,11 @@
     document.getElementById("teamLoginCard").classList.remove("hidden");
   }
 
+  function setStaffTab(tabName) {
+    staffActiveTab = tabName;
+    renderTeamWorkspace();
+  }
+
   function sendStaffFeedback(e, fromName, fromRole) {
     e.preventDefault();
     const type = document.getElementById("fbType").value;
@@ -2994,7 +3359,7 @@
       createdAt: new Date().toISOString().slice(0, 10)
     });
     saveData();
-    pushPageNotification(`💬 ${type} من (${fromName}): ${message.slice(0, 80)}`);
+    pushInternalNotification(`💬 ${type} من (${fromName}): ${message.slice(0, 80)}`);
     e.target.reset();
     renderAll();
     toast("تم إرسال المقترح/الملاحظة إلى المدير العام ونائب قائد الفريق.");
@@ -3017,7 +3382,7 @@
     item.history = item.history || [];
     item.history.push(`مسؤول الاستقبال: اعتمد الرد للزبون وأحال التذكرة رسمياً إلى (${STAGE_LABELS[nextTarget]})${handoffNote ? " — مذكرة: " + handoffNote : ""}.`);
     saveData();
-    pushPageNotification(`📩 تم اعتماد رد الزبون للتذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
+    pushInternalNotification(`📩 تم اعتماد رد الزبون للتذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
     renderAll();
     toast("تم اعتماد رد الزبون وإحالة التذكرة رسمياً إلى " + STAGE_LABELS[nextTarget]);
   }
@@ -3038,7 +3403,7 @@
     item.history = item.history || [];
     item.history.push(`مسؤول الغسيل والتعقيم والتجهيز: نفّذ (${ops}) وأحالها رسمياً إلى (${STAGE_LABELS[nextTarget]})${memo ? " — مذكرة: " + memo : ""}.`);
     saveData();
-    pushPageNotification(`🧼 تم تجهيز التذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
+    pushInternalNotification(`🧼 تم تجهيز التذكرة (${item.ticketId}) وإحالتها إلى (${STAGE_LABELS[nextTarget]}).`);
     renderAll();
     toast("تمت الإحالة الرسمية إلى " + STAGE_LABELS[nextTarget]);
   }
@@ -3060,7 +3425,7 @@
       item.stage = "wash";
       item.deliveryStatus = "مُرجعة رسمياً لمسؤول الغسيل والتعقيم لمعالجة الملاحظة";
       item.history.push(`مسؤول الفحص وضبط الجودة: قرار إرجاع للغسيل والتعقيم (رقم ${item.returnCount}) — السبب: ${memo}`);
-      pushPageNotification(`↩️ إرجاع التذكرة (${item.ticketId}) من الفحص إلى الغسيل والتعقيم: ${memo}`);
+      pushInternalNotification(`↩️ إرجاع التذكرة (${item.ticketId}) من الفحص إلى الغسيل والتعقيم: ${memo}`);
       toast("تم إرجاع التذكرة رسمياً لمسؤول الغسيل والتعقيم مع إشعاره بالسبب.");
     } else {
       item.returnReason = "";
@@ -3069,7 +3434,7 @@
       item.stage = "finance";
       item.deliveryStatus = "اجتازت الفحص — أُحيلت رسمياً لمسؤول الشؤون المالية";
       item.history.push(`مسؤول الفحص وضبط الجودة: اعتماد اجتياز الفحص وإشعار الغسيل وإحالتها لمسؤول الشؤون المالية — ${finalApproveNote}`);
-      pushPageNotification(`✅ اجتازت التذكرة (${item.ticketId}) الفحص وأُحيلت لمسؤول الشؤون المالية.`);
+      pushInternalNotification(`✅ اجتازت التذكرة (${item.ticketId}) الفحص وأُحيلت لمسؤول الشؤون المالية.`);
       toast("تم اعتماد الفحص وإشعار الغسيل وإحالتها لمسؤول الشؤون المالية.");
     }
     saveData();
@@ -3097,7 +3462,7 @@
       item.stage = "promo";
       item.deliveryStatus = "اعتمدت مالياً بسعر (" + newSell + " شيكل) وأُحيلت لمسؤول الإعلانات والترويج";
       item.history.push(`مسؤول الشؤون المالية: اعتمد التكلفة (${newCost}) وسعر البيع (${newSell}) وصافي الربح (${newSell - newCost}) وأحالها لمسؤول الإعلانات والترويج.`);
-      pushPageNotification(`💰 تم اعتماد السعر (${newSell} شيكل) للتذكرة (${item.ticketId}) وإحالتها لمسؤول الإعلانات والترويج.`);
+      pushInternalNotification(`💰 تم اعتماد السعر (${newSell} شيكل) للتذكرة (${item.ticketId}) وإحالتها لمسؤول الإعلانات والترويج.`);
       toast("تم حفظ التعديل المالي وإحالة القطعة بالسعر المعتمد لمسؤول الإعلانات والترويج.");
     } else {
       item.history.push(`مسؤول الشؤون المالية: تحرير السجل المالي (تكلفة: ${newCost}، بيع: ${newSell}، صافي ربح: ${newSell - newCost}).`);
@@ -3148,7 +3513,7 @@
       history: [`مسؤول الشؤون المالية: إضافة بند مالي جديد (${details}) بتكلفة ${cost} وسعر بيع ${sell}.`]
     });
     saveData();
-    pushPageNotification(`➕ أضاف مسؤول الشؤون المالية بنداً جديداً (${ticketId}: ${details}).`);
+    pushInternalNotification(`➕ أضاف مسؤول الشؤون المالية بنداً جديداً (${ticketId}: ${details}).`);
     e.target.reset();
     renderAll();
     toast("تمت إضافة البند الجديد إلى الجدول المالي.");
@@ -3185,7 +3550,7 @@
     const totalProfit = totalSell - totalCost;
 
     const xlsHtml = `
-      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
       <head><meta charset="UTF-8" /></head>
       <body>
         <table border="1">
@@ -3215,7 +3580,7 @@
       note: "تم تصدير ملف Excel وإرساله إلى المدير العام ونائب قائد الفريق."
     });
     saveData();
-    pushPageNotification(`📊 تم تصدير الكشف المالي Excel وإرساله للإدارة (صافي الربح: ${totalProfit} شيكل).`);
+    pushInternalNotification(`📊 تم تصدير الكشف المالي Excel وإرساله للإدارة (صافي الربح: ${totalProfit} شيكل).`);
     renderAll();
     toast("تم تصدير ملف Excel وإرسال الكشف المالي للمدير والنائب.");
   }
@@ -3253,7 +3618,7 @@
     item.history = item.history || [];
     item.history.push(`مسؤول الإعلانات والترويج: نشر القطعة على (${channel}) بالسعر المعتمد (${sellPrice} شيكل) وأحالها لمسؤول التسليم وإدارة الفائض.`);
     saveData();
-    pushPageNotification(`📢 تم نشر إعلان (${title}) بالسعر (${sellPrice} شيكل) وإحالة (${item.ticketId}) لمسؤول التسليم.`);
+    pushInternalNotification(`📢 تم نشر إعلان (${title}) بالسعر (${sellPrice} شيكل) وإحالة (${item.ticketId}) لمسؤول التسليم.`);
     renderAll();
     toast("تم نشر الإعلان بالسعر المعتمد وإحالة التذكرة لمسؤول التسليم وإدارة الفائض.");
   }
@@ -3273,442 +3638,474 @@
     if (statusChoice === "تم التسليم وإغلاق التذكرة نهائياً") {
       item.stage = "completed";
       item.history.push(`مسؤول التسليم وإدارة الفائض: تم التسليم النهائي عبر (${method}) وإغلاق التذكرة${note ? " — " + note : ""}.`);
-      pushPageNotification(`🏁 تم التسليم النهائي وإغلاق التذكرة (${item.ticketId}) عبر (${method}).`);
+      pushInternalNotification(`🏁 تم التسليم النهائي وإغلاق التذكرة (${item.ticketId}) عبر (${method}).`);
       toast("تم التسليم وإغلاق التذكرة رسمياً.");
     } else {
       item.history.push(`مسؤول التسليم وإدارة الفائض: تحديث حالة التسليم إلى (${statusChoice}) عبر (${method}).`);
-      pushPageNotification(`🚚 تحديث حالة تسليم التذكرة (${item.ticketId}): ${statusChoice}.`);
+      pushInternalNotification(`🚚 تحديث حالة تسليم التذكرة (${item.ticketId}): ${statusChoice}.`);
       toast("تم تحديث حالة التسليم.");
     }
     saveData();
     renderAll();
   }
 
+  /* Database-Style Staff Workspace */
   function renderTeamWorkspace() {
     const m = data.members.find(x => x.id === loggedStaffMember);
     if (!m) return;
 
-    let stageSectionHtml = "";
+    const unreadNotifs = (data.notifications || []).filter(n => !n.read).length;
+    const isReceptionist = Boolean(m.stageKey === "reception" || m.isManager || m.isDeputy);
 
+    let stageSectionHtml = "";
     if (m.stageKey === "reception") {
       const items = data.workflowItems.filter(w => w.stage === "reception");
       const paidApproved = items.filter(w => w.receptionDispatchNotice);
       stageSectionHtml = `
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">واجهة مسؤول استقبال الطلبات والتواصل (الاستلام) — الرد والإحالة</span>
-            <span class="pill pill-info">${items.length} تذكرة بانتظار الإحالة</span>
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>📥 سجل مهام مسؤول استقبال الطلبات والتواصل (${items.length} تذكرة)</h3>
+            <span class="pill" style="background:#fff;color:#0f4c75">الرد والإحالة</span>
           </div>
-          ${paidApproved.map(w => `
-            <div class="alert-box">
-              <strong>🔔 إشعار رسمي من مسؤول الشؤون المالية:</strong>
-              <div style="margin-top:4px">${esc(w.receptionDispatchNotice)}</div>
-            </div>
-          `).join("")}
-          ${!items.length ? `<div class="ticket-box">لا توجد تذاكر جديدة لدى مسؤول الاستقبال حالياً.</div>` : items.map(w => `
-            <div class="task-banner">
-              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
-                <div>
-                  ${w.isSwap ? `<span class="pill ${w.swapApproved ? "" : "pill-warn"}">${w.swapApproved ? "تبديل معتمد من الإدارة" : "تبديل بانتظار موافقة الإدارة"}</span>` : ""}
-                  <span class="pill ${w.financeVerifiedPayment ? "" : "pill-warn"}">${esc(w.paymentStatus || "بانتظار الدفع")}</span>
-                  <span class="pill pill-info">${esc(w.kind)} • ${esc(w.area)}</span>
-                </div>
+          <div class="db-body">
+            ${paidApproved.map(w => `
+              <div class="alert-box">
+                <strong>🔔 إشعار رسمي من مسؤول الشؤون المالية:</strong>
+                <div style="margin-top:4px">${esc(w.receptionDispatchNotice)}</div>
               </div>
-              <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)} • <strong>المبلغ:</strong> ${Number(w.paymentAmount || w.sellPrice || 0)} شيكل</div>
-              <div class="dispatch-panel">
-                <div class="form-group">
-                  <label>1. الرد الرسمي للزبون (اختر رسالة جاهزة أو عدّلها)</label>
-                  <div class="template-chips">
-                    ${READY_TEMPLATES.receptionReply.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('rep_${w.id}', '${esc(t)}')">+ رد جاهز: ${esc(t.slice(0, 34))}...</button>`).join("")}
+            `).join("")}
+            ${!items.length ? `<div class="ticket-box">لا توجد تذاكر جديدة لدى مسؤول الاستقبال حالياً.</div>` : items.map(w => `
+              <div class="task-banner">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
+                  <div>
+                    ${w.isSwap ? `<span class="pill ${w.swapApproved ? "" : "pill-warn"}">${w.swapApproved ? "تبديل معتمد من الإدارة" : "تبديل بانتظار موافقة الإدارة"}</span>` : ""}
+                    <span class="pill ${w.financeVerifiedPayment ? "" : "pill-warn"}">${esc(w.paymentStatus || "بانتظار الدفع")}</span>
+                    <span class="pill pill-info">${esc(w.kind)} • ${esc(w.area)}</span>
                   </div>
-                  <input type="text" id="rep_${w.id}" value="${esc(w.customerReplyText)}" placeholder="اختر رداً جاهزاً أو اكتب الرد الرسمي للزبون..." />
                 </div>
-                <div class="grid-2">
+                <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)} • <strong>المبلغ:</strong> ${Number(w.paymentAmount || w.sellPrice || 0)} شيكل</div>
+                <div class="dispatch-panel">
                   <div class="form-group">
-                    <label>2. تحديد الجهة المستلمة للإحالة الرسمية</label>
-                    <select id="repNext_${w.id}">
-                      <option value="wash">إحالة إلى: مسؤول الغسيل والتعقيم والتجهيز</option>
-                      <option value="delivery">إحالة مباشرة إلى: مسؤول التسليم وإدارة الفائض</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>3. مذكرة الإحالة للمسؤول المستلم</label>
+                    <label>1. الرد الرسمي للزبون (اختر رسالة جاهزة أو عدّلها)</label>
                     <div class="template-chips">
-                      ${READY_TEMPLATES.receptionHandoff.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('repNote_${w.id}', '${esc(t)}')">+ مذكرة جاهزة</button>`).join("")}
+                      ${READY_TEMPLATES.receptionReply.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('rep_${w.id}', '${esc(t)}')">+ رد جاهز: ${esc(t.slice(0, 34))}...</button>`).join("")}
                     </div>
-                    <input type="text" id="repNote_${w.id}" placeholder="تعليمات رسمية للقسم المستلم..." />
+                    <input type="text" id="rep_${w.id}" value="${esc(w.customerReplyText)}" placeholder="اختر رداً جاهزاً أو اكتب الرد الرسمي للزبون..." />
                   </div>
+                  <div class="grid-2">
+                    <div class="form-group">
+                      <label>2. تحديد الجهة المستلمة للإحالة الرسمية</label>
+                      <select id="repNext_${w.id}">
+                        <option value="wash">إحالة إلى: مسؤول الغسيل والتعقيم والتجهيز</option>
+                        <option value="delivery">إحالة مباشرة إلى: مسؤول التسليم وإدارة الفائض</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>3. مذكرة الإحالة للمسؤول المستلم</label>
+                      <div class="template-chips">
+                        ${READY_TEMPLATES.receptionHandoff.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('repNote_${w.id}', '${esc(t)}')">+ مذكرة جاهزة</button>`).join("")}
+                      </div>
+                      <input type="text" id="repNote_${w.id}" placeholder="تعليمات رسمية للقسم المستلم..." />
+                    </div>
+                  </div>
+                  <button type="button" class="db-btn db-btn-green" onclick="receptionSubmitOfficial('${w.id}')">💾 اعتماد الرد للزبون وإصدار الإحالة الرسمية ←</button>
                 </div>
-                <button type="button" class="btn btn-primary" onclick="receptionSubmitOfficial('${w.id}')">اعتماد الرد للزبون وإصدار الإحالة الرسمية ←</button>
+                ${renderHistoryLog(w)}
               </div>
-              ${renderHistoryLog(w)}
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
       `;
     } else if (m.stageKey === "wash") {
       const items = data.workflowItems.filter(w => w.stage === "wash");
       stageSectionHtml = `
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">واجهة مسؤول الغسيل والتعقيم والتجهيز — التنفيذ والإحالة للفحص</span>
-            <span class="pill pill-info">${items.length} تذكرة في الغسيل والتعقيم</span>
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🧼 سجل مهام مسؤول الغسيل والتعقيم والتجهيز (${items.length} تذكرة)</h3>
+            <span class="pill" style="background:#fff;color:#0f4c75">التنفيذ والإحالة للفحص</span>
           </div>
-          ${data.workflowItems.filter(w => w.washInspectionAlert).slice(0, 4).map(w => `
-            <div class="${w.returnReason ? "return-alert-box" : "alert-box"}">
-              <strong>تذكرة ${esc(w.ticketId)}:</strong> ${esc(w.washInspectionAlert)}
-            </div>
-          `).join("")}
-          ${!items.length ? `<div class="ticket-box">لا توجد قطع في مرحلة الغسيل والتعقيم حالياً.</div>` : items.map(w => `
-            <div class="task-banner">
-              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)}</strong>
-                ${w.returnCount > 0 ? `<span class="pill pill-rose">مُرجعة من الفحص (${w.returnCount} مرة)</span>` : `<span class="pill pill-info">جاهزة للتجهيز</span>`}
+          <div class="db-body">
+            ${data.workflowItems.filter(w => w.washInspectionAlert).slice(0, 4).map(w => `
+              <div class="${w.returnReason ? "return-alert-box" : "alert-box"}">
+                <strong>تذكرة ${esc(w.ticketId)}:</strong> ${esc(w.washInspectionAlert)}
               </div>
-              <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)}</div>
-              ${w.returnReason ? `<div class="return-alert-box"><strong>سبب الإرجاع من الفحص:</strong> ${esc(w.returnReason)}</div>` : ""}
-              <div class="dispatch-panel">
-                <div class="grid-2">
-                  <div class="form-group">
-                    <label>1. نوع المعالجة المنفذة</label>
-                    <select id="washOps_${w.id}">
-                      <option value="غسل وتعقيم + كيّ + تغليف كامل">غسل وتعقيم + كيّ + تغليف كامل</option>
-                      <option value="معالجة ملاحظة الفحص وإعادة التعقيم">معالجة ملاحظة الفحص وإعادة التعقيم</option>
-                      <option value="صيانة وتنظيف وتغليف">صيانة وتنظيف وتغليف</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>2. الإحالة الرسمية إلى</label>
-                    <select id="washNext_${w.id}">
-                      <option value="inspect">إحالة إلى: مسؤول الفحص وضبط الجودة</option>
-                      <option value="reception">إعادة لمسؤول الاستقبال للتوضيح من الزبون</option>
-                    </select>
-                  </div>
+            `).join("")}
+            ${!items.length ? `<div class="ticket-box">لا توجد قطع في مرحلة الغسيل والتعقيم حالياً.</div>` : items.map(w => `
+              <div class="task-banner">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)}</strong>
+                  ${w.returnCount > 0 ? `<span class="pill pill-rose">مُرجعة من الفحص (${w.returnCount} مرة)</span>` : `<span class="pill pill-info">جاهزة للتجهيز</span>`}
                 </div>
-                <div class="form-group">
-                  <label>3. مذكرة الإحالة لمسؤول الفحص وضبط الجودة</label>
-                  <div class="template-chips">
-                    ${READY_TEMPLATES.washMemo.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('washMemo_${w.id}', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                <div style="font-size:0.88rem;margin:4px 0"><strong>التفاصيل:</strong> ${esc(w.details)}</div>
+                ${w.returnReason ? `<div class="return-alert-box"><strong>سبب الإرجاع من الفحص:</strong> ${esc(w.returnReason)}</div>` : ""}
+                <div class="dispatch-panel">
+                  <div class="grid-2">
+                    <div class="form-group">
+                      <label>1. نوع المعالجة المنفذة</label>
+                      <select id="washOps_${w.id}">
+                        <option value="غسل وتعقيم + كيّ + تغليف كامل">غسل وتعقيم + كيّ + تغليف كامل</option>
+                        <option value="معالجة ملاحظة الفحص وإعادة التعقيم">معالجة ملاحظة الفحص وإعادة التعقيم</option>
+                        <option value="صيانة وتنظيف وتغليف">صيانة وتنظيف وتغليف</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>2. الإحالة الرسمية إلى</label>
+                      <select id="washNext_${w.id}">
+                        <option value="inspect">إحالة إلى: مسؤول الفحص وضبط الجودة</option>
+                        <option value="reception">إعادة لمسؤول الاستقبال للتوضيح من الزبون</option>
+                      </select>
+                    </div>
                   </div>
-                  <input type="text" id="washMemo_${w.id}" placeholder="ملاحظة جاهزية القطعة للفحص..." />
+                  <div class="form-group">
+                    <label>3. مذكرة الإحالة لمسؤول الفحص وضبط الجودة</label>
+                    <div class="template-chips">
+                      ${READY_TEMPLATES.washMemo.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('washMemo_${w.id}', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                    </div>
+                    <input type="text" id="washMemo_${w.id}" placeholder="ملاحظة جاهزية القطعة للفحص..." />
+                  </div>
+                  <button type="button" class="db-btn db-btn-green" onclick="washSubmitOfficial('${w.id}')">💾 إصدار إحالة رسمية إلى مسؤول الفحص وضبط الجودة ←</button>
                 </div>
-                <button type="button" class="btn btn-emerald" onclick="washSubmitOfficial('${w.id}')">إصدار إحالة رسمية إلى مسؤول الفحص وضبط الجودة ←</button>
+                ${renderHistoryLog(w)}
               </div>
-              ${renderHistoryLog(w)}
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
       `;
     } else if (m.stageKey === "inspect") {
       const items = data.workflowItems.filter(w => w.stage === "inspect");
       stageSectionHtml = `
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">واجهة مسؤول الفحص وضبط الجودة — قرار الاعتماد أو الإرجاع الرسمي</span>
-            <span class="pill pill-info">${items.length} تذكرة بانتظار الفحص</span>
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🔍 سجل مهام مسؤول الفحص وضبط الجودة (${items.length} تذكرة)</h3>
+            <span class="pill" style="background:#fff;color:#0f4c75">قرار الاعتماد أو الإرجاع</span>
           </div>
-          ${!items.length ? `<div class="ticket-box">لا توجد قطع بانتظار الفحص حالياً.</div>` : items.map(w => `
-            <div class="task-banner">
-              <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.details)})</strong>
-              <div style="font-size:0.84rem;color:var(--muted)">معالجة مسؤول الغسيل والتعقيم: ${esc(w.washOps)}</div>
-              <div class="dispatch-panel">
-                <div class="grid-2">
-                  <div class="form-group">
-                    <label>1. القرار الرسمي للفحص</label>
-                    <select id="insDecision_${w.id}">
-                      <option value="approve_finance">✅ اعتماد اجتياز الفحص + إعلام الغسيل + إحالة لمسؤول الشؤون المالية</option>
-                      <option value="return_wash">↩️ إرجاع رسمي لمسؤول الغسيل والتعقيم والتجهيز (مع ذكر السبب)</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>2. سبب الإرجاع أو مذكرة الاعتماد (رسائل جاهزة)</label>
-                    <div class="template-chips">
-                      <button type="button" class="chip-btn" onclick="applyReadyText('insMemo_${w.id}', '${esc(READY_TEMPLATES.inspectApprove[0])}')">+ اعتماد جاهز</button>
-                      ${READY_TEMPLATES.inspectReturn.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('insMemo_${w.id}', '${esc(t)}')">+ إرجاع جاهز</button>`).join("")}
+          <div class="db-body">
+            ${!items.length ? `<div class="ticket-box">لا توجد قطع بانتظار الفحص حالياً.</div>` : items.map(w => `
+              <div class="task-banner">
+                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.details)})</strong>
+                <div style="font-size:0.84rem;color:var(--muted)">معالجة مسؤول الغسيل والتعقيم: ${esc(w.washOps)}</div>
+                <div class="dispatch-panel">
+                  <div class="grid-2">
+                    <div class="form-group">
+                      <label>1. القرار الرسمي للفحص</label>
+                      <select id="insDecision_${w.id}">
+                        <option value="approve_finance">✅ اعتماد اجتياز الفحص + إعلام الغسيل + إحالة لمسؤول الشؤون المالية</option>
+                        <option value="return_wash">↩️ إرجاع رسمي لمسؤول الغسيل والتعقيم والتجهيز (مع ذكر السبب)</option>
+                      </select>
                     </div>
-                    <input type="text" id="insMemo_${w.id}" placeholder="اختر رسالة جاهزة أو اكتب سبب الإرجاع / الاعتماد..." />
+                    <div class="form-group">
+                      <label>2. سبب الإرجاع أو مذكرة الاعتماد (رسائل جاهزة)</label>
+                      <div class="template-chips">
+                        <button type="button" class="chip-btn" onclick="applyReadyText('insMemo_${w.id}', '${esc(READY_TEMPLATES.inspectApprove[0])}')">+ اعتماد جاهز</button>
+                        ${READY_TEMPLATES.inspectReturn.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('insMemo_${w.id}', '${esc(t)}')">+ إرجاع جاهز</button>`).join("")}
+                      </div>
+                      <input type="text" id="insMemo_${w.id}" placeholder="اختر رسالة جاهزة أو اكتب سبب الإرجاع / الاعتماد..." />
+                    </div>
                   </div>
+                  <button type="button" class="db-btn db-btn-green" onclick="inspectSubmitOfficial('${w.id}')">💾 تنفيذ القرار الرسمي وإرسال الإشعار ←</button>
                 </div>
-                <button type="button" class="btn btn-primary" onclick="inspectSubmitOfficial('${w.id}')">تنفيذ القرار الرسمي وإرسال الإشعار ←</button>
+                ${renderHistoryLog(w)}
               </div>
-              ${renderHistoryLog(w)}
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
       `;
     } else if (m.stageKey === "finance") {
       const totalCost = data.workflowItems.reduce((s, w) => s + Number(w.costPrice || 0), 0);
       const totalSell = data.workflowItems.reduce((s, w) => s + Number(w.sellPrice || 0), 0);
       const netProfit = totalSell - totalCost;
-      const marginPct = totalSell > 0 ? ((netProfit / totalSell) * 100).toFixed(1) : "0.0";
-      const avgSell = data.workflowItems.length > 0 ? (totalSell / data.workflowItems.length).toFixed(1) : "0.0";
       const pendingTransfers = data.workflowItems.filter(w => !w.financeVerifiedPayment && Number(w.paymentAmount) > 0 && (!w.isSwap || w.swapApproved));
 
       stageSectionHtml = `
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">واجهة مسؤول الشؤون المالية — اعتماد التحويلات وأرقام الدفع والجدول المالي</span>
-            <button type="button" class="btn btn-emerald" onclick="exportFinanceExcelAndSendToAdmin('${esc(m.name)}')">📊 تصدير Excel وإرسال للمدير والنائب</button>
-          </div>
-
-          ${renderWalletNumbersEditorHtml()}
-
-          <div class="dispatch-panel" style="margin-bottom:14px;border-color:var(--emerald)">
-            <div class="card-head" style="margin-bottom:8px">
-              <span class="card-title" style="font-size:1rem">🧾 مراجعة إشعارات التحويل المرفوعة من الزبائن وإبلاغ مسؤول الاستلام</span>
-              <span class="pill pill-warn">${pendingTransfers.length} تحويل بانتظار الاعتماد</span>
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>💰 نظام الشؤون المالية واعتماد التحويلات والتسعير</h3>
+            <div class="db-action-bar">
+              <button type="button" class="db-btn db-btn-green" onclick="exportFinanceExcelAndSendToAdmin('${esc(m.name)}')">📊 تصدير Excel للإدارة</button>
             </div>
-            ${!pendingTransfers.length ? `<div class="ticket-box">لا توجد إشعارات تحويل جديدة بانتظار الاعتماد حالياً.</div>` : pendingTransfers.map(w => `
-              <div class="task-banner">
-                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                  <strong>تذكرة ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
-                  <span class="pill pill-warn">${esc(w.paymentMethod || "محفظة")} • المبلغ: ${Number(w.paymentAmount)} شيكل</span>
-                </div>
-                <div style="font-size:0.88rem;margin:4px 0"><strong>الطلبية:</strong> ${esc(w.details)} • <strong>الرقم المحوّل إليه:</strong> ${esc(w.paymentTargetPhone || "-")}</div>
-                ${w.paymentReceiptImg ? `<img src="${w.paymentReceiptImg}" class="receipt-thumb" alt="إشعار التحويل" />` : `<div style="font-size:0.82rem;color:var(--muted)">لم تُرفع صورة الإشعار بعد من الزبون.</div>`}
-                <div style="margin-top:8px">
-                  <button type="button" class="btn btn-emerald btn-sm" onclick="financeApproveTransferToReception('${w.id}')">
-                    ✅ اعتماد التحويل وإبلاغ مسؤول الاستلام (تم التحويل — اشتغل بالطلبية) ←
-                  </button>
-                </div>
-              </div>
-            `).join("")}
           </div>
+          <div class="db-body">
+            ${renderWalletNumbersEditorHtml()}
 
-          <div class="kpi-grid">
-            <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">عدد البنود المالية</div></div>
-            <div class="kpi-box"><div class="kpi-val">${totalCost} شيكل</div><div class="kpi-lbl">إجمالي التكلفة</div></div>
-            <div class="kpi-box"><div class="kpi-val">${totalSell} شيكل</div><div class="kpi-lbl">إجمالي المبيعات الرمزية</div></div>
-            <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald)">${netProfit} شيكل</div><div class="kpi-lbl">صافي المربح الكلي</div></div>
-            <div class="kpi-box"><div class="kpi-val" style="color:var(--teal)">${marginPct}%</div><div class="kpi-lbl">هامش صافي الربح</div></div>
-            <div class="kpi-box"><div class="kpi-val">${avgSell} شيكل</div><div class="kpi-lbl">متوسط سعر القطعة</div></div>
-          </div>
-
-          <div class="dispatch-panel" style="margin-bottom:14px">
-            <strong style="color:var(--primary)">➕ إضافة سجل مالي جديد للجدول</strong>
-            <form onsubmit="financeAddManualRow(event)" style="margin-top:8px">
-              <div class="grid-2">
-                <div class="form-group"><label>اسم القطعة / البيان</label><input type="text" id="newFinDetails" required placeholder="مثال: معطف شتوي رجالي" /></div>
-                <div class="form-group"><label>المرحلة المستهدفة</label>
-                  <select id="newFinStage">
-                    <option value="promo">إحالة مباشرة لمسؤول الإعلانات والترويج</option>
-                    <option value="finance">إبقاء لدى مسؤول الشؤون المالية</option>
-                  </select>
-                </div>
-                <div class="form-group"><label>التكلفة (شيكل)</label><input type="number" id="newFinCost" required value="0" /></div>
-                <div class="form-group"><label>السعر الرمزي / البيع (شيكل)</label><input type="number" id="newFinSell" required value="0" /></div>
+            <div class="dispatch-panel" style="margin-bottom:14px;border-color:var(--emerald)">
+              <div class="card-head" style="margin-bottom:8px">
+                <span class="card-title" style="font-size:1rem">🧾 مراجعة إشعارات التحويل المرفوعة من الزبائن وإبلاغ مسؤول الاستلام</span>
+                <span class="pill pill-warn">${pendingTransfers.length} تحويل بانتظار الاعتماد</span>
               </div>
-              <div class="form-group">
-                <label>ملاحظة مالية</label>
-                <div class="template-chips">
-                  ${READY_TEMPLATES.financeNote.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('newFinNote', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+              ${!pendingTransfers.length ? `<div class="ticket-box">لا توجد إشعارات تحويل جديدة بانتظار الاعتماد حالياً.</div>` : pendingTransfers.map(w => `
+                <div class="task-banner">
+                  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                    <strong>تذكرة ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
+                    <span class="pill pill-warn">${esc(w.paymentMethod || "محفظة")} • المبلغ: ${Number(w.paymentAmount)} شيكل</span>
+                  </div>
+                  <div style="font-size:0.88rem;margin:4px 0"><strong>الطلبية:</strong> ${esc(w.details)} • <strong>الرقم المحوّل إليه:</strong> ${esc(w.paymentTargetPhone || "-")}</div>
+                  ${w.paymentReceiptImg ? `<img src="${w.paymentReceiptImg}" class="receipt-thumb" alt="إشعار التحويل" />` : `<div style="font-size:0.82rem;color:var(--muted)">لم تُرفع صورة الإشعار بعد من الزبون.</div>`}
+                  <div style="margin-top:8px">
+                    <button type="button" class="db-btn db-btn-green" onclick="financeApproveTransferToReception('${w.id}')">
+                      ✅ اعتماد التحويل وإبلاغ مسؤول الاستلام (تم التحويل — اشتغل بالطلبية) ←
+                    </button>
+                  </div>
                 </div>
-                <input type="text" id="newFinNote" placeholder="ملاحظة حول التسعير أو الربح..." />
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm">إضافة إلى الجدول المالي</button>
-            </form>
-          </div>
+              `).join("")}
+            </div>
 
-          <div style="overflow-x:auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>التذكرة</th>
-                  <th>القطعة / البيان (قابل للتحرير)</th>
-                  <th>التكلفة</th>
-                  <th>السعر</th>
-                  <th>صافي المربح</th>
-                  <th>ملاحظة مالية</th>
-                  <th>المرحلة</th>
-                  <th>إجراءات التحرير والإحالة</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${data.workflowItems.map(w => {
-                  const c = Number(w.costPrice || 0);
-                  const s = Number(w.sellPrice || 0);
-                  const profit = s - c;
-                  return `<tr>
-                    <td><strong>${esc(w.ticketId)}</strong></td>
-                    <td><input type="text" class="tbl-input" id="finDet_${w.id}" value="${esc(w.details)}" /></td>
-                    <td><input type="number" class="tbl-input" id="finCost_${w.id}" value="${c}" /></td>
-                    <td><input type="number" class="tbl-input" id="finSell_${w.id}" value="${s}" /></td>
-                    <td><strong style="color:${profit >= 0 ? "var(--emerald)" : "var(--rose)"}">${profit} شيكل</strong></td>
-                    <td><input type="text" class="tbl-input" id="finNote_${w.id}" value="${esc(w.financeNote || "")}" placeholder="ملاحظة..." /></td>
-                    <td><span class="pill pill-info">${esc(STAGE_LABELS[w.stage] || w.stage)}</span></td>
-                    <td>
-                      <div class="btn-group">
-                        <button type="button" class="btn btn-primary btn-sm" onclick="financeUpdateRow('${w.id}', false)">💾 حفظ التعديل</button>
-                        <button type="button" class="btn btn-emerald btn-sm" onclick="financeUpdateRow('${w.id}', true)">📤 اعتماد وإحالة للترويج ←</button>
-                        <button type="button" class="btn btn-rose btn-sm" onclick="financeDeleteRow('${w.id}')">حذف</button>
-                      </div>
-                    </td>
-                  </tr>`;
-                }).join("")}
-              </tbody>
-            </table>
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">عدد البنود المالية</div></div>
+              <div class="kpi-box"><div class="kpi-val">${totalCost} شيكل</div><div class="kpi-lbl">إجمالي التكلفة</div></div>
+              <div class="kpi-box"><div class="kpi-val">${totalSell} شيكل</div><div class="kpi-lbl">إجمالي المبيعات الرمزية</div></div>
+              <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald)">${netProfit} شيكل</div><div class="kpi-lbl">صافي المربح الكلي</div></div>
+            </div>
+
+            <div class="dispatch-panel" style="margin-bottom:14px">
+              <strong style="color:var(--primary)">➕ إضافة سجل مالي جديد للجدول</strong>
+              <form onsubmit="financeAddManualRow(event)" style="margin-top:8px">
+                <div class="grid-2">
+                  <div class="form-group"><label>اسم القطعة / البيان</label><input type="text" id="newFinDetails" required placeholder="مثال: معطف شتوي رجالي" /></div>
+                  <div class="form-group"><label>المرحلة المستهدفة</label>
+                    <select id="newFinStage">
+                      <option value="promo">إحالة مباشرة لمسؤول الإعلانات والترويج</option>
+                      <option value="finance">إبقاء لدى مسؤول الشؤون المالية</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>التكلفة (شيكل)</label><input type="number" id="newFinCost" required value="0" /></div>
+                  <div class="form-group"><label>السعر الرمزي / البيع (شيكل)</label><input type="number" id="newFinSell" required value="0" /></div>
+                </div>
+                <div class="form-group">
+                  <label>ملاحظة مالية</label>
+                  <div class="template-chips">
+                    ${READY_TEMPLATES.financeNote.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('newFinNote', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                  </div>
+                  <input type="text" id="newFinNote" placeholder="ملاحظة حول التسعير أو الربح..." />
+                </div>
+                <button type="submit" class="db-btn db-btn-green">➕ إضافة إلى الجدول المالي</button>
+              </form>
+            </div>
+
+            <div style="overflow-x:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التذكرة</th>
+                    <th>القطعة / البيان</th>
+                    <th>التكلفة</th>
+                    <th>السعر</th>
+                    <th>صافي المربح</th>
+                    <th>ملاحظة مالية</th>
+                    <th>المرحلة</th>
+                    <th>إجراءات التحرير والإحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.workflowItems.map(w => {
+                    const c = Number(w.costPrice || 0);
+                    const s = Number(w.sellPrice || 0);
+                    const profit = s - c;
+                    return `<tr>
+                      <td><strong>${esc(w.ticketId)}</strong></td>
+                      <td><input type="text" class="tbl-input" id="finDet_${w.id}" value="${esc(w.details)}" /></td>
+                      <td><input type="number" class="tbl-input" id="finCost_${w.id}" value="${c}" /></td>
+                      <td><input type="number" class="tbl-input" id="finSell_${w.id}" value="${s}" /></td>
+                      <td><strong style="color:${profit >= 0 ? "var(--emerald)" : "var(--rose)"}">${profit} شيكل</strong></td>
+                      <td><input type="text" class="tbl-input" id="finNote_${w.id}" value="${esc(w.financeNote || "")}" placeholder="ملاحظة..." /></td>
+                      <td><span class="pill pill-info">${esc(STAGE_LABELS[w.stage] || w.stage)}</span></td>
+                      <td>
+                        <div class="btn-group">
+                          <button type="button" class="btn btn-primary btn-sm" onclick="financeUpdateRow('${w.id}', false)">💾 حفظ</button>
+                          <button type="button" class="btn btn-emerald btn-sm" onclick="financeUpdateRow('${w.id}', true)">📤 اعتماد للترويج ←</button>
+                          <button type="button" class="btn btn-rose btn-sm" onclick="financeDeleteRow('${w.id}')">حذف</button>
+                        </div>
+                      </td>
+                    </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
     } else if (m.stageKey === "promo") {
       const items = data.workflowItems.filter(w => w.stage === "promo");
       stageSectionHtml = `
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">واجهة مسؤول الإعلانات والترويج — النشر بالسعر المعتمد من الشؤون المالية</span>
-            <span class="pill pill-info">${items.length} قطعة واردة من الشؤون المالية</span>
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>📢 سجل مهام مسؤول الإعلانات والترويج (${items.length} قطعة)</h3>
+            <span class="pill" style="background:#fff;color:#0f4c75">النشر بالسعر المعتمد</span>
           </div>
-          ${!items.length ? `<div class="ticket-box">لا توجد قطع محالة من مسؤول الشؤون المالية بانتظار النشر حالياً.</div>` : items.map(w => `
-            <div class="task-banner">
-              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                <strong>تذكرة ${esc(w.ticketId)} — السعر المسلّم من المالية: <span class="pill pill-warn">${Number(w.sellPrice)} شيكل</span></strong>
-                <span class="pill">تكلفة: ${Number(w.costPrice)} • صافي ربح: ${Number(w.sellPrice) - Number(w.costPrice)} شيكل</span>
-              </div>
-              <div class="dispatch-panel">
-                <div class="grid-2">
-                  <div class="form-group"><label>1. اسم القطعة في الإعلان</label><input type="text" id="adTitle_${w.id}" value="${esc(w.details)}" /></div>
-                  <div class="form-group"><label>2. الفئة</label><select id="adCat_${w.id}"><option>ملابس أطفال</option><option>ملابس كبار</option><option>مستلزمات مدرسية</option><option>مستلزمات منزلية</option></select></div>
-                  <div class="form-group"><label>3. المقاس</label><input type="text" id="adSize_${w.id}" value="مقاس قياسي" /></div>
-                  <div class="form-group"><label>4. قناة النشر والترويج</label>
-                    <select id="adChannel_${w.id}">
-                      <option value="الصفحة الرئيسية للزبائن">الصفحة الرئيسية للزبائن</option>
-                      <option value="عرض ترويجي مميز للأسر">عرض ترويجي مميز للأسر</option>
-                    </select>
-                  </div>
+          <div class="db-body">
+            ${!items.length ? `<div class="ticket-box">لا توجد قطع محالة من مسؤول الشؤون المالية بانتظار النشر حالياً.</div>` : items.map(w => `
+              <div class="task-banner">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>تذكرة ${esc(w.ticketId)} — السعر المسلّم من المالية: <span class="pill pill-warn">${Number(w.sellPrice)} شيكل</span></strong>
+                  <span class="pill">تكلفة: ${Number(w.costPrice)} • صافي ربح: ${Number(w.sellPrice) - Number(w.costPrice)} شيكل</span>
                 </div>
-                <div class="form-group">
-                  <label>5. نص الإعلان والترويج (نصوص جاهزة)</label>
-                  <div class="template-chips">
-                    ${READY_TEMPLATES.promoCaption.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('adCap_${w.id}', '${esc(t)}')">+ إعلان جاهز</button>`).join("")}
+                <div class="dispatch-panel">
+                  <div class="grid-2">
+                    <div class="form-group"><label>1. اسم القطعة في الإعلان</label><input type="text" id="adTitle_${w.id}" value="${esc(w.details)}" /></div>
+                    <div class="form-group"><label>2. الفئة</label><select id="adCat_${w.id}"><option>ملابس أطفال</option><option>ملابس كبار</option><option>مستلزمات مدرسية</option><option>مستلزمات منزلية</option></select></div>
+                    <div class="form-group"><label>3. المقاس</label><input type="text" id="adSize_${w.id}" value="مقاس قياسي" /></div>
+                    <div class="form-group"><label>4. قناة النشر والترويج</label>
+                      <select id="adChannel_${w.id}">
+                        <option value="الصفحة الرئيسية للزبائن">الصفحة الرئيسية للزبائن</option>
+                        <option value="عرض ترويجي مميز للأسر">عرض ترويجي مميز للأسر</option>
+                      </select>
+                    </div>
                   </div>
-                  <input type="text" id="adCap_${w.id}" value="${esc(w.promoAdNote || READY_TEMPLATES.promoCaption[0])}" />
+                  <div class="form-group">
+                    <label>5. نص الإعلان والترويج (نصوص جاهزة)</label>
+                    <div class="template-chips">
+                      ${READY_TEMPLATES.promoCaption.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('adCap_${w.id}', '${esc(t)}')">+ إعلان جاهز</button>`).join("")}
+                    </div>
+                    <input type="text" id="adCap_${w.id}" value="${esc(w.promoAdNote || READY_TEMPLATES.promoCaption[0])}" />
+                  </div>
+                  <button type="button" class="db-btn db-btn-green" onclick="promoSubmitOfficial('${w.id}')">💾 نشر الإعلان وإحالة التذكرة لمسؤول التسليم والفائض ←</button>
                 </div>
-                <button type="button" class="btn btn-emerald" onclick="promoSubmitOfficial('${w.id}')">نشر الإعلان على الصفحة وإحالة التذكرة لمسؤول التسليم والفائض ←</button>
+                ${renderHistoryLog(w)}
               </div>
-              ${renderHistoryLog(w)}
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
       `;
     } else {
       const items = data.workflowItems.filter(w => w.stage === "delivery" || w.stage === "completed");
       stageSectionHtml = `
-        <div class="card">
-          <div class="card-head">
-            <span class="card-title">واجهة مسؤول التسليم وإدارة الفائض — إتمام التسليم وإغلاق التذاكر</span>
-            <span class="pill pill-info">${items.length} تذكرة</span>
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🚚 سجل مهام مسؤول التسليم وإدارة الفائض (${items.length} تذكرة)</h3>
+            <span class="pill" style="background:#fff;color:#0f4c75">التسليم وإغلاق التذاكر</span>
           </div>
-          ${!items.length ? `<div class="ticket-box">لا توجد تذاكر في مرحلة التسليم حالياً.</div>` : items.map(w => `
-            <div class="task-banner">
-              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
-                <span class="pill">${esc(STAGE_LABELS[w.stage] || w.stage)}</span>
-              </div>
-              <div style="font-size:0.88rem;margin:4px 0">${esc(w.details)} • <strong>الحالة:</strong> ${esc(w.deliveryStatus)}</div>
-              ${w.stage !== "completed" ? `
-                <div class="dispatch-panel">
-                  <div class="grid-2">
-                    <div class="form-group">
-                      <label>1. آلية التسليم / الاستلام</label>
-                      <select id="delMethod_${w.id}">
-                        <option value="تسليم مباشر للزبون">تسليم مباشر للزبون</option>
-                        <option value="استلام ميداني للفائض">استلام ميداني للفائض</option>
-                        <option value="تسليم في نقطة التوزيع">تسليم في نقطة التوزيع</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label>2. الإجراء الرسمي</label>
-                      <select id="delStatus_${w.id}">
-                        <option value="تم التسليم وإغلاق التذكرة نهائياً">✅ تم التسليم وإغلاق التذكرة نهائياً</option>
-                        <option value="قيد التواصل لتحديد موعد التسليم">⏳ قيد التواصل لتحديد موعد التسليم</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label>3. ملاحظة التسليم (رسائل جاهزة)</label>
-                    <div class="template-chips">
-                      ${READY_TEMPLATES.deliveryNote.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('delNote_${w.id}', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
-                    </div>
-                    <input type="text" id="delNote_${w.id}" placeholder="اسم المستلم أو ملاحظة الإغلاق..." />
-                  </div>
-                  <button type="button" class="btn btn-emerald" onclick="deliverySubmitOfficial('${w.id}')">تنفيذ إجراء التسليم الرسمي</button>
+          <div class="db-body">
+            ${!items.length ? `<div class="ticket-box">لا توجد تذاكر في مرحلة التسليم حالياً.</div>` : items.map(w => `
+              <div class="task-banner">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                  <strong>تذكرة ${esc(w.ticketId)} — ${esc(w.customer)} (${esc(w.phone)})</strong>
+                  <span class="pill">${esc(STAGE_LABELS[w.stage] || w.stage)}</span>
                 </div>
-              ` : ""}
-              ${renderHistoryLog(w)}
-            </div>
-          `).join("")}
+                <div style="font-size:0.88rem;margin:4px 0">${esc(w.details)} • <strong>الحالة:</strong> ${esc(w.deliveryStatus)}</div>
+                ${w.stage !== "completed" ? `
+                  <div class="dispatch-panel">
+                    <div class="grid-2">
+                      <div class="form-group">
+                        <label>1. آلية التسليم / الاستلام</label>
+                        <select id="delMethod_${w.id}">
+                          <option value="تسليم مباشر للزبون">تسليم مباشر للزبون</option>
+                          <option value="استلام ميداني للفائض">استلام ميداني للفائض</option>
+                          <option value="تسليم في نقطة التوزيع">تسليم في نقطة التوزيع</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>2. الإجراء الرسمي</label>
+                        <select id="delStatus_${w.id}">
+                          <option value="تم التسليم وإغلاق التذكرة نهائياً">✅ تم التسليم وإغلاق التذكرة نهائياً</option>
+                          <option value="قيد التواصل لتحديد موعد التسليم">⏳ قيد التواصل لتحديد موعد التسليم</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label>3. ملاحظة التسليم (رسائل جاهزة)</label>
+                      <div class="template-chips">
+                        ${READY_TEMPLATES.deliveryNote.map(t => `<button type="button" class="chip-btn" onclick="applyReadyText('delNote_${w.id}', '${esc(t)}')">+ ملاحظة جاهزة</button>`).join("")}
+                      </div>
+                      <input type="text" id="delNote_${w.id}" placeholder="اسم المستلم أو ملاحظة الإغلاق..." />
+                    </div>
+                    <button type="button" class="db-btn db-btn-green" onclick="deliverySubmitOfficial('${w.id}')">💾 تنفيذ إجراء التسليم الرسمي</button>
+                  </div>
+                ` : ""}
+                ${renderHistoryLog(w)}
+              </div>
+            `).join("")}
+          </div>
         </div>
       `;
     }
 
-    const suggestionsAndSwotHtml = `
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">تقديم مقترح أو ملاحظة وتحليل SWOT للفريق</span>
-          <button type="button" class="btn btn-teal btn-sm" onclick="toggleSwot('staff')">
-            ${swotVisibleState.staff ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
-          </button>
-        </div>
-        ${renderSwotBlock("staff")}
-        <form onsubmit="sendStaffFeedback(event, '${esc(m.name)}', '${esc(m.role)}')" style="margin-top:12px">
-          <div class="form-group">
-            <label>النوع</label>
-            <select id="fbType">
-              <option value="مقترح تطوير">مقترح تطوير</option>
-              <option value="ملاحظة تشغيل">ملاحظة تشغيل</option>
-              <option value="شكوى">شكوى</option>
-            </select>
+    let activeBodyHtml = "";
+    if (staffActiveTab === "tasks") {
+      activeBodyHtml = stageSectionHtml;
+    } else if (staffActiveTab === "lookup") {
+      activeBodyHtml = renderInternalTicketLookupWindow(false);
+    } else if (staffActiveTab === "notifications") {
+      activeBodyHtml = renderInternalNotificationsPanelHtml();
+    } else if (staffActiveTab === "cust_logs" && isReceptionist) {
+      activeBodyHtml = renderCustomerLoginTableHtml();
+    } else if (staffActiveTab === "feedback_swot") {
+      activeBodyHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>💬 تقديم مقترح / ملاحظة وتحليل SWOT للفريق</h3>
           </div>
-          <div class="form-group">
-            <label>نص المقترح أو الملاحظة</label>
-            <textarea id="fbMessage" required placeholder="اكتب مقترحك أو ملاحظتك ليشاركها الفريق ويراجعها المدير والنائب..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-indigo">إرسال المقترح إلى الإدارة والفريق</button>
-        </form>
-        ${data.staffFeedback.length ? `
-          <div style="margin-top:14px">
-            <strong style="color:var(--primary)">💡 مقترحات وملاحظات الفريق المسجلة:</strong>
-            ${data.staffFeedback.map(f => `
-              <div class="task-banner" style="margin-top:8px;margin-bottom:6px">
-                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                  <strong>${esc(f.fromName)} <span style="color:var(--muted)">(${esc(f.fromRole)})</span></strong>
-                  <span class="pill pill-indigo">${esc(f.type)} • ${esc(f.createdAt)}</span>
-                </div>
-                <div style="font-size:0.88rem;margin-top:4px">${esc(f.message)}</div>
+          <div class="db-body">
+            ${renderSwotBlock()}
+            <form onsubmit="sendStaffFeedback(event, '${esc(m.name)}', '${esc(m.role)}')" style="margin-top:14px">
+              <div class="form-group">
+                <label>النوع</label>
+                <select id="fbType">
+                  <option value="مقترح تطوير">مقترح تطوير</option>
+                  <option value="ملاحظة تشغيل">ملاحظة تشغيل</option>
+                  <option value="شكوى">شكوى</option>
+                </select>
               </div>
-            `).join("")}
+              <div class="form-group">
+                <label>نص المقترح أو الملاحظة</label>
+                <textarea id="fbMessage" required placeholder="اكتب مقترحك أو ملاحظتك ليشاركها الفريق ويراجعها المدير والنائب..."></textarea>
+              </div>
+              <button type="submit" class="db-btn db-btn-green">💾 إرسال المقترح إلى الإدارة والفريق</button>
+            </form>
+            ${data.staffFeedback.length ? `
+              <div style="margin-top:14px">
+                <strong style="color:var(--primary)">💡 مقترحات وملاحظات الفريق المسجلة:</strong>
+                ${data.staffFeedback.map(f => `
+                  <div class="task-banner" style="margin-top:8px;margin-bottom:6px">
+                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                      <strong>${esc(f.fromName)} <span style="color:var(--muted)">(${esc(f.fromRole)})</span></strong>
+                      <span class="pill pill-indigo">${esc(f.type)} • ${esc(f.createdAt)}</span>
+                    </div>
+                    <div style="font-size:0.88rem;margin-top:4px">${esc(f.message)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
           </div>
-        ` : ""}
-      </div>
-    `;
+        </div>
+      `;
+    }
 
     document.getElementById("teamWorkspace").innerHTML = `
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <span class="pill pill-info">${esc(m.role)}</span>
-            <h2 class="card-title" style="margin-top:4px">${esc(m.name)} (${esc(m.studentId)})</h2>
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-teal btn-sm" onclick="toggleSwot('staff')">📈 تحليل SWOT</button>
-            <button type="button" class="btn btn-rose" onclick="logoutTeamMember()">تسجيل الخروج</button>
+      <div class="db-window">
+        <div class="db-titlebar">
+          <h3>🖥️ نظام تشغيل المسؤولين — ${esc(m.role)}</h3>
+          <div class="db-action-bar">
+            <button type="button" class="db-btn db-btn-red" onclick="logoutTeamMember()">🚪 تسجيل الخروج</button>
           </div>
         </div>
-        <div class="task-banner">
-          <strong>📌 مسؤوليتك الرسمية المكلف بها في المنصة:</strong>
-          <div style="font-weight:800;margin-top:4px">${esc(m.task)}</div>
-          <div style="margin-top:6px;font-size:0.86rem;color:var(--accent)"><strong>تنبيه الصلاحية:</strong> ${esc(m.note)}</div>
+        <div class="db-body">
+          <div class="db-fields-grid">
+            <div class="db-field-row"><div class="db-field-lbl">اسم المسؤول</div><div class="db-field-val">${esc(m.name)}</div></div>
+            <div class="db-field-row"><div class="db-field-lbl">الرقم الجامعي</div><div class="db-field-val">${esc(m.studentId)}</div></div>
+            <div class="db-field-row"><div class="db-field-lbl">الصفة الرسمية</div><div class="db-field-val">${esc(m.role)}</div></div>
+            <div class="db-field-row"><div class="db-field-lbl">التخزين السحابي</div><div class="db-field-val" style="color:var(--emerald)">تلقائي ومفعل</div></div>
+          </div>
+          <div class="task-banner" style="margin-bottom:0">
+            <strong>📌 مسؤوليتك الرسمية المكلف بها:</strong> ${esc(m.task)}
+          </div>
+        </div>
+        <div class="db-nav-grid">
+          <button type="button" class="db-nav-btn ${staffActiveTab === "tasks" ? "active" : ""}" onclick="setStaffTab('tasks')">📋 سجل مهام مرحلتي</button>
+          <button type="button" class="db-nav-btn ${staffActiveTab === "lookup" ? "active" : ""}" onclick="setStaffTab('lookup')">🔎 فحص حالة الطلب والتذاكر</button>
+          <button type="button" class="db-nav-btn ${staffActiveTab === "notifications" ? "active" : ""}" onclick="setStaffTab('notifications')">🔔 الإشعارات الداخلية (${unreadNotifs})</button>
+          ${isReceptionist ? `<button type="button" class="db-nav-btn ${staffActiveTab === "cust_logs" ? "active" : ""}" onclick="setStaffTab('cust_logs')">🧾 سجل دخول الزبائن (${(data.customerLoginLogs || []).length})</button>` : ""}
+          <button type="button" class="db-nav-btn ${staffActiveTab === "feedback_swot" ? "active" : ""}" onclick="setStaffTab('feedback_swot')">📈 المقترحات وتحليل SWOT</button>
         </div>
       </div>
-      ${stageSectionHtml}
-      ${suggestionsAndSwotHtml}
+      ${activeBodyHtml}
     `;
   }
 
+  /* Database-Style Manager Console */
   function quickLoginAdmin(mode) {
     if (mode === "deputy") {
       adminSessionRole = "deputy";
+      managerActiveTab = "swaps";
       const dep = data.members.find(m => m.studentId === DEPUTY_ID) || {
         name: "محمد طلعت صالح الدغمه",
         studentId: DEPUTY_ID,
@@ -3717,7 +4114,6 @@
       recordStaffLogin(dep);
       syncVisibility();
       renderManagerConsole();
-      renderLoginLogs();
       toast("تم دخول نائب قائد الفريق (محمد طلعت صالح الدغمه) بكامل الصلاحيات الإدارية.");
     }
   }
@@ -3727,6 +4123,7 @@
     const val = document.getElementById("managerPassInput").value.trim();
     if (val === MANAGER_SECRET) {
       adminSessionRole = "manager";
+      managerActiveTab = "swaps";
       const mgr = data.members.find(m => m.isManager) || {
         name: "محمد رائد وصفي حمد",
         studentId: "120257424",
@@ -3735,6 +4132,7 @@
       recordStaffLogin(mgr);
     } else if (val === DEPUTY_ID) {
       adminSessionRole = "deputy";
+      managerActiveTab = "swaps";
       const dep = data.members.find(m => m.studentId === DEPUTY_ID) || {
         name: "محمد طلعت صالح الدغمه",
         studentId: DEPUTY_ID,
@@ -3748,7 +4146,6 @@
     document.getElementById("managerPassInput").value = "";
     syncVisibility();
     renderManagerConsole();
-    renderLoginLogs();
     toast(adminSessionRole === "deputy"
       ? "تم دخول نائب قائد الفريق (محمد طلعت صالح الدغمه) بكامل صلاحيات المدير."
       : "تم دخول المدير العام (محمد رائد وصفي حمد).");
@@ -3761,11 +4158,16 @@
     toast("تم تسجيل الخروج من لوحة الإدارة.");
   }
 
+  function setManagerTab(tabName) {
+    managerActiveTab = tabName;
+    renderManagerConsole();
+  }
+
   function mgrSendMemberNotification(id) {
     const m = data.members.find(x => x.id === id);
     if (!m) return;
-    pushPageNotification(`🔔 إشعار إداري للمسؤول (${m.name}): تم إرسال تنبيه من لوحة الإدارة.`, true);
-    toast("تم إرسال إشعار للمسؤول: " + m.name);
+    pushInternalNotification(`🔔 إشعار إداري للمسؤول (${m.name}): تم إرسال تنبيه من لوحة الإدارة.`);
+    toast("تم إرسال إشعار داخلي للمسؤول: " + m.name);
   }
 
   function mgrToggleMemberActive(id) {
@@ -3777,7 +4179,7 @@
     }
     m.active = m.active === false ? true : false;
     saveData();
-    pushPageNotification(`👤 تم ${m.active ? "تفعيل" : "إيقاف"} حساب المسؤول: ${m.name}.`);
+    pushInternalNotification(`👤 تم ${m.active ? "تفعيل" : "إيقاف"} حساب المسؤول: ${m.name}.`);
     renderAll();
     toast((m.active ? "تم تفعيل " : "تم إيقاف ") + m.name);
   }
@@ -3796,7 +4198,7 @@
     const idx = roles.indexOf(m.role);
     m.role = roles[(idx + 1) % roles.length];
     saveData();
-    pushPageNotification(`🔄 تم تحديث صفة (${m.name}) إلى: ${m.role}.`);
+    pushInternalNotification(`🔄 تم تحديث صفة (${m.name}) إلى: ${m.role}.`);
     renderAll();
     toast("تم تحديث صفة " + m.name);
   }
@@ -3813,7 +4215,7 @@
     consoleBox.classList.remove("hidden");
 
     const roleTitle = adminSessionRole === "deputy"
-      ? "نائب قائد الفريق — محمد طلعت صالح الدغمه (صلاحيات المدير كاملة)"
+      ? "نائب قائد الفريق — محمد طلعت صالح الدغمه"
       : "المدير العام — محمد رائد وصفي حمد";
 
     const isOnline = Boolean(cloudConnected && navigator.onLine !== false);
@@ -3821,259 +4223,336 @@
     const totalCost = data.workflowItems.reduce((s, w) => s + Number(w.costPrice || 0), 0);
     const totalSell = data.workflowItems.reduce((s, w) => s + Number(w.sellPrice || 0), 0);
     const netProfit = totalSell - totalCost;
+    const unreadNotifs = (data.notifications || []).filter(n => !n.read).length;
     const eCfg = Object.assign({}, EMAILJS_DEFAULTS, data.emailConfig || {});
+    const pAnn = Object.assign({}, data.publicAnnouncement || {});
+
+    let activePanelHtml = "";
+
+    if (managerActiveTab === "swaps") {
+      activePanelHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🔄 اعتماد طلبات التبديل قبل إتاحة الدفع للزبون (${pendingSwaps.length})</h3>
+          </div>
+          <div class="db-body">
+            ${!pendingSwaps.length
+              ? `<div class="ticket-box">لا توجد طلبات تبديل معلقة بانتظار الموافقة حالياً.</div>`
+              : pendingSwaps.map(w => `
+                <div class="task-banner">
+                  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                    <strong>تذكرة تبديل ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
+                    <span class="pill pill-warn">المبلغ المحدد: ${Number(w.paymentAmount)} شيكل • ${esc(w.area)}</span>
+                  </div>
+                  <div style="font-size:0.88rem;margin:4px 0"><strong>تفاصيل التبديل:</strong> ${esc(w.details)}</div>
+                  <button type="button" class="db-btn db-btn-green" onclick="adminApproveSwapRequest('${w.id}')">
+                    ✅ الموافقة على طلب التبديل وإتاحة واجهة الدفع للزبون
+                  </button>
+                </div>
+              `).join("")
+            }
+          </div>
+        </div>
+      `;
+    } else if (managerActiveTab === "public_notice") {
+      activePanelHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>📢 إشعارات الواجهة الرئيسية (تحديثات الصفحة / أعمال صيانة بالساعة)</h3>
+            <div class="db-action-bar">
+              <button type="button" class="db-btn db-btn-green" onclick="savePublicAnnouncement()">💾 حفظ ونشر على الرئيسية</button>
+              <button type="button" class="db-btn db-btn-red" onclick="clearPublicAnnouncement()">🗑️ إزالة من الرئيسية</button>
+            </div>
+          </div>
+          <div class="db-body">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>حالة الظهور على الواجهة الرئيسية</label>
+                <select id="pubAnnEnabled">
+                  <option value="true" ${pAnn.enabled ? "selected" : ""}>ظاهر على الواجهة الرئيسية للجميع</option>
+                  <option value="false" ${!pAnn.enabled ? "selected" : ""}>مخفي حالياً</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>تصنيف التنويه</label>
+                <select id="pubAnnType">
+                  <option value="تحديث وملاحظة إدارية" ${pAnn.type === "تحديث وملاحظة إدارية" ? "selected" : ""}>تحديث وملاحظة إدارية</option>
+                  <option value="تنويه أعمال صيانة مجدولة" ${pAnn.type === "تنويه أعمال صيانة مجدولة" ? "selected" : ""}>تنويه أعمال صيانة مجدولة</option>
+                  <option value="إعلان هام للزبائن" ${pAnn.type === "إعلان هام للزبائن" ? "selected" : ""}>إعلان هام للزبائن</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>عنوان الملاحظة أو التحديث</label>
+                <input type="text" id="pubAnnTitle" value="${esc(pAnn.title || "")}" placeholder="مثال: تحديث جديد أو أعمال صيانة دورية..." />
+              </div>
+              <div class="form-group">
+                <label>تحديد الساعات (مثال: من الساعة 8:00 م إلى الساعة 10:00 م)</label>
+                <input type="text" id="pubAnnTimeWindow" value="${esc(pAnn.timeWindow || "")}" placeholder="من الساعة ... إلى الساعة ..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>نص الملاحظة أو تفاصيل الصيانة</label>
+              <textarea id="pubAnnMessage" placeholder="اكتب تفاصيل التحديث أو أعمال الصيانة التي ستظهر في أعلى الواجهة الرئيسية...">${esc(pAnn.message || "")}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🛠️ إيقاف المنصة الكامل للصيانة وتشغيل المنصة</h3>
+            <div class="db-action-bar">
+              <button type="button" class="db-btn db-btn-red" onclick="setPlatformMaintenance(true)">🛑 إيقاف المنصة للصيانة</button>
+              <button type="button" class="db-btn db-btn-green" onclick="setPlatformMaintenance(false)">✅ تشغيل المنصة</button>
+            </div>
+          </div>
+          <div class="db-body">
+            <div class="grid-2">
+              <div class="form-group"><label>عنوان شاشة الصيانة</label><input type="text" id="cfgMaintTitle" value="${esc(data.maintTitle)}" /></div>
+              <div class="form-group"><label>رسالة الصيانة</label><input type="text" id="cfgMaintMsg" value="${esc(data.maintMessage)}" /></div>
+            </div>
+            <button type="button" class="db-btn" onclick="saveMaintenanceTexts()">💾 حفظ نص شاشة الصيانة</button>
+          </div>
+        </div>
+      `;
+    } else if (managerActiveTab === "payments_email") {
+      activePanelHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>💳 إدارة أرقام الدفع الإلكتروني وإعدادات البريد</h3>
+          </div>
+          <div class="db-body">
+            ${renderWalletNumbersEditorHtml()}
+            <div class="dispatch-panel">
+              <div class="card-head">
+                <span class="card-title" style="font-size:1rem">✉️ إعدادات إرسال التذكرة تلقائياً بالبريد الإلكتروني (EmailJS)</span>
+                <span class="pill ${eCfg.autoSendEnabled ? "" : "pill-warn"}">${eCfg.autoSendEnabled ? "الإرسال التلقائي مفعل" : "متوقف"}</span>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>تفعيل الإرسال التلقائي للتذكرة بالبريد عند تسجيل الطلب</label>
+                  <select id="cfgEmailEnabled">
+                    <option value="true" ${eCfg.autoSendEnabled ? "selected" : ""}>مفعل — إرسال تلقائي لبريد الزبون</option>
+                    <option value="false" ${!eCfg.autoSendEnabled ? "selected" : ""}>متوقف — عرض احتياطي على الشاشة فقط</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>تطبيق الإرسال التلقائي أيضاً على تذاكر الفائض</label>
+                  <select id="cfgEmailSurplus">
+                    <option value="true" ${eCfg.applyToSurplus !== false ? "selected" : ""}>نعم — يشمل الطلبات والفائض</option>
+                    <option value="false" ${eCfg.applyToSurplus === false ? "selected" : ""}>الطلبات فقط</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>اسم المرسل الظاهر في الرسالة</label>
+                  <input type="text" id="cfgEmailSender" value="${esc(eCfg.senderName)}" />
+                </div>
+                <div class="form-group">
+                  <label>عنوان البريد / Subject Template</label>
+                  <input type="text" id="cfgEmailSubject" value="${esc(eCfg.subjectTemplate)}" />
+                </div>
+                <div class="form-group">
+                  <label>EmailJS Public Key</label>
+                  <input type="text" id="cfgEmailPubKey" value="${esc(eCfg.publicKey)}" />
+                </div>
+                <div class="form-group">
+                  <label>EmailJS Service ID / Template ID</label>
+                  <div style="display:flex;gap:8px">
+                    <input type="text" id="cfgEmailServiceId" value="${esc(eCfg.serviceId)}" />
+                    <input type="text" id="cfgEmailTemplateId" value="${esc(eCfg.templateId)}" />
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>قالب نص الرسالة</label>
+                <textarea id="cfgEmailBody">${esc(eCfg.bodyTemplate)}</textarea>
+              </div>
+              <button type="button" class="db-btn db-btn-green" onclick="saveEmailSettings()">💾 حفظ إعدادات البريد</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (managerActiveTab === "perms_logos") {
+      activePanelHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>🛡️ صلاحيات الزبائن وتغيير الشعارات وصورة البوابة</h3>
+          </div>
+          <div class="db-body">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>القطع وطلبات الشراء/التبديل</label>
+                <select id="permOrdersEnabled">
+                  <option value="true" ${data.customerPerms.ordersEnabled ? "selected" : ""}>مفعل</option>
+                  <option value="false" ${!data.customerPerms.ordersEnabled ? "selected" : ""}>موقوف</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>تسليم المستلزمات الفائضة</label>
+                <select id="permSurplusEnabled">
+                  <option value="true" ${data.customerPerms.surplusEnabled ? "selected" : ""}>مفعل</option>
+                  <option value="false" ${!data.customerPerms.surplusEnabled ? "selected" : ""}>موقوف</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>فحص حالة الطلب بالتذكرة</label>
+                <select id="permLookupEnabled">
+                  <option value="true" ${data.customerPerms.lookupEnabled ? "selected" : ""}>مفعل</option>
+                  <option value="false" ${!data.customerPerms.lookupEnabled ? "selected" : ""}>موقوف</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>رسالة التنويه للزبائن</label>
+                <input type="text" id="permNoticeMsg" value="${esc(data.customerPerms.noticeMsg)}" />
+              </div>
+            </div>
+            <button type="button" class="db-btn db-btn-green" onclick="saveCustomerPermissions()">💾 حفظ صلاحيات الزبائن</button>
+
+            <hr style="margin:16px 0;border:0;border-top:1.5px solid var(--border)" />
+
+            <div class="grid-3">
+              <div class="item-card" style="padding:12px">
+                <strong>شعار «بدّلها»</strong>
+                <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoBaddelhaUrl" value="${esc(data.logos.baddelhaUrl || "")}" /></div>
+                <div class="form-group"><label>رفع صورة من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'baddelha')" /></div>
+              </div>
+              <div class="item-card" style="padding:12px">
+                <strong>شعار الكلية الجامعية للعلوم التطبيقية</strong>
+                <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoCollegeUrl" value="${esc(data.logos.collegeUrl || "")}" /></div>
+                <div class="form-group"><label>رفع صورة من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'college')" /></div>
+              </div>
+              <div class="item-card" style="padding:12px">
+                <strong>خلفية بوابة الدخول المقوّسة</strong>
+                <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoGateBgUrl" value="${esc(data.logos.gateBgUrl || "")}" /></div>
+                <div class="form-group"><label>رفع صورة بوابة الكلية</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'gateBg')" /></div>
+              </div>
+            </div>
+            <div class="btn-group" style="margin-top:10px">
+              <button type="button" class="db-btn db-btn-green" onclick="saveLogoUrls()">💾 اعتماد الروابط</button>
+              <button type="button" class="db-btn" onclick="resetDefaultLogos()">🔄 استعادة الشعارات المرفقة</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (managerActiveTab === "members") {
+      activePanelHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>👥 إدارة المسؤولين والأعضاء وتعديل المهام (${data.members.length} أعضاء)</h3>
+          </div>
+          <div class="db-body">
+            <div class="grid-2">
+              ${data.members.map(m => `
+                <div class="item-card" style="padding:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                    <strong style="color:var(--primary)">${esc(m.name)} (${esc(m.studentId)})</strong>
+                    <span class="${m.active === false ? "pill pill-rose" : "pill"}">${m.active === false ? "موقوف" : "نشط"}</span>
+                  </div>
+                  <div style="font-size:0.8rem;color:var(--muted);margin-top:2px">الصفة: <strong>${esc(m.role)}</strong></div>
+                  <div class="form-group" style="margin-top:6px"><label>المهام الرسمية</label><textarea id="mgr_task_${m.id}">${esc(m.task)}</textarea></div>
+                  <div class="form-group"><label>ملاحظة</label><input type="text" id="mgr_note_${m.id}" value="${esc(m.note)}" /></div>
+                  <div class="btn-group" style="margin-top:4px">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="mgrSaveMember('${m.id}')">💾 حفظ التعديل</button>
+                    <button type="button" class="btn btn-teal btn-sm" onclick="mgrSendMemberNotification('${m.id}')">🔔 إشعار داخلي</button>
+                    ${!(m.isManager || m.isDeputy) ? `<button type="button" class="btn btn-sm" onclick="mgrCycleMemberRole('${m.id}')">🔄 تغيير الصفة</button>` : ""}
+                    ${!(m.isManager || m.isDeputy) ? `<button type="button" class="btn ${m.active === false ? "btn-emerald" : "btn-rose"} btn-sm" onclick="mgrToggleMemberActive('${m.id}')">${m.active === false ? "تفعيل" : "إيقاف"}</button>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (managerActiveTab === "login_logs") {
+      activePanelHtml = `
+        ${renderCustomerLoginTableHtml()}
+        ${renderStaffLoginTableHtml()}
+      `;
+    } else if (managerActiveTab === "lookup") {
+      activePanelHtml = renderInternalTicketLookupWindow(true);
+    } else if (managerActiveTab === "notifications") {
+      activePanelHtml = renderInternalNotificationsPanelHtml();
+    } else if (managerActiveTab === "reports_swot") {
+      activePanelHtml = `
+        <div class="db-window">
+          <div class="db-titlebar">
+            <h3>📊 الكشوف المالية والمقترحات وتحليل SWOT</h3>
+            <div class="db-action-bar">
+              <button type="button" class="db-btn db-btn-green" onclick="exportFinanceExcelAndSendToAdmin('${esc(roleTitle)}')">📊 تصدير Excel</button>
+              <button type="button" class="db-btn" onclick="exportJsonBackup()">💾 نسخة JSON</button>
+            </div>
+          </div>
+          <div class="db-body">
+            ${renderSwotBlock()}
+            <div style="margin-top:16px">
+              <strong style="color:var(--primary)">📋 سجل الكشوف المالية المرسلة للإدارة:</strong>
+              <div style="overflow-x:auto;margin-top:8px">
+                <table>
+                  <thead><tr><th>التاريخ</th><th>المرسل</th><th>إجمالي التكلفة</th><th>إجمالي البيع</th><th>صافي المربح</th><th>ملاحظة</th></tr></thead>
+                  <tbody>
+                    ${data.financeSentLogs.map(l => `
+                      <tr>
+                        <td>${esc(l.sentAt)}</td>
+                        <td>${esc(l.by)}</td>
+                        <td>${l.totalCost} شيكل</td>
+                        <td>${l.totalSell} شيكل</td>
+                        <td><strong>${l.netProfit} شيكل</strong></td>
+                        <td>${esc(l.note)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div style="margin-top:16px">
+              <strong style="color:var(--primary)">💬 مقترحات وملاحظات الفريق:</strong>
+              ${!data.staffFeedback.length ? `<div class="ticket-box">لا توجد مقترحات حالياً.</div>` : data.staffFeedback.map(f => `
+                <div class="task-banner" style="margin-top:8px">
+                  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+                    <strong>${esc(f.fromName)} — <span style="color:var(--muted)">${esc(f.fromRole)}</span></strong>
+                    <span class="pill ${f.type === "شكوى" ? "pill-rose" : "pill-info"}">${esc(f.type)} • ${esc(f.createdAt)}</span>
+                  </div>
+                  <p style="margin-top:6px;font-size:0.9rem">${esc(f.message)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     consoleBox.innerHTML = `
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <span class="pill pill-warn">${esc(roleTitle)}</span>
-            <h2 class="card-title" style="margin-top:4px">لوحة التحكم الإدارية وموافقات التبديل وتحليل SWOT</h2>
-          </div>
-          <div class="btn-group">
-            <span class="cloud-pill ${isOnline ? "" : "offline"}" id="mgrSyncPill"><span class="net-dot"></span><span>${isOnline ? "الشبكة: متصل" : "الشبكة: غير متصل"}</span></span>
-            <button type="button" class="btn btn-emerald" onclick="activateCloudStorage(true)">⚡ مزامنة فورية</button>
-            <button type="button" class="btn btn-teal" onclick="toggleSwot('manager')">
-              ${swotVisibleState.manager ? "إخفاء تحليل SWOT" : "📈 تحليل SWOT للفكرة"}
-            </button>
-            <button type="button" class="btn btn-emerald" onclick="exportFinanceExcelAndSendToAdmin('${esc(roleTitle)}')">📊 تصدير Excel المالي</button>
-            <button type="button" class="btn" onclick="exportJsonBackup()">💾 نسخة احتياطية JSON</button>
-            <button type="button" class="btn btn-rose" onclick="logoutAdmin()">تسجيل خروج</button>
+      <div class="db-window">
+        <div class="db-titlebar">
+          <h3>🛡️ نظام إدارة منصة «بدّلها» — ${esc(roleTitle)}</h3>
+          <div class="db-action-bar">
+            <span class="cloud-pill ${isOnline ? "" : "offline"}" id="mgrSyncPill" style="background:#fff"><span class="net-dot"></span><span>${isOnline ? "الشبكة: متصل" : "الشبكة: غير متصل"}</span></span>
+            <button type="button" class="db-btn db-btn-red" onclick="logoutAdmin()">🚪 تسجيل الخروج</button>
           </div>
         </div>
-        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">
-          <strong>قاعدة البيانات السحابية:</strong> <code>${esc(FIREBASE_DB_URL)}</code>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-val">${data.workflowItems.length}</div><div class="kpi-lbl">إجمالي التذاكر في السلسلة</div></div>
-          <div class="kpi-box"><div class="kpi-val" style="color:var(--accent)">${pendingSwaps.length}</div><div class="kpi-lbl">طلبات تبديل بانتظار الموافقة</div></div>
-          <div class="kpi-box"><div class="kpi-val">${totalSell} شيكل</div><div class="kpi-lbl">إجمالي البيع</div></div>
-          <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald)">${netProfit} شيكل</div><div class="kpi-lbl">صافي المربح</div></div>
-        </div>
-        ${renderSwotBlock("manager")}
-      </div>
-
-      <div class="card" style="border-color:var(--accent)">
-        <div class="card-head">
-          <span class="card-title">🔄 اعتماد طلبات التبديل قبل إتاحة الدفع للزبون</span>
-          <span class="pill pill-warn">${pendingSwaps.length} طلب تبديل بانتظار الموافقة</span>
-        </div>
-        ${!pendingSwaps.length
-          ? `<div class="ticket-box">لا توجد طلبات تبديل معلقة بانتظار الموافقة حالياً.</div>`
-          : pendingSwaps.map(w => `
-            <div class="task-banner">
-              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-                <strong>تذكرة تبديل ${esc(w.ticketId)} — الزبون: ${esc(w.customer)} (${esc(w.phone)})</strong>
-                <span class="pill pill-warn">المبلغ المحدد: ${Number(w.paymentAmount)} شيكل • ${esc(w.area)}</span>
-              </div>
-              <div style="font-size:0.88rem;margin:4px 0"><strong>تفاصيل التبديل:</strong> ${esc(w.details)}</div>
-              <button type="button" class="btn btn-emerald btn-sm" onclick="adminApproveSwapRequest('${w.id}')">
-                ✅ الموافقة على طلب التبديل وإتاحة واجهة الدفع للزبون
-              </button>
-            </div>
-          `).join("")
-        }
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">💳 إدارة أرقام الدفع الإلكتروني على الأزرار (جوال بي، بال بي، بنك فلسطين، مالتشات)</span>
-          <span class="pill">صلاحية الإدارة ومسؤول الشؤون المالية</span>
-        </div>
-        ${renderWalletNumbersEditorHtml()}
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">✉️ إعدادات إرسال التذكرة تلقائياً بالبريد الإلكتروني (EmailJS)</span>
-          <span class="pill ${eCfg.autoSendEnabled ? "" : "pill-warn"}">${eCfg.autoSendEnabled ? "الإرسال التلقائي مفعل" : "الإرسال التلقائي متوقف"}</span>
-        </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>تفعيل الإرسال التلقائي للتذكرة بالبريد عند تسجيل الطلب</label>
-            <select id="cfgEmailEnabled">
-              <option value="true" ${eCfg.autoSendEnabled ? "selected" : ""}>مفعل — إرسال تلقائي لبريد الزبون</option>
-              <option value="false" ${!eCfg.autoSendEnabled ? "selected" : ""}>متوقف — عرض احتياطي على الشاشة فقط</option>
-            </select>
+        <div class="db-body">
+          <div class="db-fields-grid">
+            <div class="db-field-row"><div class="db-field-lbl">إجمالي التذاكر</div><div class="db-field-val">${data.workflowItems.length} تذكرة</div></div>
+            <div class="db-field-row"><div class="db-field-lbl">طلبات التبديل</div><div class="db-field-val" style="color:var(--accent)">${pendingSwaps.length} بانتظار الموافقة</div></div>
+            <div class="db-field-row"><div class="db-field-lbl">إجمالي البيع</div><div class="db-field-val">${totalSell} شيكل</div></div>
+            <div class="db-field-row"><div class="db-field-lbl">صافي المربح</div><div class="db-field-val" style="color:var(--emerald)">${netProfit} شيكل</div></div>
           </div>
-          <div class="form-group">
-            <label>تطبيق الإرسال التلقائي أيضاً على تذاكر الفائض</label>
-            <select id="cfgEmailSurplus">
-              <option value="true" ${eCfg.applyToSurplus !== false ? "selected" : ""}>نعم — يشمل الطلبات والفائض</option>
-              <option value="false" ${eCfg.applyToSurplus === false ? "selected" : ""}>الطلبات فقط</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>اسم المرسل الظاهر في الرسالة</label>
-            <input type="text" id="cfgEmailSender" value="${esc(eCfg.senderName)}" />
-          </div>
-          <div class="form-group">
-            <label>عنوان البريد / Subject Template</label>
-            <input type="text" id="cfgEmailSubject" value="${esc(eCfg.subjectTemplate)}" />
-          </div>
-          <div class="form-group">
-            <label>EmailJS Public Key</label>
-            <input type="text" id="cfgEmailPubKey" value="${esc(eCfg.publicKey)}" placeholder="2iqnfUvj6FxQvhr0A" />
-          </div>
-          <div class="form-group">
-            <label>EmailJS Service ID / Template ID</label>
-            <div style="display:flex;gap:8px">
-              <input type="text" id="cfgEmailServiceId" value="${esc(eCfg.serviceId)}" placeholder="service_b3618gj" />
-              <input type="text" id="cfgEmailTemplateId" value="${esc(eCfg.templateId)}" placeholder="template_qma7ukl" />
-            </div>
+          <div style="font-size:0.8rem;color:var(--muted)">
+            <strong>قاعدة البيانات السحابية (حفظ ومزامنة تلقائية):</strong> <code>${esc(FIREBASE_DB_URL)}</code>
           </div>
         </div>
-        <div class="form-group">
-          <label>قالب نص الرسالة (يدعم المتغيرات: {{ticketId}}، {{customer}}، {{kind}}، {{area}}، {{details}})</label>
-          <textarea id="cfgEmailBody">${esc(eCfg.bodyTemplate)}</textarea>
-        </div>
-        <div class="btn-group">
-          <button type="button" class="btn btn-primary" onclick="saveEmailSettings()">💾 حفظ إعدادات وقالب البريد</button>
-          <button type="button" class="btn btn-teal btn-sm" onclick="testEmailTemplatePreview()">👁️ معاينة القالب</button>
-        </div>
-        <div id="emailTemplatePreviewBox" class="ticket-box hidden" style="margin-top:10px"></div>
-        ${(data.emailLogs && data.emailLogs.length) ? `
-          <div style="margin-top:12px">
-            <strong style="font-size:0.86rem;color:var(--primary)">سجل إرسال البريد الأخير:</strong>
-            <ul class="log-list">
-              ${data.emailLogs.slice(0, 5).map(l => `<li>• [${esc(l.sentAt)}] تذكرة ${esc(l.ticketId)} إلى ${esc(l.toEmail)} — ${esc(l.note)}</li>`).join("")}
-            </ul>
-          </div>
-        ` : ""}
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">1. إيقاف المنصة للصيانة وتشغيل المنصة</span>
-          <span class="pill ${data.maintenanceMode ? "pill-warn" : ""}">${data.maintenanceMode ? "في وضع الصيانة" : "المنصة تعمل"}</span>
-        </div>
-        <div class="grid-2">
-          <div class="form-group"><label>عنوان شاشة الصيانة</label><input type="text" id="cfgMaintTitle" value="${esc(data.maintTitle)}" /></div>
-          <div class="form-group"><label>رسالة الصيانة</label><input type="text" id="cfgMaintMsg" value="${esc(data.maintMessage)}" /></div>
-        </div>
-        <div class="btn-group">
-          <button type="button" class="btn btn-rose" onclick="setPlatformMaintenance(true)">🛑 إيقاف المنصة للصيانة</button>
-          <button type="button" class="btn btn-emerald" onclick="setPlatformMaintenance(false)">✅ تشغيل المنصة</button>
-          <button type="button" class="btn btn-primary" onclick="saveMaintenanceTexts()">حفظ نص الصيانة</button>
+        <div class="db-nav-grid">
+          <button type="button" class="db-nav-btn ${managerActiveTab === "swaps" ? "active" : ""}" onclick="setManagerTab('swaps')">🔄 موافقات التبديل (${pendingSwaps.length})</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "public_notice" ? "active" : ""}" onclick="setManagerTab('public_notice')">📢 إشعارات الرئيسية والصيانة</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "login_logs" ? "active" : ""}" onclick="setManagerTab('login_logs')">🧾 سجلات الدخول (زبائن وموظفين)</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "lookup" ? "active" : ""}" onclick="setManagerTab('lookup')">🔎 فحص حالة الطلب والتذاكر</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "notifications" ? "active" : ""}" onclick="setManagerTab('notifications')">🔔 الإشعارات الداخلية (${unreadNotifs})</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "payments_email" ? "active" : ""}" onclick="setManagerTab('payments_email')">💳 الدفع الإلكتروني والبريد</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "perms_logos" ? "active" : ""}" onclick="setManagerTab('perms_logos')">🛡️ الصلاحيات والشعارات</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "members" ? "active" : ""}" onclick="setManagerTab('members')">👥 إدارة المسؤولين (${data.members.length})</button>
+          <button type="button" class="db-nav-btn ${managerActiveTab === "reports_swot" ? "active" : ""}" onclick="setManagerTab('reports_swot')">📈 المالية وتحليل SWOT</button>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-head"><span class="card-title">2. صلاحيات الزبائن</span></div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>القطع وطلبات الشراء/التبديل</label>
-            <select id="permOrdersEnabled">
-              <option value="true" ${data.customerPerms.ordersEnabled ? "selected" : ""}>مفعل</option>
-              <option value="false" ${!data.customerPerms.ordersEnabled ? "selected" : ""}>موقوف</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>تسليم المستلزمات الفائضة</label>
-            <select id="permSurplusEnabled">
-              <option value="true" ${data.customerPerms.surplusEnabled ? "selected" : ""}>مفعل</option>
-              <option value="false" ${!data.customerPerms.surplusEnabled ? "selected" : ""}>موقوف</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>فحص حالة الطلب بالتذكرة</label>
-            <select id="permLookupEnabled">
-              <option value="true" ${data.customerPerms.lookupEnabled ? "selected" : ""}>مفعل</option>
-              <option value="false" ${!data.customerPerms.lookupEnabled ? "selected" : ""}>موقوف</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>رسالة التنويه للزبائن</label>
-            <input type="text" id="permNoticeMsg" value="${esc(data.customerPerms.noticeMsg)}" />
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="saveCustomerPermissions()">حفظ صلاحيات الزبائن</button>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="card-title">3. تغيير الشعارات وصورة بوابة الدخول</span></div>
-        <div class="grid-3">
-          <div class="item-card" style="padding:12px">
-            <strong>شعار «بدّلها» (زاوية اليسار)</strong>
-            <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoBaddelhaUrl" value="${esc(data.logos.baddelhaUrl || "")}" /></div>
-            <div class="form-group"><label>رفع صورة من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'baddelha')" /></div>
-          </div>
-          <div class="item-card" style="padding:12px">
-            <strong>شعار الكلية الجامعية للعلوم التطبيقية (زاوية اليمين)</strong>
-            <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoCollegeUrl" value="${esc(data.logos.collegeUrl || "")}" /></div>
-            <div class="form-group"><label>رفع صورة من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'college')" /></div>
-          </div>
-          <div class="item-card" style="padding:12px">
-            <strong>خلفية بوابة الدخول المقوّسة</strong>
-            <div class="form-group" style="margin-top:6px"><label>رابط صورة (URL)</label><input type="text" id="logoGateBgUrl" value="${esc(data.logos.gateBgUrl || "")}" /></div>
-            <div class="form-group"><label>رفع صورة بوابة الكلية من الجهاز</label><input type="file" accept="image/*" onchange="handleLogoUpload(event, 'gateBg')" /></div>
-          </div>
-        </div>
-        <div class="btn-group" style="margin-top:10px">
-          <button type="button" class="btn btn-primary" onclick="saveLogoUrls()">اعتماد الروابط</button>
-          <button type="button" class="btn" onclick="resetDefaultLogos()">استعادة الافتراضي</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="card-title">4. مقترحات وملاحظات وشكاوى الفريق (للمدير والنائب)</span></div>
-        ${!data.staffFeedback.length ? `<div class="ticket-box">لا توجد مقترحات أو ملاحظات حالياً.</div>` : data.staffFeedback.map(f => `
-          <div class="task-banner">
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-              <strong>${esc(f.fromName)} — <span style="color:var(--muted)">${esc(f.fromRole)}</span></strong>
-              <span class="pill ${f.type === "شكوى" ? "pill-rose" : "pill-info"}">${esc(f.type)} • ${esc(f.createdAt)}</span>
-            </div>
-            <p style="margin-top:6px;font-size:0.9rem">${esc(f.message)}</p>
-          </div>
-        `).join("")}
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="card-title">5. سجل الكشوف المالية المرسلة للإدارة</span></div>
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>التاريخ</th><th>المرسل</th><th>إجمالي التكلفة</th><th>إجمالي البيع</th><th>صافي المربح</th><th>ملاحظة</th></tr></thead>
-            <tbody>
-              ${data.financeSentLogs.map(l => `
-                <tr>
-                  <td>${esc(l.sentAt)}</td>
-                  <td>${esc(l.by)}</td>
-                  <td>${l.totalCost} شيكل</td>
-                  <td>${l.totalSell} شيكل</td>
-                  <td><strong>${l.netProfit} شيكل</strong></td>
-                  <td>${esc(l.note)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">6. قائمة المسؤولين والأعضاء وأزرار التحكم وتعديل المهام</span>
-          <span class="pill pill-info">${data.members.length} أعضاء</span>
-        </div>
-        <div class="grid-2">
-          ${data.members.map(m => `
-            <div class="item-card" style="padding:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-                <strong style="color:var(--primary)">${esc(m.name)} (${esc(m.studentId)})</strong>
-                <span class="${m.active === false ? "pill pill-rose" : "pill"}">${m.active === false ? "موقوف" : "نشط"}</span>
-              </div>
-              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px">الصفة: <strong>${esc(m.role)}</strong></div>
-              <div class="form-group" style="margin-top:6px"><label>المهام الرسمية</label><textarea id="mgr_task_${m.id}">${esc(m.task)}</textarea></div>
-              <div class="form-group"><label>ملاحظة</label><input type="text" id="mgr_note_${m.id}" value="${esc(m.note)}" /></div>
-              <div class="btn-group" style="margin-top:4px">
-                <button type="button" class="btn btn-primary btn-sm" onclick="mgrSaveMember('${m.id}')">💾 حفظ التعديل</button>
-                <button type="button" class="btn btn-teal btn-sm" onclick="mgrSendMemberNotification('${m.id}')">🔔 إرسال إشعار</button>
-                ${!(m.isManager || m.isDeputy) ? `<button type="button" class="btn btn-sm" onclick="mgrCycleMemberRole('${m.id}')">🔄 تغيير الصفة</button>` : ""}
-                ${!(m.isManager || m.isDeputy) ? `<button type="button" class="btn ${m.active === false ? "btn-emerald" : "btn-rose"} btn-sm" onclick="mgrToggleMemberActive('${m.id}')">${m.active === false ? "تفعيل" : "إيقاف"}</button>` : ""}
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
+      ${activePanelHtml}
     `;
   }
 
@@ -4095,24 +4574,6 @@
     toast("تم حفظ إعدادات وقالب إرسال التذاكر بالبريد.");
   }
 
-  function testEmailTemplatePreview() {
-    const subj = (document.getElementById("cfgEmailSubject").value || "")
-      .replace(/\{\{ticketId\}\}/g, "BDL-1001")
-      .replace(/\{\{customer\}\}/g, "أم محمد")
-      .replace(/\{\{kind\}\}/g, "طلب شراء رمزي")
-      .replace(/\{\{area\}\}/g, "دير البلح")
-      .replace(/\{\{details\}\}/g, "جاكيت شتوي أطفال");
-    const body = (document.getElementById("cfgEmailBody").value || "")
-      .replace(/\{\{ticketId\}\}/g, "BDL-1001")
-      .replace(/\{\{customer\}\}/g, "أم محمد")
-      .replace(/\{\{kind\}\}/g, "طلب شراء رمزي")
-      .replace(/\{\{area\}\}/g, "دير البلح")
-      .replace(/\{\{details\}\}/g, "جاكيت شتوي أطفال");
-    const box = document.getElementById("emailTemplatePreviewBox");
-    box.classList.remove("hidden");
-    box.innerHTML = `<strong>العنوان:</strong> ${esc(subj)}<div style="margin-top:4px;font-size:0.86rem">${esc(body)}</div>`;
-  }
-
   function exportJsonBackup() {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -4130,7 +4591,7 @@
     m.task = document.getElementById("mgr_task_" + id).value.trim();
     m.note = document.getElementById("mgr_note_" + id).value.trim();
     saveData();
-    pushPageNotification(`✏️ تم تحديث مهمة وملاحظة المسؤول (${m.name}).`);
+    pushInternalNotification(`✏️ تم تحديث مهمة وملاحظة المسؤول (${m.name}).`);
     renderAll();
     toast("تم تحديث مهمة وملاحظة " + m.name);
   }
@@ -4140,7 +4601,7 @@
     saveData();
     syncVisibility();
     renderManagerConsole();
-    pushPageNotification(flag ? "🛠️ تم تحويل المنصة إلى وضع الصيانة." : "✅ تم تشغيل المنصة وعودتها للعمل.");
+    pushInternalNotification(flag ? "🛠️ تم تحويل المنصة إلى وضع الصيانة." : "✅ تم تشغيل المنصة وعودتها للعمل.");
     toast(flag ? "تم إيقاف المنصة للصيانة." : "تم تشغيل المنصة.");
   }
 
@@ -4168,13 +4629,12 @@
     applyTheme();
     refreshRainUI();
     renderCloudStatusUI();
-    renderPageNotifications();
+    renderPublicAdminBanner();
     renderLogos();
     renderCustomerGateState();
     renderPaymentGateway();
     renderProducts();
     renderAbout();
-    renderLoginLogs();
     syncVisibility();
     if (loggedStaffMember) renderTeamWorkspace();
     if (adminSessionRole) renderManagerConsole();
@@ -4183,7 +4643,7 @@
   window.addEventListener("online", () => {
     cloudConnected = true;
     renderCloudStatusUI();
-    pushStateToFirebase(true);
+    pushStateToFirebase();
   });
 
   window.addEventListener("offline", () => {
@@ -4191,10 +4651,17 @@
     renderCloudStatusUI();
   });
 
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (data.theme === "system") applyTheme();
+    });
+  }
+
   resizeCanvas();
   renderAll();
   loopRain();
-  pullLatestFromFirebase(true);
+  pullLatestFromFirebase();
+  setInterval(pullLatestFromFirebase, 6500);
 </script>
 </body>
 </html>
