@@ -862,6 +862,7 @@
       <span class="weather-tag" id="weatherLabel">🌧️ طقس اليوم: أمطار خفيفة — المطر نشط</span>
       <span>غزة 15°C • الضفة الغربية 8°C</span>
       <span class="cloud-pill" id="topCloudStatus"><span class="net-dot"></span><span>الشبكة: متصل</span></span>
+      <button type="button" class="btn btn-sm btn-emerald" onclick="manualCloudSyncNow()">🔄 تحديث فوري</button>
     </div>
     <div class="btn-group">
       <button type="button" class="btn" id="themeLight" onclick="setTheme('light')">☀️ فاتح</button>
@@ -1058,7 +1059,7 @@
               </div>
               <div class="form-group">
                 <label>نوع الطلب</label>
-                <select id="ordType" onchange="markUserInteraction(); syncOrderPaymentHint()">
+                <select id="ordType" onchange="syncOrderPaymentHint()">
                   <option value="شراء رمزي">شراء بسعر رمزي مخفف (ينتقل للدفع مباشرة)</option>
                   <option value="تبديل قطعة">تبديل قطعة (يتطلب موافقة الإدارة قبل الدفع)</option>
                 </select>
@@ -1285,7 +1286,7 @@
 <script>
   const MANAGER_SECRET = "admin2026";
   const DEPUTY_ID = "120234780";
-  /* قاعدة البيانات السحابية الجديدة للمشروع الجديد */
+  /* قواعد Firebase Realtime Database المعتمدة: ".read": true, ".write": true */
   const FIREBASE_DB_URL = "https://baddelha-app-2026-default-rtdb.europe-west1.firebasedatabase.app";
   const FIREBASE_NODE_URL = FIREBASE_DB_URL + "/baddelha_v9_state.json";
 
@@ -1736,19 +1737,6 @@
   let uploadedReceiptBase64 = "";
   let cloudConnected = true;
   let _isApplyingCloud = false;
-  /* حماية ضد رجوع الخيار بعد التحديد/التعديل */
-  let lastUserEditAt = 0;
-
-  function markUserInteraction() {
-    lastUserEditAt = Date.now();
-  }
-  document.addEventListener("change", markUserInteraction, true);
-  document.addEventListener("input", markUserInteraction, true);
-  document.addEventListener("pointerdown", e => {
-    if (e.target && e.target.closest("select, input, textarea, button")) {
-      markUserInteraction();
-    }
-  }, true);
 
   function esc(s) {
     return String(s || "")
@@ -1765,14 +1753,14 @@
     window._tt = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
-  function isUserBusyOrEditing() {
+  /* حماية الحقل النشط فقط أثناء الكتابة الفعلية دون حجب ظهور بيانات الزبائن والأعضاء */
+  function isUserTypingInField() {
     const ae = document.activeElement;
-    if (ae) {
+    if (ae && ae !== document.body) {
       const tag = (ae.tagName || "").toUpperCase();
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
     }
-    if (Date.now() - lastUserEditAt < 12000) return true;
-    if (activePaymentWfId || uploadedReceiptBase64) return true;
+    if (uploadedReceiptBase64) return true;
     const ideaModal = document.getElementById("ideaModal");
     if (ideaModal && !ideaModal.classList.contains("hidden")) return true;
     return false;
@@ -1806,10 +1794,13 @@
     if (leanLogos.baddelhaUpload && leanLogos.baddelhaUpload.length > 25000) leanLogos.baddelhaUpload = "";
     if (leanLogos.collegeUpload && leanLogos.collegeUpload.length > 25000) leanLogos.collegeUpload = "";
     if (leanLogos.gateBgUpload && leanLogos.gateBgUpload.length > 25000) leanLogos.gateBgUpload = "";
-    return Object.assign({}, data, {
+    /* عدم مشاركة جلسة دخول زبون واحد كحالة إجبارية لكل المتصفحات */
+    const sharedPayload = Object.assign({}, data, {
       workflowItems: leanWorkflow,
-      logos: leanLogos
+      logos: leanLogos,
+      customerSession: { entered: false, name: "", phone: "", email: "" }
     });
+    return sharedPayload;
   }
   async function pushStateToFirebase() {
     if (_isApplyingCloud) return false;
@@ -1829,25 +1820,29 @@
       return false;
     }
   }
-  async function pullLatestFromFirebase() {
-    if (_isApplyingCloud || isUserBusyOrEditing()) return false;
+  async function pullLatestFromFirebase(forceNow = false) {
+    if (_isApplyingCloud) return false;
+    if (!forceNow && isUserTypingInField()) return false;
     try {
       const res = await fetch(FIREBASE_NODE_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const remote = await res.json();
       cloudConnected = true;
       renderCloudStatusUI();
-      if (isUserBusyOrEditing()) return false;
       if (remote && typeof remote === "object" && Array.isArray(remote.members)) {
-        const remoteStr = JSON.stringify(remote);
-        const localStr = JSON.stringify(buildCloudPayload());
-        if (remoteStr !== localStr) {
-          _isApplyingCloud = true;
-          data = normalizeLoadedData(remote);
+        const localSession = Object.assign({}, data.customerSession);
+        _isApplyingCloud = true;
+        const mergedRemote = normalizeLoadedData(remote);
+        /* الحفاظ على جلسة الزبون في متصفحه الحالي */
+        mergedRemote.customerSession = localSession;
+        const remoteComparable = JSON.stringify(Object.assign({}, mergedRemote, { customerSession: null }));
+        const localComparable = JSON.stringify(Object.assign({}, data, { customerSession: null }));
+        if (remoteComparable !== localComparable || forceNow) {
+          data = mergedRemote;
           localStorage.setItem(KEY, JSON.stringify(data));
           renderAll();
-          _isApplyingCloud = false;
         }
+        _isApplyingCloud = false;
       } else {
         await pushStateToFirebase();
       }
@@ -1858,8 +1853,11 @@
       return false;
     }
   }
+  async function manualCloudSyncNow() {
+    const ok = await pullLatestFromFirebase(true);
+    toast(ok ? "✅ تم تحديث البيانات من السحابة بنجاح!" : "⚠️ تعذر الاتصال بالسحابة حالياً.");
+  }
   function saveData() {
-    markUserInteraction();
     localStorage.setItem(KEY, JSON.stringify(data));
     renderCloudStatusUI();
     pushStateToFirebase();
@@ -2108,7 +2106,7 @@
   }
 
   /* Customer Gate */
-  function enterCustomerFeed(e) {
+  async function enterCustomerFeed(e) {
     e.preventDefault();
     const name = document.getElementById("gateCustName").value.trim();
     const phone = document.getElementById("gateCustPhone").value.trim();
@@ -2117,6 +2115,7 @@
       toast("يرجى إدخال الاسم ورقم الجوال والبريد الإلكتروني.");
       return;
     }
+    await pullLatestFromFirebase(true);
     data.customerSession = { entered: true, name, phone, email };
     recordCustomerLogin(name, phone, email);
     const ordName = document.getElementById("ordName");
@@ -2145,7 +2144,7 @@
     const gateEl = document.getElementById("customerGatePortal");
     const feedEl = document.getElementById("customerMainFeed");
     const sess = data.customerSession || { entered: false, name: "", phone: "", email: "" };
-    if (!isUserBusyOrEditing()) {
+    if (!isUserTypingInField()) {
       if (sess.name && document.getElementById("gateCustName")) document.getElementById("gateCustName").value = sess.name;
       if (sess.phone && document.getElementById("gateCustPhone")) document.getElementById("gateCustPhone").value = sess.phone;
       if (sess.email && document.getElementById("gateCustEmail")) document.getElementById("gateCustEmail").value = sess.email;
@@ -2183,7 +2182,6 @@
 
   /* Payment Gateway */
   function openPaymentGatewayForTicket(wfId) {
-    markUserInteraction();
     const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     if (item.isSwap && !item.swapApproved) {
@@ -2203,12 +2201,10 @@
     renderPaymentGateway();
   }
   function selectPaymentWallet(walletId) {
-    markUserInteraction();
     selectedWalletId = walletId;
     renderPaymentGateway();
   }
   function handlePaymentReceiptUpload(e) {
-    markUserInteraction();
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -2398,7 +2394,6 @@
     toast("تم اعتماد التحويل وإرسال أمر البدء بالطلبية لمسؤول الاستلام!");
   }
   function applyReadyText(inputId, text) {
-    markUserInteraction();
     const el = document.getElementById(inputId);
     if (!el) return;
     el.value = text;
@@ -2606,7 +2601,6 @@
     }
   }
   function openPage(page) {
-    markUserInteraction();
     if (data.maintenanceMode && !adminSessionRole && page !== "manager") {
       syncVisibility();
       return;
@@ -2615,9 +2609,9 @@
       document.getElementById("page" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("hidden", page !== k);
       document.getElementById("tab" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", page === k);
     });
+    pullLatestFromFirebase(true);
   }
   function openManagerLoginPage() {
-    markUserInteraction();
     document.getElementById("maintenanceWall").classList.add("hidden");
     document.getElementById("normalSiteContainer").classList.remove("hidden");
     ["customer", "about", "portal"].forEach(k => {
@@ -2626,6 +2620,7 @@
     });
     document.getElementById("pageManager").classList.remove("hidden");
     document.getElementById("tabManager").classList.add("active");
+    pullLatestFromFirebase(true);
   }
   const STAGE_LABELS = {
     reception: "1. مسؤول استقبال الطلبات والتواصل",
@@ -2676,7 +2671,6 @@
     `).join("");
   }
   function pickProduct(txt, price) {
-    markUserInteraction();
     const el = document.getElementById("ordDetails");
     const amtEl = document.getElementById("ordAmount");
     const typeEl = document.getElementById("ordType");
@@ -2689,7 +2683,6 @@
     toast("تم اختيار القطعة وسعرها (" + price + " شيكل) — أكمل البيانات للانتقال للدفع.");
   }
   function openIdeaModal() {
-    markUserInteraction();
     document.getElementById("ideaModal").classList.remove("hidden");
   }
   function closeIdeaModal() {
@@ -2784,6 +2777,7 @@
   }
   async function createOrderTicket(e) {
     e.preventDefault();
+    await pullLatestFromFirebase(true);
     const ticketId = "BDL-" + data.nextOrderNum++;
     const customerEmail = (document.getElementById("ordEmail")?.value || "").trim();
     const amountVal = Number(document.getElementById("ordAmount")?.value || 0);
@@ -2864,6 +2858,7 @@
   }
   async function createSurplusTicket(e) {
     e.preventDefault();
+    await pullLatestFromFirebase(true);
     const ticketId = "BDL-" + data.nextSurplusNum++;
     const donorEmail = (document.getElementById("surEmail")?.value || "").trim();
     const wf = {
@@ -2926,7 +2921,6 @@
 
   /* Customer Ticket Lookup */
   function clearCustomerLookup() {
-    markUserInteraction();
     const inp = document.getElementById("ticketLookupInput");
     const res = document.getElementById("ticketLookupResult");
     const st = document.getElementById("custLookupQuickStatus");
@@ -2970,9 +2964,11 @@
       </div>
     `;
   }
-  function lookupTicket(e) {
+  async function lookupTicket(e) {
     if (e) e.preventDefault();
-    markUserInteraction();
+    const code = document.getElementById("ticketLookupInput").value.trim().toUpperCase();
+    if (!code) { toast("أدخل رقم التذكرة أولاً."); return; }
+    await pullLatestFromFirebase(true);
     const res = document.getElementById("ticketLookupResult");
     const st = document.getElementById("custLookupQuickStatus");
     res.classList.remove("hidden");
@@ -2980,8 +2976,6 @@
       res.innerHTML = `<div class="ticket-box" style="border-color:var(--accent)">${esc(data.customerPerms.noticeMsg)}</div>`;
       return;
     }
-    const code = document.getElementById("ticketLookupInput").value.trim().toUpperCase();
-    if (!code) { toast("أدخل رقم التذكرة أولاً."); return; }
     const item = data.workflowItems.find(w => w.ticketId.toUpperCase() === code);
     if (!item) {
       if (st) st.textContent = "غير موجودة";
@@ -2994,36 +2988,30 @@
 
   /* Staff & Manager Ticket Lookup */
   function setStaffLookupCode(code) {
-    markUserInteraction();
     staffTicketLookupCode = code;
     renderTeamWorkspace();
   }
   function runStaffTicketLookup(e) {
     if (e) e.preventDefault();
-    markUserInteraction();
     const inp = document.getElementById("staffTicketSearchInput");
     if (inp) staffTicketLookupCode = inp.value.trim().toUpperCase();
     renderTeamWorkspace();
   }
   function clearStaffTicketLookup() {
-    markUserInteraction();
     staffTicketLookupCode = "";
     renderTeamWorkspace();
   }
   function setMgrLookupCode(code) {
-    markUserInteraction();
     mgrTicketLookupCode = code;
     renderManagerConsole();
   }
   function runMgrTicketLookup(e) {
     if (e) e.preventDefault();
-    markUserInteraction();
     const inp = document.getElementById("mgrTicketSearchInput");
     if (inp) mgrTicketLookupCode = inp.value.trim().toUpperCase();
     renderManagerConsole();
   }
   function clearMgrTicketLookup() {
-    markUserInteraction();
     mgrTicketLookupCode = "";
     renderManagerConsole();
   }
@@ -3087,9 +3075,9 @@
       </tr>
     `).join("");
   }
-  function quickLoginStaff(studentId) {
-    markUserInteraction();
+  async function quickLoginStaff(studentId) {
     document.getElementById("teamPassInput").value = studentId;
+    await pullLatestFromFirebase(true);
     const found = data.members.find(m => m.studentId === studentId);
     if (!found) { toast("الرقم الجامعي غير موجود."); return; }
     if (found.active === false && !found.isManager && !found.isDeputy) {
@@ -3116,8 +3104,8 @@
     document.getElementById("teamLoginCard").classList.remove("hidden");
   }
   function setStaffTab(tabName) {
-    markUserInteraction();
     staffActiveTab = tabName;
+    pullLatestFromFirebase(true);
     renderTeamWorkspace();
   }
   function sendStaffFeedback(e, fromName, fromRole) {
@@ -3142,7 +3130,7 @@
   function receptionSubmitOfficial(wfId) {
     const curMember = data.members.find(x => x.id === loggedStaffMember);
     if (!canMemberAccessStage(curMember, "reception")) { toast("صلاحية غير مخولة لهذه المرحلة."); return; }
-    const item = data.workflowItems.find(x => x.id === wfId);
+    const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     const replyTxt = document.getElementById("rep_" + wfId).value.trim();
     const nextTarget = document.getElementById("repNext_" + wfId).value;
@@ -3162,7 +3150,7 @@
   function washSubmitOfficial(wfId) {
     const curMember = data.members.find(x => x.id === loggedStaffMember);
     if (!canMemberAccessStage(curMember, "wash")) { toast("صلاحية غير مخولة لهذه المرحلة."); return; }
-    const item = data.workflowItems.find(x => x.id === wfId);
+    const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     const ops = document.getElementById("washOps_" + wfId).value;
     const nextTarget = document.getElementById("washNext_" + wfId).value;
@@ -3181,7 +3169,7 @@
   function inspectSubmitOfficial(wfId) {
     const curMember = data.members.find(x => x.id === loggedStaffMember);
     if (!canMemberAccessStage(curMember, "inspect")) { toast("صلاحية غير مخولة لهذه المرحلة."); return; }
-    const item = data.workflowItems.find(x => x.id === wfId);
+    const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     const decision = document.getElementById("insDecision_" + wfId).value;
     const memo = document.getElementById("insMemo_" + wfId).value.trim();
@@ -3212,7 +3200,7 @@
   function financeUpdateRow(wfId, shouldHandOff) {
     const curMember = data.members.find(x => x.id === loggedStaffMember);
     if (!canMemberAccessStage(curMember, "finance")) { toast("صلاحية غير مخولة لمسؤول الشؤون المالية."); return; }
-    const item = data.workflowItems.find(x => x.id === wfId);
+    const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     const newDetails = document.getElementById("finDet_" + wfId).value.trim();
     const newCost = Number(document.getElementById("finCost_" + wfId).value || 0);
@@ -3345,7 +3333,7 @@
   function promoSubmitOfficial(wfId) {
     const curMember = data.members.find(x => x.id === loggedStaffMember);
     if (!canMemberAccessStage(curMember, "promo")) { toast("صلاحية غير مخولة لمسؤول الإعلانات والترويج."); return; }
-    const item = data.workflowItems.find(x => x.id === wfId);
+    const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     const title = document.getElementById("adTitle_" + wfId).value.trim() || item.details;
     const cat = document.getElementById("adCat_" + wfId).value;
@@ -3380,7 +3368,7 @@
   function deliverySubmitOfficial(wfId) {
     const curMember = data.members.find(x => x.id === loggedStaffMember);
     if (!canMemberAccessStage(curMember, "delivery")) { toast("صلاحية غير مخولة لمسؤول التسليم وإدارة الفائض."); return; }
-    const item = data.workflowItems.find(x => x.id === wfId);
+    const item = data.workflowItems.find(w => w.id === wfId);
     if (!item) return;
     const method = document.getElementById("delMethod_" + wfId).value;
     const statusChoice = document.getElementById("delStatus_" + wfId).value;
@@ -3846,9 +3834,9 @@
   }
 
   /* Manager Console */
-  function quickLoginAdmin(mode) {
-    markUserInteraction();
+  async function quickLoginAdmin(mode) {
     if (mode === "deputy") {
+      await pullLatestFromFirebase(true);
       adminSessionRole = "deputy";
       managerActiveTab = "swaps";
       const dep = data.members.find(m => m.studentId === DEPUTY_ID) || {
@@ -3862,9 +3850,10 @@
       toast("تم دخول نائب قائد الفريق (محمد طلعت صالح الدغمه) بكامل الصلاحيات الإدارية.");
     }
   }
-  function loginManagerOrDeputy(e) {
+  async function loginManagerOrDeputy(e) {
     e.preventDefault();
     const val = document.getElementById("managerPassInput").value.trim();
+    await pullLatestFromFirebase(true);
     if (val === MANAGER_SECRET) {
       adminSessionRole = "manager";
       managerActiveTab = "swaps";
@@ -3901,8 +3890,8 @@
     toast("تم تسجيل الخروج من لوحة الإدارة.");
   }
   function setManagerTab(tabName) {
-    markUserInteraction();
     managerActiveTab = tabName;
+    pullLatestFromFirebase(true);
     renderManagerConsole();
   }
   function mgrSendMemberNotification(id) {
@@ -4291,84 +4280,81 @@
       autoSendEnabled: document.getElementById("cfgEmailEnabled").value === "true",
       applyToSurplus: document.getElementById("cfgEmailSurplus").value === "true",
       provider: "emailjs",
-      publicKey: document.getElementById("cfgEmailPubKey").value.trim(),
-      serviceId: document.getElementById("cfgEmailServiceId").value.trim(),
-      templateId: document.getElementById("cfgEmailTemplateId").value.trim(),
+      publicKey: document.getElementById("cfgEmailPubKey").value.trim() || EMAILJS_DEFAULTS.publicKey,
+      serviceId: document.getElementById("cfgEmailServiceId").value.trim() || EMAILJS_DEFAULTS.serviceId,
+      templateId: document.getElementById("cfgEmailTemplateId").value.trim() || EMAILJS_DEFAULTS.templateId,
       senderName: document.getElementById("cfgEmailSender").value.trim() || EMAILJS_DEFAULTS.senderName,
       subjectTemplate: document.getElementById("cfgEmailSubject").value.trim() || EMAILJS_DEFAULTS.subjectTemplate,
       bodyTemplate: document.getElementById("cfgEmailBody").value.trim() || EMAILJS_DEFAULTS.bodyTemplate
     };
     saveData();
     syncVisibility();
-    toast("تم حفظ إعدادات البريد الإلكتروني وتحديث متطلبات النماذج.");
+    renderManagerConsole();
+    toast("تم حفظ إعدادات البريد.");
   }
-  function setPlatformMaintenance(isMaint) {
-    const tEl = document.getElementById("cfgMaintTitle");
-    const mEl = document.getElementById("cfgMaintMsg");
-    if (tEl) data.maintTitle = tEl.value.trim() || data.maintTitle;
-    if (mEl) data.maintMessage = mEl.value.trim() || data.maintMessage;
-    data.maintenanceMode = isMaint;
+  function setPlatformMaintenance(flag) {
+    data.maintenanceMode = flag;
     saveData();
+    pushInternalNotification(flag ? "🛑 تم تفعيل وضع الصيانة الشامل على المنصة." : "✅ تم تشغيل المنصة وإلغاء وضع الصيانة.");
     syncVisibility();
-    toast(isMaint ? "تم تفعيل وضع الصيانة وإيقاف المنصة للزوار." : "تم تشغيل المنصة وعادت للعمل بشكل طبيعي.");
+    renderManagerConsole();
+    toast(flag ? "تم إيقاف المنصة ووضعها في حالة الصيانة." : "تم تشغيل المنصة بنجاح.");
   }
   function saveMaintenanceTexts() {
     data.maintTitle = document.getElementById("cfgMaintTitle").value.trim() || data.maintTitle;
     data.maintMessage = document.getElementById("cfgMaintMsg").value.trim() || data.maintMessage;
-    saveData();
-    syncVisibility();
-    toast("تم حفظ نصوص شاشة الصيانة.");
+    saveData(); syncVisibility(); toast("تم حفظ نصوص شاشة الصيانة.");
   }
   function saveCustomerPermissions() {
     data.customerPerms = {
       ordersEnabled: document.getElementById("permOrdersEnabled").value === "true",
       surplusEnabled: document.getElementById("permSurplusEnabled").value === "true",
       lookupEnabled: document.getElementById("permLookupEnabled").value === "true",
-      noticeMsg: document.getElementById("permNoticeMsg").value.trim()
+      noticeMsg: document.getElementById("permNoticeMsg").value.trim() || "هذه الخدمة متوقفة مؤقتاً."
     };
-    saveData();
-    syncVisibility();
-    toast("تم تحديث صلاحيات واجهة الزبائن بنجاح.");
+    saveData(); syncVisibility(); toast("تم حفظ صلاحيات واجهة الزبائن.");
   }
   function mgrSaveMember(id) {
     const m = data.members.find(x => x.id === id);
     if (!m) return;
     m.task = document.getElementById("mgr_task_" + id).value.trim();
     m.note = document.getElementById("mgr_note_" + id).value.trim();
-    saveData();
-    renderAbout();
-    renderManagerConsole();
-    toast("تم حفظ تعديل مهام " + m.name);
+    saveData(); renderAll(); toast("تم حفظ مهام وملاحظة: " + m.name);
   }
   function exportJsonBackup() {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8;" });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = "baddelha_backup_" + new Date().toISOString().slice(0, 10) + ".json";
     a.click();
     URL.revokeObjectURL(url);
-    toast("تم تصدير النسخة الاحتياطية JSON.");
   }
   function renderAll() {
+    renderCloudStatusUI();
     renderLogos();
     renderPublicAdminBanner();
     syncVisibility();
     renderCustomerGateState();
-    renderProducts();
     renderPaymentGateway();
+    renderProducts();
     renderAbout();
-    renderCloudStatusUI();
     if (loggedStaffMember) renderTeamWorkspace();
     if (adminSessionRole) renderManagerConsole();
   }
-  applyTheme();
-  resizeCanvas();
-  refreshRainUI();
-  loopRain();
-  renderAll();
-  pushStateToFirebase();
-  setInterval(pullLatestFromFirebase, 6000);
+  (async function init() {
+    applyTheme();
+    resizeCanvas();
+    refreshRainUI();
+    loopRain();
+    renderAll();
+    await pullLatestFromFirebase(true);
+    window.addEventListener("online", () => { cloudConnected = true; renderCloudStatusUI(); pullLatestFromFirebase(true); });
+    window.addEventListener("offline", () => { cloudConnected = false; renderCloudStatusUI(); });
+    setInterval(() => {
+      if (!document.hidden) pullLatestFromFirebase(false);
+    }, 3500);
+  })();
 </script>
 </body>
 </html>
